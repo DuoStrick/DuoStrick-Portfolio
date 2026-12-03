@@ -2,10 +2,10 @@ import type { NextConfig } from "next";
 
 // Arrowello's shared links (duostrick.vercel.app/arrowello/...). On Android with the game installed they open
 // the game itself (App Links, verified by public/.well-known/assetlinks.json); everyone else lands on the
-// Play listing, tagged so Play Console shows installs that came from shares. The referrer is encoded twice:
-// Next decodes a redirect destination once, and Play needs it still encoded.
+// Play listing, tagged so Play Console shows installs that came from shares. The referrer stays URL-encoded
+// (Vercel sends the destination as written; `next dev` decodes it once, so test the encoding on a deploy).
 const ARROWELLO_PLAY =
-  "https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%253Dshare%2526utm_medium%253D";
+  "https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3D";
 
 const nextConfig: NextConfig = {
   images: {
