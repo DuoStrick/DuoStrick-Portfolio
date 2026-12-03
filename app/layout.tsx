@@ -65,12 +65,20 @@ export const metadata: Metadata = {
   creator: "DuoStrick",
   publisher: "DuoStrick",
   formatDetection: { telephone: false, email: false, address: false },
+  /* Search Console / Bing Webmaster ownership tags. A vercel.app subdomain can't be
+     verified by DNS, so set these env vars in Vercel; unset means no tag is emitted. */
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && {
+      other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION },
+    }),
+  },
   alternates: { canonical: "https://duostrick.vercel.app" },
   /* Favicon and apple touch icon come from app/icon.png and app/apple-icon.png */
   openGraph: {
     title: "DuoStrick — Indie Android Game Studio",
     description:
-      "Free Android games and apps from an indie studio — Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora (offline PDF tools) and ReceiptVault.",
+      "Free Android games and apps from an indie studio — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
     url: "https://duostrick.vercel.app",
     siteName: "DuoStrick",
     /* No hardcoded images — Next.js auto-uses app/opengraph-image.tsx */
@@ -81,7 +89,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DuoStrick — Indie Android Game Studio",
     description:
-      "Free puzzle games and smart Android apps — Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora & ReceiptVault.",
+      "Free puzzle games and smart Android apps — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora & ReceiptVault.",
     /* No hardcoded images — auto-detected from opengraph-image.tsx */
   },
   robots: {
@@ -148,7 +156,7 @@ const websiteSchema = {
   name: "DuoStrick",
   alternateName: "DuoStrick Studio",
   description:
-    "Indie Android mobile game and app studio — Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
+    "Indie Android mobile game and app studio — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
   inLanguage: "en-US",
   publisher: { "@id": "https://duostrick.vercel.app/#organization" },
 };

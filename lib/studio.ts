@@ -16,19 +16,19 @@ export const FOUNDED = "2024";
 export const HOME_FAQ: FaqEntry[] = [
   {
     q: "What is DuoStrick?",
-    a: "DuoStrick is an independent Android studio, founded in 2024, that publishes cute puzzle games and handy offline apps on Google Play: Bunny Puzzle, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault.",
+    a: "DuoStrick is an independent Android studio, founded in 2024, that publishes cute puzzle games and handy offline apps on Google Play: Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault.",
   },
   {
     q: "Are DuoStrick apps free?",
-    a: "Yes. Every DuoStrick app is free to download from Google Play. Bunny Puzzle, 2048 Offline and AV Player are supported by ads; Mediqora, Docqora and ReceiptVault have no ads. ReceiptVault offers optional in-app purchases.",
+    a: "Yes. Every DuoStrick app is free to download from Google Play. Bunny Puzzle, Arrowello, 2048 Offline and AV Player are supported by ads; Bambloo, Mediqora, Docqora and ReceiptVault have no ads. ReceiptVault offers optional in-app purchases.",
   },
   {
     q: "Do DuoStrick apps work offline?",
-    a: "Yes. All six apps work without an internet connection. Mediqora and Docqora go further: they do not request the internet permission at all, so your media and documents cannot leave your phone.",
+    a: "Yes. Every DuoStrick app works without an internet connection. Mediqora and Docqora go further: they do not request the internet permission at all, so your media and documents cannot leave your phone.",
   },
   {
     q: "Which DuoStrick games are best for logic puzzle fans?",
-    a: "Bunny Puzzle: Queens Logic has level after level of queens-style puzzles plus a daily challenge, and 2048 Offline: Merge Numbers is an infinite-grid take on 2048 where you can merge past 2048 to 4096, 8192 and beyond.",
+    a: "Queens Puzzle Game: Bunny has level after level of queens-style puzzles plus a daily challenge. Arrow Puzzle: Arrowello asks you to find the order that lets every arrow escape the board, Bambloo is an 8×8 block puzzle with level goals and no ads, and 2048 Offline: Merge Numbers is an infinite-grid take on 2048 where you can merge past 2048 to 4096, 8192 and beyond.",
   },
   {
     q: "How do I get help with a DuoStrick app?",

@@ -8,7 +8,7 @@ import { SUPPORT_EMAIL } from "../../lib/studio";
 export const metadata: Metadata = {
   title: { absolute: "Support & FAQ — Help for All DuoStrick Apps | DuoStrick" },
   description:
-    "Help for Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault — how-tos, common questions and troubleshooting.",
+    "Help for every DuoStrick app — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault. How-tos and fixes.",
   keywords: [
     "duostrick support",
     "av player help",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Support & FAQ — Help for All DuoStrick Apps | DuoStrick",
     description:
-      "Get help with Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault. Answers about features, settings and troubleshooting.",
+      "Get help with Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault: features, settings and troubleshooting.",
     url: "https://duostrick.vercel.app/support",
     siteName: "DuoStrick",
     type: "website",
@@ -142,7 +142,7 @@ export default function Support() {
             eyebrow="Support & FAQ"
             title="How can we"
             accent="help you today?"
-            lead="Answers to common questions about Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault."
+            lead="Answers to common questions about Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault."
           />
         </div>
       </section>

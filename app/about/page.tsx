@@ -86,7 +86,7 @@ export default function AboutPage() {
                   games and handy offline apps, and publish all of them free on Google Play.
                 </p>
                 <p>
-                  Our games — Bunny Puzzle and 2048 Offline — are calm logic puzzles for a few minutes of thinking
+                  Our games — Bunny Puzzle, Arrowello, Bambloo and 2048 Offline — are calm logic puzzles for a few minutes of thinking
                   without a timer. Our apps — Mediqora, AV Player, Docqora and ReceiptVault — handle the media,
                   documents and receipts already on your phone, and work without an internet connection.
                 </p>

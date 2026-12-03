@@ -69,6 +69,8 @@ Tap **Split** and choose how to cut it:
 - Add a password if it contains personal or financial details
 - Send the password through a different channel from the file
 
+Need to get under a strict upload limit like 200 KB or 100 KB? See [how to compress a PDF to 200 KB or 100 KB on Android](/blog/compress-pdf-to-100kb-200kb-android).
+
 Keeping paper receipts as well? See [how to track warranties and receipts on Android](/blog/track-warranties-receipts-android-receiptvault).
 
 ## Get Docqora

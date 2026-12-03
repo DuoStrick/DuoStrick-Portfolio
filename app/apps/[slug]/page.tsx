@@ -5,7 +5,7 @@ import Reveal from "../../../components/Reveal";
 import BlogCard from "../../../components/BlogCard";
 import { AppTile } from "../../../components/AppCard";
 import { Breadcrumb, ButtonLink, FaqList, Icon, JsonLd, SectionHead, TextLink, type IconName } from "../../../components/ui";
-import { getAllApps, getAppById, getAllAppIds } from "../../../data/apps";
+import { getAllApps, getAppById, getAllAppIds, playStoreLink } from "../../../data/apps";
 import { getAllPosts } from "../../../lib/posts";
 import { formatDate } from "../../../lib/postUtils";
 import {
@@ -126,7 +126,7 @@ export default async function AppPage({
               <p className="lead mt-5" style={{ maxWidth: 560 }}>{app.tagline}</p>
 
               <div className="flex flex-wrap items-center gap-3 mt-8">
-                <ButtonLink href={app.playStoreUrl} external>Get it on Google Play</ButtonLink>
+                <ButtonLink href={playStoreLink(app, "app_page_hero")} external>Get it on Google Play</ButtonLink>
                 <ButtonLink href="/support" variant="light" chip={false}>Support &amp; FAQ</ButtonLink>
               </div>
 
@@ -282,7 +282,7 @@ export default async function AppPage({
               </p>
             </div>
           </div>
-          <a href={app.playStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-chip self-start md:self-auto" style={{ background: "#fff", color: "#17161c" }}>
+          <a href={playStoreLink(app, "app_page_footer")} target="_blank" rel="noopener noreferrer" className="btn btn-chip self-start md:self-auto" style={{ background: "#fff", color: "#17161c" }}>
             <span>Download free</span>
             <span className="chip"><Icon name="arrow-up-right" size={16} /></span>
           </a>

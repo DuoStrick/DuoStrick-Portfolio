@@ -12,8 +12,9 @@ export const apps: AppEntry[] = [
   /* ─────────────────────────────────────────────────────── Bunny Puzzle ── */
   {
     id: "bunny-puzzle",
-    title: "Bunny Puzzle: Queens Logic",
+    title: "Queens Puzzle Game: Bunny",
     shortName: "Bunny Puzzle",
+    alternateName: "Bunny Puzzle: Queens Logic",
     genre: "Logic Puzzle",
     accent: "green",
     packageName: "com.duostrick.buddypuzzle",
@@ -31,11 +32,11 @@ export const apps: AppEntry[] = [
     description:
       "A cosy queens-style logic puzzle. Place one bunny in every row, every column and every colour region — and never let two bunnies touch. Level after level of hand-checked puzzles from 4×4 to 10×10, a fresh Daily Challenge, smart hints and no timer. Plays offline.",
 
-    seoTitle: "Bunny Puzzle: Queens Logic Puzzle Game for Android",
+    seoTitle: "Queens Puzzle Game: Bunny — Daily Queens Logic Puzzle",
     seoDescription:
       "A cosy queens logic puzzle for Android: one bunny per row, column and colour region. Many levels, a daily challenge, smart hints. Offline, no timer.",
     schemaDescription:
-      "Bunny Puzzle: Queens Logic is a relaxing queens-style logic puzzle game for Android. Place one bunny in every row, every column and every colour region, with no two bunnies touching — even diagonally. Every puzzle has exactly one solution reachable by pure logic. Includes many levels of puzzles from 4×4 to 10×10, a Daily Challenge with streaks and monthly gifts, Tightrope bonus levels, hints that explain the next logical step, five themed worlds, collectible avatars and frames, and accessibility options. Plays offline with no sign-in.",
+      "Queens Puzzle Game: Bunny (Bunny Puzzle) is a relaxing queens-style logic puzzle game for Android. Place one bunny in every row, every column and every colour region, with no two bunnies touching — even diagonally. Every puzzle has exactly one solution reachable by pure logic. Includes many levels of puzzles from 4×4 to 10×10, a Daily Challenge with streaks and monthly gifts, Tightrope bonus levels, hints that explain the next logical step, five themed worlds, collectible avatars and frames, and accessibility options. Plays offline with no sign-in.",
 
     keywords: [
       "bunny puzzle", "queens puzzle", "queens logic puzzle", "queens game android",
@@ -132,6 +133,205 @@ export const apps: AppEntry[] = [
       { src: "/apps/bunny-puzzle/06.jpg", alt: "Bunny Puzzle Tightrope Bonus level for the Golden Carrot" },
       { src: "/apps/bunny-puzzle/07.jpg", alt: "Bunny Puzzle background picker with five themed worlds" },
       { src: "/apps/bunny-puzzle/08.jpg", alt: "Bunny Puzzle profile with collectible animal avatars and frames" },
+    ],
+  },
+
+  /* ─────────────────────────────────────────────────────────── Arrowello ── */
+  {
+    id: "arrowello",
+    title: "Arrow Puzzle: Arrowello",
+    shortName: "Arrowello",
+    alternateName: "Arrowello: Arrow Logic Puzzle",
+    genre: "Logic Puzzle",
+    accent: "blue",
+    packageName: "com.duostrick.arrowello",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.duostrick.arrowello",
+    iconUrl: "/arrowello-icon.png",
+    operatingSystem: "Android",
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Puzzle",
+    storeUpdated: "2026-11-26",
+    containsAds: true,
+    postTags: ["arrowello", "arrow-puzzle"],
+    highlight: "One tap, one escape route",
+    tagline: "Slide every arrow off the board without a collision. Calm, clever daily puzzles.",
+
+    description:
+      "Every arrow points the way out. Tap one and it slides off the board in that direction — unless another arrow blocks its path, which costs you a heart. Work out a safe order and empty the board. Endless levels, a Daily Challenge, free hints, and it plays offline.",
+
+    seoTitle: "Arrowello: Arrow Puzzle Game for Android (Offline)",
+    seoDescription:
+      "A calm arrow escape puzzle for Android: tap arrows to slide them off the board without a collision. Endless levels, a Daily Challenge and free hints. Offline.",
+    schemaDescription:
+      "Arrow Puzzle: Arrowello is a tap-away arrow logic puzzle for Android. Each arrow slides off the board in the direction it points when tapped; if another arrow blocks the path the tap costs a heart, so the player has to find a safe sequence that clears the board. Includes endless generated levels, a Daily Challenge with a star calendar, streaks and achievements, free hints, boards shaped like circles, diamonds and hexagons, dark mode and optional reminders. Plays offline with no account.",
+
+    keywords: [
+      "arrow puzzle", "arrow puzzle game", "arrows puzzle escape", "tap away puzzle",
+      "arrow logic puzzle", "arrow escape game android", "daily logic puzzle",
+      "offline puzzle game", "brain teaser android", "calm puzzle game",
+    ],
+
+    intro: [
+      "Arrowello is an arrow escape puzzle: every arrow points at its own way out, and your job is to find the order that lets all of them leave. Tap an arrow with a clear path and it slides away. Tap one that is blocked and it turns red and costs a heart.",
+      "Levels start as gentle warm-ups and grow into crowded, brain-twisting boards. A new Daily Challenge waits every day, and a free hint is there whenever you are stuck.",
+    ],
+
+    features: [
+      {
+        title: "One rule, lots of thinking",
+        body: "Tap an arrow and it slides straight off the board in the direction it points. If another arrow is in the way, that tap costs a heart. Empty the board to win.",
+        bullets: [
+          "Look for arrows with a clear line to the edge",
+          "Clear the blockers first to free the arrows behind them",
+          "Plan a safe sequence before you tap",
+        ],
+      },
+      {
+        title: "Endless levels and a Daily Challenge",
+        body: "Generated levels grow from easy boards to tangled ones, and a new Daily Challenge arrives every day with a calendar of stars to collect.",
+      },
+      {
+        title: "Help when you need it",
+        body: "Every board has free hints. Streaks and achievements reward you with extra hints and lives.",
+      },
+      {
+        title: "Made to be calm",
+        body: "Colourful rounded arrows, boards shaped like circles, diamonds and hexagons, a choice of arrow sounds and dark mode.",
+        bullets: [
+          "Gentle daily reminders, only if you want them",
+          "No account needed",
+          "Plays offline; progress stays on your phone",
+        ],
+      },
+    ],
+
+    faq: [
+      {
+        q: "How do you play Arrowello?",
+        a: "Tap an arrow and it slides off the board in the direction it points. If another arrow blocks its path, it turns red and you lose a heart. Find an order that lets every arrow escape to clear the board.",
+      },
+      {
+        q: "What is the best strategy for arrow puzzles?",
+        a: "Start with arrows that already have a clear path to the edge, then look for the arrows that are blocking the most others. Clearing those first opens up the board. Before a risky tap, trace the arrow's path all the way to the edge.",
+      },
+      {
+        q: "Does Arrowello work offline?",
+        a: "Yes. Levels and the Daily Challenge play without Wi-Fi or mobile data, there is no account, and your progress stays on your phone.",
+      },
+      {
+        q: "Is Arrowello free?",
+        a: "Yes, Arrowello is free to download and play on Google Play. It is supported by ads.",
+      },
+    ],
+
+    screenshots: [
+      { src: "/apps/arrowello/01.jpg", alt: "Arrowello board full of coloured arrows pointing to the edges" },
+      { src: "/apps/arrowello/02.jpg", alt: "Arrowello level 23: a circular board packed with bent arrows, three hearts and a hint button" },
+      { src: "/apps/arrowello/03.jpg", alt: "Arrowello Daily Challenge calendar with stars" },
+      { src: "/apps/arrowello/04.jpg", alt: "Arrowello level complete screen" },
+      { src: "/apps/arrowello/05.jpg", alt: "Arrowello achievements and streak rewards" },
+      { src: "/apps/arrowello/06.jpg", alt: "Arrowello arrow puzzle in dark mode" },
+      { src: "/apps/arrowello/07.jpg", alt: "Arrowello home screen" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────────────────── Bambloo ── */
+  {
+    id: "bambloo",
+    title: "Bambloo: Block Puzzle",
+    shortName: "Bambloo",
+    genre: "Block Puzzle",
+    accent: "green",
+    packageName: "com.duostrick.bambloo",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.duostrick.bambloo",
+    iconUrl: "/bambloo-icon.png",
+    operatingSystem: "Android",
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Puzzle",
+    storeUpdated: "2026-11-25",
+    containsAds: false,
+    postTags: ["bambloo", "block-puzzle"],
+    highlight: "A block puzzle with goals",
+    tagline: "Clear lines, collect bamboo and cheer on the panda, one level at a time.",
+
+    description:
+      "A calm, cheerful 8×8 block puzzle starring a friendly panda. Drop blocks, fill rows and columns to clear them, and complete each level's goal — collect bamboo, crack the ice or reach the target score. Hundreds of levels, a daily garden puzzle and an endless Classic mode. No ads, nothing to buy, plays offline.",
+
+    seoTitle: "Bambloo: Block Puzzle Game for Android — No Ads",
+    seoDescription:
+      "An 8×8 block puzzle with a panda: clear rows and columns, beat level goals, play the daily garden or endless Classic. No ads, nothing to buy, offline.",
+    schemaDescription:
+      "Bambloo: Block Puzzle is an 8×8 block puzzle game for Android. Players drag blocks onto the board and fill rows or columns to clear them, with combos for clearing several lines at once. Levels have goals such as collecting bamboo, cracking ice, clearing colours or reaching a target score. Includes hundreds of hand-tuned levels followed by endless levels and Challenge levels, a Daily garden puzzle that is the same for every player, an endless Classic mode, boosters earned by playing and unlockable garden themes. No ads, no purchases, no account; plays offline.",
+
+    keywords: [
+      "block puzzle", "block puzzle game", "block puzzle no ads", "block puzzle offline",
+      "8x8 block puzzle", "block blast style game", "panda puzzle game",
+      "line clear puzzle", "relaxing puzzle game", "brain game offline",
+    ],
+
+    intro: [
+      "Bambloo is a block puzzle with a reason to keep going. Drag blocks onto the 8×8 garden, fill a row or a column to clear it, and help the panda finish each level's goal before the board runs out of room.",
+      "When you want a break from goals, Classic mode is the familiar endless high-score game. There are no ads and nothing to buy: coins and boosters are earned by playing.",
+    ],
+
+    features: [
+      {
+        title: "Easy to learn",
+        body: "Drag blocks onto the board. Fill a full row or column and it clears. Clear several lines at once for a combo.",
+        bullets: [
+          "8×8 board, no timer and no rush",
+          "Big combos for multi-line clears",
+          "A little help after a few tries — and it always tells you",
+        ],
+      },
+      {
+        title: "Levels with goals",
+        body: "Every level asks for something different: collect bamboo, crack the ice, clear the colours or reach a target score. Hundreds of hand-tuned levels come first, then endless levels and Challenge levels.",
+      },
+      {
+        title: "Daily garden and Classic mode",
+        body: "A new daily puzzle that is the same for every player, plus an endless Classic mode for relaxed high-score runs.",
+      },
+      {
+        title: "Fair and quiet",
+        body: "Bambloo has no ads and nothing to buy.",
+        bullets: [
+          "Boosters (Hammer, Refresh, Bomb) earned by playing",
+          "Unlockable garden themes",
+          "At most one optional reminder a day",
+          "No account; plays offline",
+        ],
+      },
+    ],
+
+    faq: [
+      {
+        q: "How do you play Bambloo?",
+        a: "Drag the blocks onto the 8×8 board. When a row or a column is completely filled it clears. Each level has a goal, such as collecting bamboo or reaching a score, that you need to complete before the board fills up.",
+      },
+      {
+        q: "Does Bambloo have ads?",
+        a: "No. Bambloo has no ads and no purchases. Coins and boosters are earned by playing.",
+      },
+      {
+        q: "Can I play Bambloo offline?",
+        a: "Yes. Levels, the daily garden and Classic mode all work without an internet connection, and there is no sign-in.",
+      },
+      {
+        q: "How do I get a high score in block puzzles?",
+        a: "Keep the board open: build along the edges, keep room for the awkward 3×3 square and long 1×5 bar, and set up several lines to clear together for combos instead of clearing single lines the moment you can.",
+      },
+    ],
+
+    screenshots: [
+      { src: "/apps/bambloo/01.jpg", alt: "Bambloo panda welcoming the player to the block puzzle" },
+      { src: "/apps/bambloo/02.jpg", alt: "Bambloo 8×8 board clearing full rows and columns" },
+      { src: "/apps/bambloo/03.jpg", alt: "Bambloo level won with stars" },
+      { src: "/apps/bambloo/04.jpg", alt: "Bambloo reward chests" },
+      { src: "/apps/bambloo/05.jpg", alt: "Bambloo level map" },
+      { src: "/apps/bambloo/06.jpg", alt: "Bambloo endless Classic mode" },
+      { src: "/apps/bambloo/07.jpg", alt: "Bambloo garden themes" },
+      { src: "/apps/bambloo/08.jpg", alt: "Bambloo pick your garden screen" },
     ],
   },
 
@@ -738,6 +938,16 @@ export const APP_GROUPS: { id: AppGroup; title: string; body: string; icon: "puz
   { id: "media", title: "Media players",   body: "Players for the videos and music already on your phone, from 4K films to whole TV series.",  icon: "play",   chip: "chip-pink" },
   { id: "tools", title: "Everyday tools",  body: "Small utilities that handle PDFs and receipts on the device, without uploading your files.",     icon: "file",   chip: "chip-green" },
 ];
+
+/**
+ * Google Play URL for a button on this site. The `referrer` carries UTM tags, which
+ * Play Console reports under acquisition by campaign — so installs that start on the
+ * website can be counted. Structured data keeps the plain `playStoreUrl`.
+ */
+export function playStoreLink(app: AppEntry, medium: string, campaign: string = app.id): string {
+  const referrer = `utm_source=duostrick_site&utm_medium=${medium}&utm_campaign=${campaign}`;
+  return `${app.playStoreUrl}&referrer=${encodeURIComponent(referrer)}`;
+}
 
 export function getAllApps(): AppEntry[] {
   return apps;

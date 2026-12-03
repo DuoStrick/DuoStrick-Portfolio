@@ -11,7 +11,7 @@ const APPS = getAllApps();
 export const metadata: Metadata = {
   title: { absolute: "Android Apps & Games by DuoStrick — Free on Google Play" },
   description:
-    "Every DuoStrick Android app: Bunny Puzzle, 2048 Offline, Mediqora, AV Player, Docqora (offline PDF tools) and ReceiptVault (warranty tracker).",
+    "Every DuoStrick Android app: puzzle games Bunny Puzzle, Arrowello, Bambloo and 2048 Offline, plus Mediqora, AV Player, Docqora and ReceiptVault.",
   keywords: [
     "duostrick apps",
     "duostrick android apps",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Android Apps & Games by DuoStrick",
     description:
-      "Bunny Puzzle, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault — free Android games and apps from an indie studio.",
+      "Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault — free Android games and apps from an indie studio.",
     url: `${SITE}/apps`,
     siteName: "DuoStrick",
     type: "website",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Android Apps & Games by DuoStrick",
-    description: "Bunny Puzzle, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault — free on Google Play.",
+    description: "Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault — free on Google Play.",
   },
 };
 

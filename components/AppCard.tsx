@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { AppEntry } from "../lib/types";
+import { playStoreLink } from "../data/apps";
 import { Icon } from "./ui";
 
 /* Soft tint behind each app's artwork, keyed by the entry's accent */
@@ -77,7 +78,7 @@ export default function AppCard({ app }: { app: AppEntry }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href={app.playStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-chip btn-sm">
+        <a href={playStoreLink(app, "app_card")} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-chip btn-sm">
           <span>Get it on Google Play</span>
           <span className="chip"><Icon name="arrow-up-right" size={15} /></span>
         </a>

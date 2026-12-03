@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   /* Use absolute to bypass layout template — avoids "DuoStrick | DuoStrick" */
   title: { absolute: "DuoStrick — Indie Android Game Studio | Free Mobile Games & Apps" },
   description:
-    "Free Android games and apps from indie studio DuoStrick: Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora PDF tools and ReceiptVault.",
+    "Free Android games and apps from indie studio DuoStrick: Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
   keywords: [
     "duostrick game studio",
     "indie android game studio",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DuoStrick — Indie Android Game Studio | Free Mobile Games & Apps",
     description:
-      "Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault — free Android games and apps on Google Play, built to work offline.",
+      "Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault — free Android games and apps, built to work offline.",
     url: "https://duostrick.vercel.app",
     siteName: "DuoStrick",
     type: "website",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DuoStrick — Indie Android Game Studio",
     description:
-      "Free Android puzzle games and offline apps — Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault on Google Play.",
+      "Free Android puzzle games and offline apps — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
   },
 };
 
@@ -73,7 +73,7 @@ const APPS = getAllApps();
 
 const PROMISES = [
   { title: "Free on Google Play", body: "Every app is free to download." },
-  { title: "Works offline",       body: "All six apps work without Wi-Fi." },
+  { title: "Works offline",       body: "Every app works without Wi-Fi." },
   { title: "Files stay local",    body: "Our tools process media and PDFs on the phone." },
   { title: "Real support",        body: "We read and answer every email." },
 ];

@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.duostrick.arrowello",
+      "sha256_cert_fingerprints": [
+        "42:43:1E:8C:E3:9B:15:E9:C2:A4:EE:9B:0E:73:CA:C9:6A:87:D4:AC:D8:97:B5:9A:D6:44:B7:15:63:15:38:DF",
+        "70:B4:9A:0E:D9:45:8E:9E:80:97:95:44:04:AD:DA:D0:1C:56:BE:E5:F6:49:87:28:02:28:14:C5:A6:F9:02:FF"
+      ]
+    }
+  }
+]

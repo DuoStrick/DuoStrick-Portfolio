@@ -59,6 +59,8 @@ We built [**ReceiptVault: Warranty Tracker**](/apps/receiptvault) to make that r
 
 Need to send an invoice as a PDF for a claim? Here's [how to compress and merge PDFs offline](/blog/compress-merge-pdf-offline-android-docqora).
 
+Already lost a receipt for something that's broken? Read [how to still claim a warranty without the receipt](/blog/lost-receipt-warranty-claim).
+
 ## Start With the Expensive Things
 
 You don't need to log every purchase from the last five years. Start with the ten most expensive items in your home, then add new ones as you buy them. The first time a reminder catches a fault before the warranty ends, it has paid for the habit.

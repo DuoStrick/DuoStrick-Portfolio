@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { marked } from "marked";
 import { getAllSlugs, getPostBySlug, getRelatedPosts, extractHeadings } from "../../../lib/posts";
-import { getAppById, getAppForPostTags } from "../../../data/apps";
+import { getAppById, getAppForPostTags, playStoreLink } from "../../../data/apps";
 import { formatDate, categoryClass } from "../../../lib/postUtils";
 import { Breadcrumb, Icon, JsonLd, TextLink } from "../../../components/ui";
 
@@ -120,6 +120,7 @@ export default async function BlogPostPage({
   /* ── Pick the app CTA from the post's tags; falls back to 2048 ── */
   const ctaApp = getAppForPostTags(post.tags) ?? getAppById("2048-offline")!;
   const ctaAppHref = `/apps/${ctaApp.id}`;
+  const ctaPlayHref = playStoreLink(ctaApp, "blog", post.slug);
 
   /* ── Structured data ─────────────────────────────────────── */
   const articleSchema = {
@@ -281,7 +282,7 @@ export default async function BlogPostPage({
                 <p className="small body mt-1">{ctaApp.tagline}</p>
                 <div className="mt-2"><TextLink href={ctaAppHref} brand>{`All ${ctaApp.shortName} features`}</TextLink></div>
               </div>
-              <a href={ctaApp.playStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-chip btn-sm shrink-0">
+              <a href={ctaPlayHref} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-chip btn-sm shrink-0">
                 <span>Google Play</span>
                 <span className="chip"><Icon name="arrow-up-right" size={15} /></span>
               </a>
@@ -327,7 +328,7 @@ export default async function BlogPostPage({
               <Image src={ctaApp.iconUrl} alt={`${ctaApp.title} icon`} width={64} height={64} className="rounded-[16px] mx-auto mb-3" />
               <p style={{ fontWeight: 750, letterSpacing: "-0.02em" }}>{ctaApp.shortName}</p>
               <p className="small mt-1 mb-4" style={{ color: "var(--muted)" }}>{ctaApp.tagline}</p>
-              <a href={ctaApp.playStoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm w-full justify-center">
+              <a href={ctaPlayHref} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm w-full justify-center">
                 Download free
               </a>
             </div>

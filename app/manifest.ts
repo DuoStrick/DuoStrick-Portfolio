@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "DuoStrick — Indie Android Game Studio",
     short_name: "DuoStrick",
     description:
-      "Free Android games and apps from indie studio DuoStrick — Bunny Puzzle, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
+      "Free Android games and apps from indie studio DuoStrick — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault.",
     start_url: "/",
     scope: "/",
     display: "standalone",
