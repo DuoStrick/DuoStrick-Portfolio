@@ -473,23 +473,23 @@ export const apps: AppEntry[] = [
     packageName: "com.duostrick.avplayer",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.duostrick.avplayer",
     iconUrl: "/avplayer-icon.png",
-    operatingSystem: "Android 8.0+",
+    operatingSystem: "Android 7.1+",
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "Video Player",
-    storeUpdated: "2026-08-13",
+    storeUpdated: "2026-11-15",
     containsAds: true,
     postTags: ["av-player", "av-player-android"],
     highlight: "Plays almost any video or song",
     tagline: "All-format video & music player with equalizer & volume boost. Works offline.",
 
     description:
-      "All-format HD video player and offline MP3 music player for Android. Supports MP4, MKV, AVI, FLAC and more. Features 4K playback, Picture-in-Picture, gesture controls, subtitles, a built-in equalizer and volume booster, and 8 premium themes. Works fully offline.",
+      "All-format HD video player and offline MP3 music player for Android. Supports MP4, MKV, AVI, FLAC and more. Features hardware-accelerated playback up to 4K, Picture-in-Picture, gesture controls, embedded subtitle and audio track selection, a built-in equalizer and volume booster, and 8 premium themes. Works fully offline.",
 
-    seoTitle: "AV Player: 4K Video & Offline MP3 Player for Android",
+    seoTitle: "AV Player: Video Player up to 4K & Offline MP3 Player",
     seoDescription:
-      "Free all-format Android video and music player. Plays MP4, MKV, AVI, FLAC with 4K playback, equalizer, volume boost, PiP and gesture controls. Works offline.",
+      "Free all-format Android video and music player. Plays MP4, MKV, AVI, FLAC up to 4K, with equalizer, volume boost, PiP and gesture controls. Works offline.",
     schemaDescription:
-      "AV Player is a free all-format video and offline MP3 music player for Android. It plays MP4, MKV, AVI, MOV, FLV, WMV, 3GP, M4V and WEBM video and MP3, FLAC, WAV, AAC, OGG and M4A audio with hardware-accelerated 4K playback. Features include a built-in equalizer and volume booster, Picture-in-Picture, gesture controls, subtitle support, sleep timer, trash and restore, and eight themes. Works fully offline.",
+      "AV Player is a free all-format video and offline MP3 music player for Android. It plays MP4, MKV, WEBM, AVI, MOV, 3GP, M4V, TS and FLV video and MP3, FLAC, WAV, AAC, OGG, OPUS and M4A audio with hardware-accelerated decoding, including 4K on devices whose hardware supports it. Features include a built-in equalizer and volume booster, Picture-in-Picture, gesture controls, embedded subtitle and audio track selection, sleep timer, a Bin with 30-day restore, and eight themes. Works fully offline.",
 
     keywords: [
       "av player", "av player android", "av player app",
@@ -497,24 +497,24 @@ export const apps: AppEntry[] = [
       "mkv player android", "flac player android", "mp3 player android offline",
       "video player with equalizer", "volume booster video player",
       "picture in picture video player android", "gesture video player",
-      "subtitle video player android", "offline media player android",
+      "embedded subtitle video player android", "offline media player android",
       "amoled video player theme",
     ],
 
     intro: [
-      "AV Player is a fast, all-in-one video and music player for Android. It plays almost any file you throw at it — MP4, MKV, AVI, MOV, FLV, MP3, FLAC, WAV — with smooth HD and 4K playback, fully offline.",
+      "AV Player is a fast, all-in-one video and music player for Android. It plays almost any file you throw at it — MP4, MKV, AVI, MOV, FLV, MP3, FLAC, WAV — with hardware-accelerated HD playback (up to 4K where your device supports it), fully offline.",
       "One app replaces your video player, music player, equalizer and volume booster.",
     ],
 
     features: [
       {
         title: "All-format video playback",
-        body: "Hardware-accelerated 4K, Full HD and HD playback that stays smooth even on low-end devices.",
+        body: "Hardware-accelerated HD and Full HD playback, and 4K on devices whose hardware supports it.",
         bullets: [
-          "MP4, MKV, AVI, MOV, FLV, WMV, 3GP, M4V and WEBM",
-          "Hardware acceleration for 4K and Full HD",
+          "MP4, MKV, WEBM, AVI, MOV, 3GP, M4V, TS and FLV",
+          "Hardware-accelerated decoding, up to 4K on supported devices",
           "Pinch to zoom and resize",
-          "Resume from where you left off",
+          "Resume from where you left off, with a frame preview",
         ],
       },
       {
@@ -525,20 +525,21 @@ export const apps: AppEntry[] = [
         title: "Offline MP3 music player",
         body: "Turn your phone into a high-quality offline music player with fast library browsing.",
         bullets: [
-          "MP3, FLAC, WAV, AAC, OGG and M4A",
+          "MP3, FLAC, WAV, AAC, OGG, OPUS and M4A",
           "Background playback",
-          "Lock screen controls",
+          "Lock screen and notification controls",
+          "Mini player and queue with shuffle and repeat",
         ],
       },
       {
         title: "Advanced playback controls",
         body: "Everything you need while something is playing, without hunting for tiny buttons.",
         bullets: [
-          "Gesture controls for brightness, volume and seek",
+          "Swipe for brightness and volume, double-tap to skip 10 seconds",
           "Picture-in-Picture (PiP) for multitasking",
           "Playback speed from 0.25× to 2×",
-          "Subtitle support — SRT, SSA, ASS and VTT",
-          "Screen lock and sleep timer",
+          "Embedded subtitle tracks (SRT, SSA/ASS, VTT inside MKV/MP4) and audio track switching",
+          "Screen lock, orientation lock and sleep timer",
         ],
       },
       {
@@ -546,35 +547,35 @@ export const apps: AppEntry[] = [
         body: "AV Player scans and organises your whole media library.",
         bullets: [
           "Folders shown right on the home screen",
-          "Move files to Trash and restore them, or delete permanently",
-          "Sort by name, date, size or duration",
-          "Quick search across all video and audio",
-          "Recently played and recently added",
-          "Hide private folders",
+          "Move files to the Bin and restore them within 30 days, or delete permanently",
+          "Sort by name, date or size",
+          "Quick search across videos, music, folders and playlists",
+          "Continue Watching, Continue Listening, New Videos and New Music",
+          "Favorites and playlists that mix music and video",
         ],
       },
       {
         title: "Clean, modern interface",
-        body: "Minimal, premium design with smooth animations and eight themes — Light, Dark, AMOLED Black, Midnight Blue, Sunset Amber, Ocean Deep, Neon Music and Cinematic Dark. Lightweight, with low battery and RAM usage.",
+        body: "Minimal, premium design with smooth animations and eight themes — Midnight Glow (the default), Cinematic Dark, Neon Music, Minimal Light, Midnight Blue, AMOLED Black, Sunset Amber and Ocean Deep. Lightweight, with low battery and RAM usage.",
       },
     ],
 
     faq: [
       {
         q: "How do gesture controls work in AV Player?",
-        a: "Swipe up or down on the left half of the screen to adjust brightness. Swipe up or down on the right half to adjust volume. Swipe left or right anywhere on the screen to seek forward or backward. These gestures work in both portrait and landscape modes.",
+        a: "Swipe up or down on the left half of the screen to adjust brightness. Swipe up or down on the right half to adjust volume. Double-tap the left or right side to skip 10 seconds back or forward. Pinch to zoom. To seek further, drag the progress bar. These gestures work in both portrait and landscape modes.",
       },
       {
         q: "Why won't AV Player play my video file?",
-        a: "AV Player supports MP4, MKV, AVI, MOV, FLV, WMV, 3GP, M4V, WEBM and TS video formats, and MP3, FLAC, WAV, AAC, OGG and M4A audio formats. If your file doesn't play, try converting it to MP4 or MKV, and make sure the app has permission to access your storage in Android settings.",
+        a: "AV Player supports MP4, MKV, WEBM, AVI, MOV, 3GP, M4V, TS and FLV video formats, and MP3, FLAC, WAV, AAC, OGG, OPUS and M4A audio formats. WMV is not supported. If your file doesn't play, try converting it to MP4 or MKV, and make sure the app has permission to access your storage in Android settings.",
       },
       {
         q: "How do I enable Picture-in-Picture (PiP)?",
-        a: "While a video is playing, pull down from the top of the video to enter PiP mode, or press your device's Home button. The video shrinks to a floating window you can position anywhere. Android 8.0 (Oreo) or higher is required.",
+        a: "While a video is playing, press your device's Home button, or tap the PiP button in the player's bottom bar. The video shrinks to a floating window you can position anywhere. Android 8.0 (Oreo) or higher is required.",
       },
       {
-        q: "How do I hide a folder in AV Player?",
-        a: "Long-press any folder in the file browser, then tap Hide folder. The folder disappears from the main library view. To unhide it, go to Settings → Hidden Folders, select the folder and tap Restore.",
+        q: "Can I get back a file I deleted in AV Player?",
+        a: "Yes, if you moved it to the Bin. Deleted files stay in the Bin for 30 days, and you can restore them from there at any time in that window. Files you delete permanently cannot be recovered.",
       },
       {
         q: "Does the volume booster work for video as well as music?",

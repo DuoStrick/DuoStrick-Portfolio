@@ -47,11 +47,11 @@ export const metadata: Metadata = {
 const faqItems = [
   {
     q: "How do gesture controls work in AV Player?",
-    a: "Swipe up or down on the left half of the screen to adjust brightness. Swipe up or down on the right half to adjust volume. Swipe left or right anywhere on the screen to seek forward or backward. These gestures work in both portrait and landscape modes.",
+    a: "Swipe up or down on the left half of the screen to adjust brightness. Swipe up or down on the right half to adjust volume. Double-tap the left or right side to skip 10 seconds back or forward. Pinch to zoom. To seek further, drag the progress bar. These gestures work in both portrait and landscape modes.",
   },
   {
     q: "Why won't AV Player play my video file?",
-    a: "AV Player supports MP4, MKV, AVI, MOV, FLV, WMV, 3GP, M4V, WEBM, and TS video formats, and MP3, FLAC, WAV, AAC, OGG, and M4A audio formats. If your file doesn't play, try converting it to MP4 or MKV. Make sure the app has permission to access your storage in your Android settings.",
+    a: "AV Player supports MP4, MKV, WEBM, AVI, MOV, 3GP, M4V, TS, and FLV video formats, and MP3, FLAC, WAV, AAC, OGG, OPUS, and M4A audio formats. WMV is not supported. If your file doesn't play, try converting it to MP4 or MKV. Make sure the app has permission to access your storage in your Android settings.",
   },
   {
     q: "How do I reach a high tile in 2048 Offline?",
@@ -63,7 +63,7 @@ const faqItems = [
   },
   {
     q: "How do I enable Picture-in-Picture (PiP) in AV Player?",
-    a: "While a video is playing, pull down from the top of the video to instantly enter PiP mode, or press your device's Home button. The video will shrink to a floating window you can position anywhere on your screen. Android 8.0 (Oreo) or higher is required for PiP.",
+    a: "While a video is playing, press your device's Home button, or tap the PiP button in the player's bottom bar. The video will shrink to a floating window you can position anywhere on your screen. Android 8.0 (Oreo) or higher is required for PiP.",
   },
   {
     q: "Why isn't Mediqora grouping my episodes into a series?",
@@ -98,8 +98,8 @@ const faqItems = [
     a: "Please email support@tradeslook.com with the following details: your device model, Android version, app version (found in Settings → About), and a description of what happened. Screenshots or a screen recording are very helpful. We respond to all reports.",
   },
   {
-    q: "How do I hide a folder in AV Player?",
-    a: "Long-press any folder in the file browser, then tap 'Hide folder'. The folder will disappear from the main library view. To unhide it, go to Settings → Hidden Folders, select the folder, and tap Restore.",
+    q: "Can I get back a file I deleted in AV Player?",
+    a: "Yes, if you moved it to the Bin. Open Settings → Bin: deleted files stay there for 30 days and you can restore them at any time in that window. Files you delete permanently cannot be recovered.",
   },
 ];
 
