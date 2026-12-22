@@ -115,6 +115,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Browser game ─── */}
+      <section className="section">
+        <div className="wrap">
+          <Reveal>
+            <SectionHead
+              align="center"
+              eyebrow="Play in your browser"
+              title="Marginfox:"
+              accent="cryptograms from classic books."
+              lead="A fox swapped the letters in the great books. Crack the code, put the lines back, and come back for a new daily puzzle. No download and no account."
+            />
+            <div className="flex flex-wrap justify-center gap-3 mt-8">
+              <ButtonLink href="https://marginfox.pages.dev/" external>Play Marginfox</ButtonLink>
+              <ButtonLink href="https://marginfox.pages.dev/printable-cryptograms/" variant="light" external>Print puzzles</ButtonLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── What we make ─── */}
       <section className="section">
         <div className="wrap">

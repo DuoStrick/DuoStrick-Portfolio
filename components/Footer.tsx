@@ -34,6 +34,7 @@ export default function Footer() {
             <p className="eyebrow mb-5">Explore</p>
             <ul className="flex flex-col gap-3">
               <li><Link href="/apps">All apps</Link></li>
+              <li><a href="https://marginfox.pages.dev/">Marginfox (browser game)</a></li>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/about">About DuoStrick</Link></li>
               <li><Link href="/support">Support &amp; FAQ</Link></li>
