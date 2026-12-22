@@ -35,6 +35,8 @@ export default function Footer() {
             <ul className="flex flex-col gap-3">
               <li><Link href="/apps">All apps</Link></li>
               <li><a href="https://marginfox.pages.dev/">Marginfox (browser game)</a></li>
+              <li><a href="https://alibilane.pages.dev/">Alibi Lane (browser game)</a></li>
+              <li><a href="https://nonoglow.pages.dev/">Nonoglow (browser game)</a></li>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/about">About DuoStrick</Link></li>
               <li><Link href="/support">Support &amp; FAQ</Link></li>

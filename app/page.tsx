@@ -11,6 +11,12 @@ import { softwareApplicationSchema, appListSchema } from "../lib/appSchema";
 import { getAllPosts } from "../lib/posts";
 import { HOME_FAQ, PRINCIPLES, SITE_URL } from "../lib/studio";
 
+const WEB_GAMES = [
+  { name: "Marginfox", href: "https://marginfox.pages.dev/", image: "/web/marginfox.jpg", scene: "a snowy night outside a lit library", text: "A little fox is stealing letters from the library. Crack the code to get them back." },
+  { name: "Alibi Lane", href: "https://alibilane.pages.dev/", image: "/web/alibilane.jpg", scene: "a purple house at night with people in the windows", text: "Things keep vanishing at number 9. Work out who was where, then watch what really happened." },
+  { name: "Nonoglow", href: "https://nonoglow.pages.dev/", image: "/web/nonoglow.jpg", scene: "a harbour town in the rain with its windows lit", text: "A storm put out the whole town. Solve each picture to turn its lights back on." },
+];
+
 export const metadata: Metadata = {
   /* Use absolute to bypass layout template — avoids "DuoStrick | DuoStrick" */
   title: { absolute: "DuoStrick — Indie Android Game Studio | Free Mobile Games & Apps" },
@@ -115,22 +121,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Browser game ─── */}
+      {/* ── Browser games ─── */}
       <section className="section">
         <div className="wrap">
           <Reveal>
             <SectionHead
               align="center"
               eyebrow="Play in your browser"
-              title="Marginfox:"
-              accent="cryptograms from classic books."
-              lead="A fox swapped the letters in the great books. Crack the code, put the lines back, and come back for a new daily puzzle. No download and no account."
+              title="Short films"
+              accent="you can play."
+              lead="Three free puzzle games with a story. Solve a puzzle and the next scene plays. No download and no account."
             />
-            <div className="flex flex-wrap justify-center gap-3 mt-8">
-              <ButtonLink href="https://marginfox.pages.dev/" external>Play Marginfox</ButtonLink>
-              <ButtonLink href="https://marginfox.pages.dev/printable-cryptograms/" variant="light" external>Print puzzles</ButtonLink>
-            </div>
           </Reveal>
+          <div className="grid gap-6 mt-10 md:grid-cols-3">
+            {WEB_GAMES.map((game) => (
+              <Reveal key={game.href}>
+                <a href={game.href} className="card block h-full overflow-hidden">
+                  <Image src={game.image} alt={`${game.name}: ${game.scene}`} width={800} height={420} className="w-full h-auto" />
+                  <span className="block p-5">
+                    <strong className="block text-xl">{game.name}</strong>
+                    <span className="block mt-1">{game.text}</span>
+                    <span className="block mt-3 font-semibold underline">Play {game.name}</span>
+                  </span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
