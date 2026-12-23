@@ -34,6 +34,11 @@ export default function Footer() {
             <p className="eyebrow mb-5">Explore</p>
             <ul className="flex flex-col gap-3">
               <li><Link href="/apps">All apps</Link></li>
+              <li><a href="https://islemend.pages.dev/">Islemend (browser game)</a></li>
+              <li><a href="https://embersneeze.pages.dev/">Embersneeze (browser game)</a></li>
+              <li><a href="https://mailferry.pages.dev/">Mailferry (browser game)</a></li>
+              <li><a href="https://toyblink.pages.dev/">Toyblink (browser game)</a></li>
+              <li><a href="https://knotbreeze.pages.dev/">Knotbreeze (browser game)</a></li>
               <li><a href="https://marginfox.pages.dev/">Marginfox (browser game)</a></li>
               <li><a href="https://alibilane.pages.dev/">Alibi Lane (browser game)</a></li>
               <li><a href="https://nonoglow.pages.dev/">Nonoglow (browser game)</a></li>

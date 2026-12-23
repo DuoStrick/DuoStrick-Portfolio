@@ -12,6 +12,11 @@ import { getAllPosts } from "../lib/posts";
 import { HOME_FAQ, PRINCIPLES, SITE_URL } from "../lib/studio";
 
 const WEB_GAMES = [
+  { name: "Islemend", href: "https://islemend.pages.dev/", image: "/web/islemend.jpg", scene: "a farm on a floating island with three pieces out of place", text: "The sky islands broke in a storm. Swap the tiles to put each one back together." },
+  { name: "Embersneeze", href: "https://embersneeze.pages.dev/", image: "/web/embersneeze.jpg", scene: "a small dragon sneezing sweets beside a shelf of potions", text: "The village dragon has a cold, so nobody has fire. Sort the potions and brew the cure." },
+  { name: "Mailferry", href: "https://mailferry.pages.dev/", image: "/web/mailferry.jpg", scene: "a mail boat arriving at a dock where animals wait", text: "Play cards one higher or one lower and bring the post across the lake." },
+  { name: "Toyblink", href: "https://toyblink.pages.dev/", image: "/web/toyblink.jpg", scene: "a night guard next to a duck, a bear and a robot", text: "The lights blink and the toys have moved. Help the night guard find what changed." },
+  { name: "Knotbreeze", href: "https://knotbreeze.pages.dev/", image: "/web/knotbreeze.jpg", scene: "two children flying a kite on a windy beach", text: "All the kites are tied up in one big knot. Untangle the strings and let them fly." },
   { name: "Marginfox", href: "https://marginfox.pages.dev/", image: "/web/marginfox.jpg", scene: "a snowy night outside a lit library", text: "A little fox is stealing letters from the library. Crack the code to get them back." },
   { name: "Alibi Lane", href: "https://alibilane.pages.dev/", image: "/web/alibilane.jpg", scene: "a purple house at night with people in the windows", text: "Things keep vanishing at number 9. Work out who was where, then watch what really happened." },
   { name: "Nonoglow", href: "https://nonoglow.pages.dev/", image: "/web/nonoglow.jpg", scene: "a harbour town in the rain with its windows lit", text: "A storm put out the whole town. Solve each picture to turn its lights back on." },
@@ -130,10 +135,10 @@ export default function Home() {
               eyebrow="Play in your browser"
               title="Short films"
               accent="you can play."
-              lead="Three free puzzle games with a story. Solve a puzzle and the next scene plays. No download and no account."
+              lead="Eight free puzzle games with a story. Solve a puzzle and the next scene plays. No download and no account."
             />
           </Reveal>
-          <div className="grid gap-6 mt-10 md:grid-cols-3">
+          <div className="grid gap-6 mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {WEB_GAMES.map((game) => (
               <Reveal key={game.href}>
                 <a href={game.href} className="card block h-full overflow-hidden">
