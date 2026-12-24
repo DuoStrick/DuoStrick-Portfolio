@@ -5,7 +5,7 @@ import { useState } from "react";
  * Write here, send from your own email. The address is on no page: it is put together only when a button is pressed,
  * which also keeps it away from programs that collect addresses. To change it, change these two parts.
  */
-const TO = ["bharadiyabhargav2002", "gmail.com"];
+const TO = ["hello", "duostrick.com"];
 
 const TOPICS = [
   { name: "A problem", subject: "Something is broken", hint: "Which game or app is it, on which phone or browser, and what happened just before?" },
