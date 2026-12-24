@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "old-address",
+  "redirects": [
+    { "source": "/arrowello/daily", "destination": "https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3Ddaily_link", "permanent": false },
+    { "source": "/arrowello/:path*", "destination": "https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3Dlink", "permanent": false },
+    { "source": "/((?!\\.well-known/|app-ads\\.txt$|googlef09f87cc6a0a7b63\\.html$).*)", "destination": "https://duostrick.com/$1", "statusCode": 301 }
+  ]
+}
