@@ -23,7 +23,7 @@ function cards(): Card[] {
     { path: "puzzle-tools", title: "Free solvers, makers and pages to print", image: "/film/garden.webp" },
     { path: "about", title: "We make puzzles that go somewhere", image: "/film/isl-castle.webp", icon: true },
     { path: "support", title: "How can we help?", image: "/film/isl-fair.webp", icon: true },
-    { path: "subscribe", title: "Hear about new games", image: "/film/isl-japan.webp", icon: true },
+    { path: "contact", title: "Write to us, we read every message", image: "/film/boat.webp", icon: true },
     { path: "apps", title: "Android apps that work offline", image: "/mediqora-icon.png", icon: true, bg: "#2c3f8f" },
     ...WEB_GAMES.map((g) => ({ path: `games/${g.id}`, title: g.headline, image: `/games/${g.id}/wide.webp`, bg: g.look.bg })),
     ...getAllApps().map((a) => ({ path: `${appGroup(a) === "games" ? "games" : "apps"}/${a.id}`, title: `${a.shortName}: ${/^[A-Z]([a-z]| )/.test(a.highlight) ? a.highlight[0].toLowerCase() + a.highlight.slice(1) : a.highlight}`, image: a.iconUrl, icon: true, bg: ANDROID_LOOK[a.id] ?? "#2c3f8f" })),

@@ -5,7 +5,7 @@
 import { appHref, getAllApps } from "../../data/apps";
 import { WEB_GAMES, toolUrl } from "../../data/webgames";
 import { getAllPosts, getPostBySlug } from "../../lib/posts";
-import { ABOUT, FOUNDED, HOME_FAQ, PLAY_DEV_URL, SITE_URL, SUPPORT_EMAIL, TAGLINE } from "../../lib/studio";
+import { ABOUT, FOUNDED, HOME_FAQ, PLAY_DEV_URL, SITE_URL, CONTACT_URL, TAGLINE } from "../../lib/studio";
 
 export const dynamic = "force-static";
 
@@ -16,7 +16,7 @@ export function GET() {
     "",
     `> ${TAGLINE}. ${ABOUT}`,
     "",
-    `DuoStrick is an independent game studio founded in ${FOUNDED}. Website: ${SITE_URL}. Google Play developer page: ${PLAY_DEV_URL}. Support: ${SUPPORT_EMAIL}.`,
+    `DuoStrick is an independent game studio founded in ${FOUNDED}. Website: ${SITE_URL}. Google Play developer page: ${PLAY_DEV_URL}. Contact: ${CONTACT_URL}.`,
     "",
     "## Studio FAQ",
     "",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ANDROID_GAMES, TOOL_APPS } from "../lib/catalog";
 import { WEB_GAMES } from "../data/webgames";
-import { ITCH_URL, PLAY_DEV_URL, SUPPORT_EMAIL, TAGLINE } from "../lib/studio";
+import { ITCH_URL, PLAY_DEV_URL, TAGLINE } from "../lib/studio";
 import { Wordmark } from "./brand/Logo";
 
 export default function Footer() {
@@ -31,15 +31,15 @@ export default function Footer() {
               <li><Link href="/news">News</Link></li>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/puzzle-tools">Puzzle tools</Link></li>
-              <li><Link href="/subscribe">New game updates</Link></li>
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/support">Support</Link></li>
+              <li><Link href="/contact">Contact us</Link></li>
             </ul>
           </nav>
         </div>
         <div className="footer-end">
           <span>© {new Date().getFullYear()} DuoStrick</span>
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          <Link href="/contact">Contact</Link>
           <a href={PLAY_DEV_URL} target="_blank" rel="noopener">Google Play</a>
           <a href={ITCH_URL} target="_blank" rel="noopener">itch.io</a>
           <Link href="/privacy-policy">Privacy</Link>

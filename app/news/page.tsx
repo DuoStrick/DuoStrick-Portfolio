@@ -1,4 +1,4 @@
-import Newsletter from "../../components/site/Newsletter";
+import ContactBox from "../../components/site/ContactBox";
 import PageHead from "../../components/site/PageHead";
 import StoryCard from "../../components/site/StoryCard";
 import { JsonLd } from "../../components/ui";
@@ -23,7 +23,7 @@ export default function NewsPage() {
         <StoryCard story={first} first />
         <div className={`stories ${rest.length === 4 ? "four" : ""}`}>{rest.map((s) => <StoryCard key={s.href} story={s} />)}</div>
       </div>
-      <div className="wrap" style={{ paddingBottom: "6rem" }}><Newsletter /></div>
+      <div className="wrap" style={{ paddingBottom: "6rem" }}><ContactBox /></div>
     </>
   );
 }

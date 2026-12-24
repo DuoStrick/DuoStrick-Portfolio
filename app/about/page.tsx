@@ -6,7 +6,7 @@ import Shapes from "../../components/site/Shapes";
 import { FaqList, JsonLd, faqSchema } from "../../components/ui";
 import { WEB_GAMES } from "../../data/webgames";
 import { ANDROID_GAMES, TOOL_APPS } from "../../lib/catalog";
-import { ABOUT, FOUNDED, HOME_FAQ, ITCH_URL, PLAY_DEV_URL, PRINCIPLES, SITE_URL, SUPPORT_EMAIL } from "../../lib/studio";
+import { ABOUT, FOUNDED, HOME_FAQ, ITCH_URL, PLAY_DEV_URL, PRINCIPLES, SITE_URL } from "../../lib/studio";
 
 const URL = `${SITE_URL}/about`;
 export const metadata = pageMeta({
@@ -42,7 +42,7 @@ export default function AboutPage() {
       </div></section>
 
       <section className="section"><div className="wrap split">
-        <div><h2 className="display-2">Write to us</h2><p className="lead" style={{ marginTop: "0.9rem" }}>A bug, an idea, or a level you can&apos;t crack. We read every message.</p><a href={`mailto:${SUPPORT_EMAIL}`} className="btn btn-sun" style={{ marginTop: "1.4rem" }}>{SUPPORT_EMAIL}</a>
+        <div><h2 className="display-2">Write to us</h2><p className="lead" style={{ marginTop: "0.9rem" }}>A bug, an idea, or a level you can&apos;t crack. We read every message.</p><Link href="/contact" className="btn btn-sun" style={{ marginTop: "1.4rem" }}>Contact us</Link>
           <Image src="/film/isl-farm.webp" alt="" width={420} height={383} className="mt-10 hidden md:block" /></div>
         <div><h2 className="display-2">Good to know</h2><div className="mt-6"><FaqList items={HOME_FAQ} /></div></div>
       </div></section>

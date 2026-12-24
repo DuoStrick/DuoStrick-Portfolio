@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Film from "../components/film/Film";
 import GameCard from "../components/site/GameCard";
-import Newsletter from "../components/site/Newsletter";
+import ContactBox from "../components/site/ContactBox";
 import Shapes from "../components/site/Shapes";
 import StoryCard from "../components/site/StoryCard";
 import Reveal from "../components/Reveal";
@@ -56,7 +56,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap"><Reveal><Newsletter /></Reveal></section>
+      <section className="wrap"><Reveal><ContactBox /></Reveal></section>
 
       <section className="section">
         <div className="wrap split" style={{ alignItems: "center" }}>

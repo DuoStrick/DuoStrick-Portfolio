@@ -11,7 +11,8 @@ export const ABOUT =
   "DuoStrick is an independent studio that makes small puzzle games with a story inside. Play them free in your browser or get them on Google Play, next to a few Android apps that keep your files on your phone.";
 export const HOME_TITLE = "DuoStrick: free puzzle games with a story";
 export const HOME_TEXT = "Free puzzle games with a story inside: jigsaws, solitaire, nonograms, logic and more. Play in your browser with no download, or get them on Google Play.";
-export const SUPPORT_EMAIL = "support@tradeslook.com";
+/** Visitors write to us here. The address itself is only in components/site/WriteBox.tsx. */
+export const CONTACT_URL = `${SITE_URL}/contact`;
 export const PLAY_DEV_URL = "https://play.google.com/store/apps/dev?id=8989641209983926608";
 export const ITCH_URL = "https://duostrick.itch.io";
 export const FOUNDED = "2024";
@@ -35,7 +36,7 @@ export const HOME_FAQ: FaqEntry[] = [
   },
   {
     q: "How do I get help or report a bug?",
-    a: "Look at the Support page first, or write to support@tradeslook.com and tell us the game, your device and what happened. We read every message.",
+    a: "Look at the Support page first. If the answer isn't there, write to us from the Contact page and tell us the game, your device and what happened. We read every message.",
   },
 ];
 

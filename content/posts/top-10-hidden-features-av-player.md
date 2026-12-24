@@ -102,6 +102,6 @@ Combined with full-screen video, it creates a theater-like experience on your An
 
 ---
 
-AV Player is updated regularly based on user feedback. If there's a feature you'd like to see added, email us at support@tradeslook.com. We build the features our users actually ask for.
+AV Player is updated regularly based on user feedback. If there's a feature you'd like to see added, [write to us](/contact). We build the features our users actually ask for.
 
 Download AV Player free on Google Play — free to use, no account and no paywall.

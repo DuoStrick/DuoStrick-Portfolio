@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NEWSLETTER_ON } from "../../components/site/Newsletter";
+import Link from "next/link";
 import { JsonLd, TextLink } from "../../components/ui";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ const breadcrumbSchema = {
 };
 
 export default function PrivacyPolicy() {
-  const updated = "December 8, 2026";
+  const updated = "December 24, 2026";
 
   return (
     <div className="wrap" style={{ maxWidth: 880, paddingBlock: "8.5rem 6rem" }}>
@@ -51,13 +51,6 @@ export default function PrivacyPolicy() {
           AdMob) to improve our services. This data does not personally identify you. We do not collect names, email
           addresses, or account credentials within the apps themselves.
         </p>
-
-        {NEWSLETTER_ON && (
-          <p>
-            If you sign up for our emails about new games, your address is stored by Buttondown, the service that sends
-            them. We use it only for those emails, and every email has a link to leave.
-          </p>
-        )}
 
         <h2>2. Advertising &amp; Analytics</h2>
         <p>
@@ -317,7 +310,7 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             Data already collected by the Google SDKs is retained and deleted under Google&rsquo;s policies. You
-            can also email us at <a href="mailto:support@tradeslook.com">support@tradeslook.com</a> with any
+            can also write to us from our <Link href="/contact">contact page</Link> with any
             privacy request.
           </li>
         </ul>
@@ -330,8 +323,8 @@ export default function PrivacyPolicy() {
         <h2>6. Children&rsquo;s Privacy</h2>
         <p>
           Our services do not knowingly collect personal information from children under 13. If you are a parent or
-          guardian and believe your child has provided us with personal information, please contact us at{" "}
-          <a href="mailto:support@tradeslook.com">support@tradeslook.com</a> so we can delete it.
+          guardian and believe your child has provided us with personal information, please write to us from our{" "}
+          <Link href="/contact">contact page</Link> so we can delete it.
         </p>
 
         <h2>7. Data Retention</h2>
@@ -343,8 +336,8 @@ export default function PrivacyPolicy() {
         <h2>8. Your Rights</h2>
         <p>
           Depending on your jurisdiction, you may have the right to access, correct, or delete personal data we hold
-          about you. To make such a request, please email{" "}
-          <a href="mailto:support@tradeslook.com">support@tradeslook.com</a>.
+          about you. To make such a request, please write to us from our{" "}
+          <Link href="/contact">contact page</Link>.
         </p>
 
         <h2>9. Changes to This Policy</h2>
@@ -355,8 +348,8 @@ export default function PrivacyPolicy() {
 
         <h2>10. Contact Us</h2>
         <p>
-          If you have any questions or concerns about this policy, please contact us at{" "}
-          <a href="mailto:support@tradeslook.com">support@tradeslook.com</a>.
+          If you have any questions or concerns about this policy, please write to us from our{" "}
+          <Link href="/contact">contact page</Link>.
         </p>
       </div>
 

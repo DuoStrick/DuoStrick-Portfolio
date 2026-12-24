@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Blog", href: "/blog" },
   { label: "Puzzle tools", href: "/puzzle-tools" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** One solid bar that floats over every picture, so it can always be read. */

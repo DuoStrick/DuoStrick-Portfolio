@@ -3,7 +3,7 @@ import { Figtree, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { ABOUT, FOUNDED, HOME_TEXT, HOME_TITLE, ITCH_URL, PLAY_DEV_URL, SITE_URL, SUPPORT_EMAIL, TAGLINE } from "../lib/studio";
+import { ABOUT, FOUNDED, HOME_TEXT, HOME_TITLE, ITCH_URL, PLAY_DEV_URL, SITE_URL, CONTACT_URL, TAGLINE } from "../lib/studio";
 
 const text = Figtree({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 const title = Outfit({ subsets: ["latin"], variable: "--font-title", display: "swap" });
@@ -59,7 +59,6 @@ const organizationSchema = {
   image: `${SITE_URL}/share/home.png`,
   description: ABOUT,
   slogan: TAGLINE,
-  email: SUPPORT_EMAIL,
   foundingDate: FOUNDED,
   sameAs: [PLAY_DEV_URL, ITCH_URL],
   /* Entity facts for answer engines: what the studio makes and knows about */
@@ -70,7 +69,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    email: SUPPORT_EMAIL,
+    url: CONTACT_URL,
     availableLanguage: ["English"],
   },
 };

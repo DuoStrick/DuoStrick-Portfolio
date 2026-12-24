@@ -7,7 +7,7 @@ import { appHref, getAllApps } from "../../data/apps";
 import { WEB_GAMES, toolUrl } from "../../data/webgames";
 import { getNews } from "../../lib/news";
 import { getAllPosts } from "../../lib/posts";
-import { ABOUT, FOUNDED, HOME_FAQ, PLAY_DEV_URL, SITE_URL, SUPPORT_EMAIL, TAGLINE } from "../../lib/studio";
+import { ABOUT, FOUNDED, HOME_FAQ, PLAY_DEV_URL, SITE_URL, CONTACT_URL, TAGLINE } from "../../lib/studio";
 
 export const dynamic = "force-static";
 
@@ -20,7 +20,7 @@ export function GET() {
     "",
     `> ${TAGLINE}. ${ABOUT}`,
     "",
-    `DuoStrick is an independent game studio, founded in ${FOUNDED}. It has ${WEB_GAMES.length} free puzzle games for the browser (no download, no account) and ${apps.length} Android games and apps on Google Play (developer page: ${PLAY_DEV_URL}). Support: ${SUPPORT_EMAIL}.`,
+    `DuoStrick is an independent game studio, founded in ${FOUNDED}. It has ${WEB_GAMES.length} free puzzle games for the browser (no download, no account) and ${apps.length} Android games and apps on Google Play (developer page: ${PLAY_DEV_URL}). Contact: ${CONTACT_URL}.`,
     "",
     "## Browser games",
     "",
@@ -54,7 +54,8 @@ export function GET() {
     `- [About DuoStrick](${SITE_URL}/about): who makes these games, founding year and contact`,
     `- [All games](${SITE_URL}/games) and [all apps](${SITE_URL}/apps)`,
     `- [Full site text](${SITE_URL}/llms-full.txt): every app page and guide in one markdown file`,
-    `- [Support & FAQ](${SITE_URL}/support): answers for each app and how to contact the studio`,
+    `- [Support & FAQ](${SITE_URL}/support): answers for each app`,
+    `- [Contact](${SITE_URL}/contact): write to the studio`,
     `- [Privacy policy](${SITE_URL}/privacy-policy): how each app handles data`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     `- [RSS feed](${SITE_URL}/feed.xml): news and guides as they are published`,

@@ -4,7 +4,6 @@ import Link from "next/link";
 import PageHead from "../../components/site/PageHead";
 import { FaqList, JsonLd } from "../../components/ui";
 import { appHref, getAllApps } from "../../data/apps";
-import { SUPPORT_EMAIL } from "../../lib/studio";
 
 export const metadata = pageMeta({
   title: "Support: help for our games and apps",
@@ -71,7 +70,7 @@ const faqItems = [
   },
   {
     q: "I found a bug — how do I report it?",
-    a: "Please email support@tradeslook.com with the following details: your device model, Android version, app version (found in Settings → About), and a description of what happened. Screenshots or a screen recording are very helpful. We respond to all reports.",
+    a: "Write to us from the Contact page with these details: your device model, Android version, app version (found in Settings → About), and a description of what happened. Screenshots or a screen recording are very helpful. We read every report.",
   },
   {
     q: "Can I get back a file I deleted in AV Player?",
@@ -103,15 +102,15 @@ export default function Support() {
   return (
     <>
       <JsonLd data={[faqSchema, breadcrumbSchema]} />
-      <PageHead title="How can we help?" lead={<>Pick your game or app, or look through the answers below. Not there? Write to <a href={`mailto:${SUPPORT_EMAIL}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>{SUPPORT_EMAIL}</a>.</>} />
+      <PageHead title="How can we help?" lead={<>Pick your game or app, or look through the answers below. Not there? <Link href="/contact" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>Write to us</Link>.</>} />
       <section className="wrap">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">{getAllApps().map((app) => (
-          <Link key={app.id} href={`${appHref(app)}#faq`} className="card flex items-center gap-4 p-4"><Image src={app.iconUrl} alt="" width={48} height={48} className="rounded-[13px]" /><span style={{ fontWeight: 700, lineHeight: 1.25 }}>{app.shortName}</span></Link>
+          <Link key={app.id} href={`${appHref(app)}#faq`} className="card flex items-center gap-3 p-3 sm:gap-4 sm:p-4"><Image src={app.iconUrl} alt="" width={48} height={48} className="rounded-[13px]" /><span className="min-w-0 text-[0.95rem] sm:text-[1rem]" style={{ fontWeight: 700, lineHeight: 1.25 }}>{app.shortName}</span></Link>
         ))}</div>
         <p className="body" style={{ marginTop: "1.4rem" }}>For a browser game, open <Link href="/games" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>its page</Link>: every one has a short how-to.</p>
       </section>
       <section className="section"><div className="wrap split">
-        <div><h2 className="display-2">Quick answers</h2><p className="lead" style={{ marginTop: "0.9rem" }}>Reporting a bug? Tell us the device, the Android or browser version, and what happened just before.</p><a href={`mailto:${SUPPORT_EMAIL}`} className="btn btn-sun" style={{ marginTop: "1.4rem" }}>Write to us</a></div>
+        <div><h2 className="display-2">Quick answers</h2><p className="lead" style={{ marginTop: "0.9rem" }}>Reporting a bug? Tell us the device, the Android or browser version, and what happened just before.</p><Link href="/contact" className="btn btn-sun" style={{ marginTop: "1.4rem" }}>Contact us</Link></div>
         <FaqList items={faqItems} openFirst />
       </div></section>
     </>

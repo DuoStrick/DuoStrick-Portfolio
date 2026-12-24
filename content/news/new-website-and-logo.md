@@ -16,4 +16,4 @@ What you'll find here now:
 - [Puzzle tools](/puzzle-tools) collects our free solvers, makers and pages to print.
 - This news section tells you when a new game is out.
 
-Something looks wrong, or you miss something? Write to us at support@tradeslook.com.
+Something looks wrong, or you miss something? [Write to us](/contact).

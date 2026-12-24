@@ -135,4 +135,4 @@ Want shortcuts most people miss? See our [10 hidden AV Player features](/blog/to
 
 Available now on Google Play. Free, with no in-app purchases.
 
-If you have feedback or a feature request, email us at support@tradeslook.com — we read every message and build features based on what users actually need.
+If you have feedback or a feature request, [write to us](/contact) — we read every message and build features based on what users actually need.
