@@ -27,6 +27,7 @@ export const MOVE: Record<SceneId, (e: Els, t: number, env: Env) => void> = {
   islemend(e, t, { w, h }) {
     put(e.sky, 0, -h * (0.05 + 0.03 * Math.max(0, t - 0.2)), " scale(1.09)"); /* begins where the sky of the first picture ends */ put(e["far-a"], 0, h * (0.1 - 0.22 * t)); put(e["far-b"], 0, h * (0.1 - 0.2 * t)); put(e.nim, w * (0.02 + 0.05 * t), h * (0.24 - 0.42 * t));
     put(e.lowclouds, 0, h * (0.05 - 0.16 * t), " scale(1.1)"); put(e.farm, 0, h * (0.05 - 0.09 * t));
+    if (e.whole) e.whole.style.opacity = t >= 0.66 ? "1" : "0"; /* all tiles lie: the whole island behind them hides the seams */
     ORDER.forEach((i, n) => {
       const el = e["tile" + i]; if (!el) return; const k = span(t, 0.14 + n * 0.042, 0.32 + n * 0.042), [x, y, r] = LOOSE[i], u = 1 - k;
       el.style.transform = `translate3d(${(x * u * 100).toFixed(1)}%,${(y * u * 100).toFixed(1)}%,0) rotate(${(r * u).toFixed(2)}deg)`; el.style.setProperty("--loose", String(1 - span(t, 0.28 + n * 0.042, 0.38 + n * 0.042)));

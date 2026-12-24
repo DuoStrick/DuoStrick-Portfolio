@@ -39,6 +39,7 @@ const LAYERS: Record<SceneId, (image?: string) => ReactNode> = {
       <Late name="isl-candy" className="isl far-b" d="far-b" />
       <Late name="nim" className="nim" d="nim" />
       <div className="farm" data-d="farm">
+        <span className="farm-whole" data-d="whole" data-bg="/film/isl-farm.webp" />
         {TILES.map((i) => (
           <span key={i} className="tile" data-tile={i} style={{ left: `${(i % 3) * 33.333}%`, top: `${Math.floor(i / 3) * 33.333}%` }}>
             <span className="tile-card" />
