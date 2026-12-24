@@ -98,7 +98,7 @@ export class SiteSound {
       /* two rounds of loose notes, then the tune once, so it doesn't tire */
       const round = Math.floor(this.bar / 4) % 3, tune = round === 1 ? TUNE[((this.bar % 4) * 8 + k) % 32] : 0, pan = Math.sin(this.bar * 1.7 + k) * 0.35;
       if (tune) this.hit(s.voice, tune, at + Math.random() * 0.012, 0.085, { to: this.mu, pan: pan * 0.4, wet: 0.6 }); else if (k && round !== 1 && Math.random() < s.busy * (k % 2 ? 0.55 : 1)) this.hit(s.voice, chord[1 + Math.floor(Math.random() * 3)] + (Math.random() < 0.6 ? 12 : 24), at + Math.random() * 0.018, 0.045, { to: this.mu, pan, wet: 0.7 });
-      if (this.spot.place === "mailferry" && this.spot.t < 0.74) this.puff(k % 2 ? 210 : 260, at, 0.13, 0.2, { q: 1.6, pan: -0.25 + this.spot.t * 0.5, soft: 0.08 }); // the boat's engine keeps the beat
+      if (this.spot.place === "mailferry" && this.spot.t < 0.68) this.puff(k % 2 ? 210 : 260, at, 0.13, 0.2, { q: 1.6, pan: -0.25 + this.spot.t * 0.5, soft: 0.08 }); // the boat's engine keeps the beat
       if (this.spot.place === "pocket" && Math.random() < 0.13) this.hit("wood", [69, 74, 76, 78, 81][Math.floor(Math.random() * 5)], at + Math.random() * 0.2, 0.04, { pan: Math.random() * 1.4 - 0.7, wet: 0.8 }); // bamboo in the wind
       this.n++; if (this.n % s.bar === 0) this.bar++; this.next += s.step;
     }
@@ -118,7 +118,7 @@ export class SiteSound {
     const dt = Math.max(0.008, Math.min(0.2, t - this.moved)), speed = same ? Math.min(1, (Math.abs(s.t - was.t) / dt) * 0.8) : 0.5; this.moved = t; this.rush.g.gain.cancelScheduledValues(t); this.rush.g.gain.setTargetAtTime(speed * 0.2, t, 0.08); this.rush.g.gain.setTargetAtTime(0, t + 0.12, 0.22); this.rush.f.frequency.setTargetAtTime(420 + speed * 900, t, 0.1);
     /* what was passed on the way */
     const from = same ? was.t : back ? 1.01 : -0.01; for (const [when, sound, once] of CUES[s.place] ?? []) if (back ? s.t < when && from >= when && !once : s.t >= when && from < when) this.cue((at) => sound(this.kit, at, back ? 0.6 : 1));
-    if (!back && s.next && s.t >= 0.84 && from < 0.84) this.cue((at) => VEILS[s.next!]?.(this.kit, at, 1));
+    const start = s.place === "hero" ? 0.56 : 0.74; if (!back && s.next && s.t >= start && from < start) this.cue((at) => VEILS[s.next!]?.(this.kit, at, 1));
   }
   /** Sounds that a fast scroll sets off together line up instead of falling on one heap, and the rest is left out. */
   private cue(f: (at: number) => void) { const t = this.c.currentTime, at = Math.max(t + 0.005, this.last + 0.085); if (at - t > 0.4) return; this.last = at; f(at); }
@@ -133,16 +133,17 @@ const LAND = [62, 66, 69, 71, 74, 76, 78, 81, 86], LAMPS = [66, 69, 71, 74, 76, 
 /** [how far into the scene, the sound, true = only on the way down]. The times are those of motion.ts. */
 const CUES: Partial<Record<Place, [number, Cue, boolean?][]>> = {
   hero: [[0.22, (k, at, v) => { k.hit("wood", 69, at, 0.13 * v); k.hit("wood", 74, at + 0.1, 0.12 * v); }], [0.52, (k, at, v) => { k.puff(500, at, 0.22, 0.4 * v, { end: 1300, wet: 0.4 }); k.hit("kalimba", 78, at + 0.1, 0.12 * v); }]],
-  islemend: [...LAND.map((n, i): [number, Cue] => [0.28 + i * 0.045, (k, at, v) => { k.hit("wood", n - 12, at, 0.17 * v, { pan: ((i * 5) % 9) / 10 - 0.1 }); k.hit("kalimba", n, at + 0.02, 0.15 * v, { pan: 0.25, wet: 0.5 }); }]), [0.72, (k, at) => [74, 78, 81, 86].forEach((n, i) => k.hit("glass", n, at + i * 0.07, 0.07, { wet: 0.9, pan: i * 0.2 - 0.3 })), true]],
-  mailferry: [[0.6, (k, at, v) => [0, 0.42].forEach((d) => { k.hit("glass", 78, at + d, 0.12 * v, { pan: 0.45, wet: 0.8 }); k.hit("glass", 85, at + d, 0.045 * v, { pan: 0.45, wet: 0.8 }); }), true], [0.67, (k, at, v) => { for (let i = 0; i < 6; i++) k.puff(1700 + (i % 2) * 700, at + i * 0.065, 0.06, 0.3 * v, { pan: -0.1 + i * 0.09 }); [69, 74, 76, 81].forEach((n, i) => k.hit("felt", n, at + i * 0.1, 0.09 * v, { pan: i * 0.1 })); }], [0.82, (k, at, v) => k.hit("wood", 74, at, 0.13 * v, { pan: 0.4 })]],
-  nonoglow: [...LAMPS.map((n, i): [number, Cue] => [0.18 + i * 0.06, (k, at, v) => { k.hit("glass", n, at, 0.095 * v, { pan: i * 0.2 - 0.6, wet: 0.6 }); k.hit("glass", n + 12, at + 0.045, 0.035 * v, { pan: 0.6 - i * 0.2, wet: 1 }); }]), [0.63, (k, at, v) => k.swell([50, 57, 62], at, 2.6, 0.22 * v, 620), true]],
-  slumbermoss: [...Array.from({ length: 9 }, (_, i): [number, Cue] => [0.09 + i * 0.045, (k, at, v) => k.puff(i % 2 ? 2100 : 1500, at, 0.2, 0.36 * v, { end: i % 2 ? 1300 : 2400, soft: 0.4, pan: i * 0.14 - 0.4, q: 0.7 })]), [0.56, (k, at) => { k.swell([43, 50, 59, 66], at, 3, 0.36, 760); [71, 74, 78].forEach((n, i) => k.hit("kalimba", n, at + 0.5 + i * 0.2, 0.12, { wet: 0.8 })); }, true], [0.82, (k, at, v) => { k.hit("wood", 71, at, 0.09 * v); k.hit("wood", 74, at + 0.12, 0.09 * v); }]],
-  pocket: [...[62, 69, 74].map((n, i): [number, Cue] => [[0.14, 0.23, 0.29][i], (k, at, v) => { k.puff(420, at, 0.09, 0.4 * v, { end: 900, pan: i * 0.3 - 0.3 }); k.hit("wood", n, at + 0.03, 0.2 * v, { pan: i * 0.3 - 0.3 }); k.hit("kalimba", n + 12, at + 0.05, 0.12 * v, { pan: i * 0.3 - 0.3 }); }]), [0.4, (k, at) => k.logo(at + 0.05), true]],
+  islemend: [...LAND.map((n, i): [number, Cue] => [0.3 + i * 0.042, (k, at, v) => { k.hit("wood", n - 12, at, 0.17 * v, { pan: ((i * 5) % 9) / 10 - 0.1 }); k.hit("kalimba", n, at + 0.02, 0.15 * v, { pan: 0.25, wet: 0.5 }); }]), [0.72, (k, at) => [74, 78, 81, 86].forEach((n, i) => k.hit("glass", n, at + i * 0.07, 0.07, { wet: 0.9, pan: i * 0.2 - 0.3 })), true]],
+  mailferry: [[0.52, (k, at, v) => [0, 0.42].forEach((d) => { k.hit("glass", 78, at + d, 0.12 * v, { pan: 0.45, wet: 0.8 }); k.hit("glass", 85, at + d, 0.045 * v, { pan: 0.45, wet: 0.8 }); }), true], [0.59, (k, at, v) => { for (let i = 0; i < 6; i++) k.puff(1700 + (i % 2) * 700, at + i * 0.065, 0.06, 0.3 * v, { pan: -0.1 + i * 0.09 }); [69, 74, 76, 81].forEach((n, i) => k.hit("felt", n, at + i * 0.1, 0.09 * v, { pan: i * 0.1 })); }], [0.73, (k, at, v) => k.hit("wood", 74, at, 0.13 * v, { pan: 0.4 })]],
+  nonoglow: [...LAMPS.map((n, i): [number, Cue] => [0.24 + i * 0.05, (k, at, v) => { k.hit("glass", n, at, 0.095 * v, { pan: i * 0.2 - 0.6, wet: 0.6 }); k.hit("glass", n + 12, at + 0.045, 0.035 * v, { pan: 0.6 - i * 0.2, wet: 1 }); }]), [0.6, (k, at, v) => k.swell([50, 57, 62], at, 2.6, 0.22 * v, 620), true]],
+  slumbermoss: [...Array.from({ length: 9 }, (_, i): [number, Cue] => [0.2 + i * 0.033, (k, at, v) => k.puff(i % 2 ? 2100 : 1500, at, 0.2, 0.36 * v, { end: i % 2 ? 1300 : 2400, soft: 0.4, pan: i * 0.14 - 0.4, q: 0.7 })]), [0.53, (k, at) => { k.swell([43, 50, 59, 66], at, 3, 0.36, 760); [71, 74, 78].forEach((n, i) => k.hit("kalimba", n, at + 0.5 + i * 0.2, 0.12, { wet: 0.8 })); }, true], [0.7, (k, at, v) => { k.hit("wood", 71, at, 0.09 * v); k.hit("wood", 74, at + 0.12, 0.09 * v); }]],
+  pocket: [...[62, 69, 74].map((n, i): [number, Cue] => [[0.12, 0.22, 0.28][i], (k, at, v) => { k.puff(420, at, 0.09, 0.4 * v, { end: 900, pan: i * 0.3 - 0.3 }); k.hit("wood", n, at + 0.03, 0.2 * v, { pan: i * 0.3 - 0.3 }); k.hit("kalimba", n + 12, at + 0.05, 0.12 * v, { pan: i * 0.3 - 0.3 }); }]), [0.34, (k, at) => k.logo(at + 0.05), true]],
 };
-/** How the next scene comes: through a cloud, with the night, in the beam of the lighthouse, in the blink of an eye. */
+/** How the camera gets to the next scene (joins.ts): down through clouds, out into the evening, round with the lighthouse, into the eye. */
 const VEILS: Record<string, Cue> = {
-  clouds: (k, at) => { k.puff(300, at, 1.5, 0.55, { end: 1100, soft: 0.45, q: 0.6, wet: 0.35 }); },
-  dusk: (k, at) => [78, 74, 71, 66].forEach((n, i) => k.hit("felt", n, at + i * 0.17, 0.1, { pan: 0.3 - i * 0.2, wet: 0.9 })),
-  beam: (k, at) => { k.puff(700, at, 1.1, 0.3, { end: 2600, soft: 0.5, wet: 0.5 }); [74, 81, 86].forEach((n, i) => k.hit("glass", n, at + 0.2 + i * 0.08, 0.06, { wet: 1 })); },
-  blink: (k, at) => { k.hit("wood", 57, at, 0.16); k.hit("wood", 62, at + 0.2, 0.16); },
+  sky: (k, at) => { k.puff(280, at, 1.9, 0.55, { end: 900, soft: 0.5, q: 0.6, wet: 0.35 }); },
+  clouds: (k, at) => { k.puff(300, at, 1.6, 0.55, { end: 1100, soft: 0.45, q: 0.6, wet: 0.35 }); },
+  sail: (k, at) => [78, 74, 71, 66].forEach((n, i) => k.hit("felt", n, at + i * 0.17, 0.1, { pan: i * 0.2 - 0.3, wet: 0.9 })),
+  beam: (k, at) => { k.puff(700, at, 1.3, 0.3, { end: 2600, soft: 0.5, wet: 0.5 }); [74, 78, 81, 86].forEach((n, i) => k.hit("glass", n, at + 0.2 + i * 0.12, 0.06, { wet: 1, pan: i * 0.3 - 0.4 })); },
+  eye: (k, at) => { k.puff(900, at, 1.3, 0.45, { end: 220, soft: 0.6, q: 0.8, wet: 0.6 }); k.hit("wood", 57, at, 0.14); k.hit("wood", 62, at + 0.2, 0.14); k.hit("kalimba", 78, at + 0.75, 0.1, { wet: 0.9 }); },
 };

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { FilmScene } from "../../data/film";
 import { Icon } from "../ui";
-import { poseAt, type Stop } from "./duo";
+import { ease, poseAt, type Stop } from "./duo";
+import { JOURNEY, settle, type Side } from "./joins";
 import { HERO_MOVE, MOVE, WAYS, moveHero, type Env } from "./motion";
 import SoundButton from "../sound/SoundButton";
 import { tellSound } from "../sound/store";
@@ -11,7 +12,7 @@ import Pair from "./Pair";
 import { HeroLayers, sceneLayers } from "./scenes";
 
 /** Length of each scene, in screens of scrolling */
-const HERO = 1.25, SCENE = 1.45;
+const HERO = 1.25, SCENE = 1.55;
 export interface ScenePlay { id: string; name: string; url: string }
 
 /**
@@ -21,7 +22,7 @@ export interface ScenePlay { id: string; name: string; url: string }
  */
 export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; plays: (ScenePlay | null)[]; tagline: string }) {
   const ref = useRef<HTMLElement>(null);
-  const total = HERO + scenes.length * SCENE;
+  const total = HERO + scenes.length * SCENE - 0.35; // the last scene has no journey after it
 
   useEffect(() => {
     const root = ref.current; if (!root) return;
@@ -45,27 +46,31 @@ export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; 
       scenes.forEach((s, i) => WAYS[s.scene][side].forEach(({ t, ...w }) => stops.push({ p: begin[i + 1] + t * SCENE, ...w }))); shown = -1;
     };
 
+    /* the journeys between the scenes: [first screen, last screen] */
+    const sides: Side[] = boxes.map((box, i) => ({ box, els: els[i] })), trips = scenes.map((s, i) => ({ k: i + 1, go: JOURNEY[s.join], a: begin[i + 1] - JOURNEY[s.join].from, b: begin[i + 1] + JOURNEY[s.join].to })); let trip = 0;
+    const lines = words.map((c, i) => (i && c ? ([...c.children] as HTMLElement[]) : []));
+    const move = (i: number, t: number) => { if (i === 0) moveHero(els[0], t, env); else MOVE[scenes[i - 1].scene](els[i], t, env); };
+
     const paint = (p: number) => {
-      let i = begin.length - 1; while (i > 0 && p < begin[i]) i--; const t = (p - begin[i]) / long[i];
-      if (i !== shown) { boxes.forEach((b, k) => b.classList.toggle("on", k === i)); load(boxes[i]); load(boxes[i + 1]); load(boxes[i + 2]); load(boxes[i - 1]); root.dataset.tone = i > 0 && scenes[i - 1].dark ? "dark" : "light"; shown = i; }
-      if (i === 0) moveHero(els[0], t, env); else MOVE[scenes[i - 1].scene](els[i], t, env);
-      const c = words[i]; if (c) { const end = i === scenes.length, a = i === 0 ? 1 - Math.max(0, (t - 0.1) / 0.2) : Math.min(1, Math.max(0, (t - 0.1) / 0.12), end ? 1 : Math.max(0, (0.9 - t) / 0.08)), v = Math.max(0, Math.min(1, a)); c.style.opacity = v.toFixed(3); c.style.transform = i === 0 ? `translate3d(0,${(HERO_MOVE(t, env) * 0.8).toFixed(1)}px,0)` : `translate3d(0,${((1 - v) * (t < 0.5 ? 26 : -18)).toFixed(1)}px,0)`; c.style.visibility = v < 0.02 ? "hidden" : ""; }
-      /* the veil: from -1 (coming) over 0 (covers everything, the scenes change) to 1 (gone) */
-      for (const v of Object.values(veils)) v.style.visibility = "hidden";
-      for (let k = 1; k < begin.length; k++) {
-        const kind = scenes[k - 1].veil, q = (p - begin[k]) / (kind === "clouds" ? 0.42 : 0.26); if (q <= -1 || q >= 1) continue; const v = veils[kind], a = Math.abs(q); v.style.visibility = "visible";
-        if (kind === "clouds") v.style.transform = `translate3d(0,${(-q * env.h * 1.7).toFixed(1)}px,0)`;
-        else if (kind === "blink") { const s = a < 0.16 ? 0 : (a - 0.16) / 0.84; (v.children[0] as HTMLElement).style.transform = `translate3d(0,${(-s * s * 108).toFixed(2)}%,0)`; (v.children[1] as HTMLElement).style.transform = `translate3d(0,${(s * s * 108).toFixed(2)}%,0)`; }
-        else v.style.opacity = Math.min(1, (1 - a) * 1.35).toFixed(3);
+      let i = begin.length - 1; while (i > 0 && p < begin[i]) i--; const t = (p - begin[i]) / long[i], on = trips.find((j) => p > j.a && p < j.b), was = trip; trip = on?.k ?? 0;
+      if (trip !== was) { shown = -1; if (was) { settle(sides[was - 1]); settle(sides[was]); } for (const v of Object.values(veils)) v.style.visibility = "hidden"; }
+      if (i !== shown) { boxes.forEach((b, k) => b.classList.toggle("on", k === i || (trip > 0 && (k === trip || k === trip - 1)))); load(boxes[i]); load(boxes[i + 1]); load(boxes[i + 2]); load(boxes[i - 1]); root.dataset.tone = i > 0 && scenes[i - 1].dark ? "dark" : "light"; shown = i; }
+      if (on) { const A = trip - 1, s = (p - begin[A]) / long[A]; move(A, s); move(trip, (p - begin[trip]) / long[trip]); on.go.go(sides[A], sides[trip], (p - on.a) / (on.b - on.a), env, veils, s); } else move(i, t);
+
+      /* the words go as soon as the journey begins and come, line after line, when it is nearly over */
+      const h = words[0]; if (h) { const v = Math.max(0, Math.min(1, 1 - (p / HERO - 0.1) / 0.2)); h.style.opacity = v.toFixed(3); h.style.transform = `translate3d(0,${(HERO_MOVE(p / HERO, env) * 0.8).toFixed(1)}px,0)`; h.style.visibility = v < 0.02 ? "hidden" : ""; }
+      for (const j of trips) {
+        const c = words[j.k]; if (!c || (j.k !== i && j.k !== trip && j.k !== trip - 1)) continue; const next = trips[j.k], come = (p - (j.b - 0.24 + (j.go.late ?? 0))) / 0.34, go = next ? (next.a + 0.05 - p) / 0.14 : 1; let any = 0;
+        lines[j.k].forEach((l, n) => { const inn = ease(Math.max(0, Math.min(1, (come - n * 0.16) / 0.68))), out = Math.max(0, Math.min(1, go)), v = Math.min(inn, out); any = Math.max(any, v); l.style.opacity = v.toFixed(3); l.style.transform = `translate3d(0,${((1 - inn) * 34 - (1 - out) * 16).toFixed(1)}px,0)`; }); c.style.visibility = any < 0.02 ? "hidden" : "";
       }
-      tellSound(p > total + 0.1 ? { place: "rest", t: 0 } : { place: i === 0 ? "hero" : scenes[i - 1].scene, t, next: scenes[i]?.veil });
+      tellSound(p > total + 0.1 ? { place: "rest", t: 0 } : { place: i === 0 ? "hero" : scenes[i - 1].scene, t, next: scenes[i]?.join });
       const o = poseAt(stops, p), unit = o.s * env.h; duo.style.transform = `translate3d(${(o.x * env.w).toFixed(1)}px,${(o.y * env.h).toFixed(1)}px,0) scale(${(unit / 100).toFixed(4)})`;
       [o.stick, o.dome].forEach(([x, y, turn, size], n) => { (n ? dome : stick).style.transform = `translate3d(${(x * 100).toFixed(2)}px,${(y * 100).toFixed(2)}px,0) rotate(${turn.toFixed(2)}deg) scale(${size.toFixed(3)})`; eyes[n].style.transform = `rotate(${(-turn).toFixed(2)}deg)`; });
     };
 
     /* the picture follows the scroll with a little softness, and stops working when it has arrived or is off screen */
     const step = (time: number) => {
-      const goal = Math.min(total + 0.2, Math.max(0, (scrollY - top) / env.h)), dt = Math.min(50, time - last || 16); last = time; now = now < 0 || Math.abs(goal - now) > 2.4 ? goal : now + (goal - now) * (1 - Math.exp(-dt / 85)); if (Math.abs(goal - now) < 0.0004) now = goal; paint(now); frame = now === goal ? 0 : requestAnimationFrame(step);
+      const goal = Math.min(total + 0.2, Math.max(0, (scrollY - top) / env.h)), dt = Math.min(50, time - last || 16); last = time; now = now < 0 || Math.abs(goal - now) > 2.4 ? goal : now + (goal - now) * (1 - Math.exp(-dt / 125)); if (Math.abs(goal - now) < 0.0004) now = goal; paint(now); frame = now === goal ? 0 : requestAnimationFrame(step);
     };
     const wake = () => { if (!frame && scrollY < top + (total + 1.1) * env.h) { last = performance.now(); frame = requestAnimationFrame(step); } };
     const resize = () => { const w = env.w, h = env.h; measure(); if (w !== env.w || h !== env.h || now < 0) { now = -1; } wake(); };
@@ -111,10 +116,10 @@ export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; 
           );
         })}
         <div className="veils" aria-hidden="true">
-          <div data-veil="clouds" className="veil-clouds"><span className="body" /><span className="under" />{[0, 1, 2, 3, 4, 5].map((n) => <span key={n} style={{ ["--n" as string]: n }} />)}</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {["bank", "front"].map((n) => <div key={n} data-veil={n} className="lowclouds"><img src="/film/clouds.webp" alt="" draggable={false} /></div>)}
           <div data-veil="dusk" className="veil-dusk" />
-          <div data-veil="beam" className="veil-beam" />
-          <div data-veil="blink" className="veil-blink"><span /><span /></div>
+          <div data-veil="beam1" className="beam" /><div data-veil="beam2" className="beam" /><div data-veil="lamp" className="veil-lamp" />
         </div>
         <div className="duo" aria-hidden="true"><Pair /></div>
       </div>
