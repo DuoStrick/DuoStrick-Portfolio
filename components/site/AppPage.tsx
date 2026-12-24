@@ -29,7 +29,7 @@ export default function AppPage({ app, stories }: { app: AppEntry; stories: Stor
             <Flying of={`/${game ? "games" : "apps"}/${app.id}`}><Image src={app.iconUrl} alt={`${app.shortName} app icon`} width={104} height={104} className="icon mt-6" priority /></Flying>
             <h1>{app.shortName}</h1>
             <p className="say">{app.tagline}</p>
-            <div className="acts"><a href={playStoreLink(app, "app_page_hero")} target="_blank" rel="noopener" className="btn btn-sun btn-big">Get it on Google Play</a></div>
+            <div className="acts"><a href={playStoreLink(app, "app_page_hero")} target="_blank" rel="noopener" className="btn btn-sun btn-big">Get it on Google Play</a>{app.id === "bunny-puzzle" && <Link href="/queens" className="btn btn-plain btn-big">Try it in the browser</Link>}</div>
             <p className="note" style={{ marginTop: "1rem" }}>{[app.containsAds ? "Free with ads" : "Free, no ads", "plays offline"].join(", ").replace("plays offline", game ? "plays offline" : "works offline")}.</p>
           </div>
           <div className="app-shots">{three.map((s, i) => <Image key={s.src} src={s.src} alt={s.alt} width={540} height={1100} sizes="(max-width: 900px) 34vw, 250px" priority={i < 2} />)}</div>

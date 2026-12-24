@@ -42,7 +42,7 @@ const config = {
   ],
 
   transform: async (config, path) => {
-    const priority = path === "/" ? 1 : ["/games", "/puzzle-tools", "/blog", "/news"].includes(path) ? 0.9 : path.startsWith("/games/") ? 0.9 : path.startsWith("/apps") ? 0.7 : 0.6;
+    const priority = path === "/" ? 1 : ["/games", "/puzzle-tools", "/queens", "/queens/solver", "/queens/printable", "/blog", "/news"].includes(path) ? 0.9 : path.startsWith("/games/") ? 0.9 : path.startsWith("/apps") ? 0.7 : 0.6;
     const game = path.match(/^\/games\/([\w-]+)$/)?.[1], dir = game && `public/games/${game}`;
     /* The pictures of a browser game, so image search can find them */
     const images = dir && fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^(wide|\d)\.webp$/.test(f)).map((f) => ({ loc: new URL(`${config.siteUrl}/games/${game}/${f}`) })) : undefined;

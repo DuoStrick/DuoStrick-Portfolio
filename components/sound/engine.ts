@@ -61,7 +61,7 @@ export class SiteSound {
     this.scene(); this.wake(); this.logo(c.currentTime + 0.08);
     /* leaving the page or the tab fades out; coming back fades in where it was */
     document.addEventListener("visibilitychange", () => this.hidden(document.hidden)); addEventListener("pagehide", () => this.hidden(true)); addEventListener("pageshow", () => this.hidden(false));
-    document.addEventListener("click", (e) => { if (this.asleep) return; const b = (e.target as Element).closest?.("button, .btn, nav a, .game-card a"); if (!b || b.hasAttribute("data-sound")) return; const t = c.currentTime; if (b.classList.contains("shapes")) { this.hit("wood", 62, t, 0.16); this.hit("kalimba", [74, 78, 81, 76, 83][this.toy++ % 5], t + 0.09, 0.15); } else this.tap(t, b.getAttribute("aria-expanded") === "true"); });
+    document.addEventListener("click", (e) => { if (this.asleep) return; const b = (e.target as Element).closest?.("button, .btn, nav a, .game-card a"); if (!b || b.hasAttribute("data-sound") || b.closest("[data-own]")) return; const t = c.currentTime; if (b.classList.contains("shapes")) { this.hit("wood", 62, t, 0.16); this.hit("kalimba", [74, 78, 81, 76, 83][this.toy++ % 5], t + 0.09, 0.15); } else this.tap(t, b.getAttribute("aria-expanded") === "true"); });
   }
   private toy = 0;
 
@@ -84,6 +84,12 @@ export class SiteSound {
   private swell(notes: number[], at: number, len: number, v: number, dark: number) {
     const { c } = this, f = c.createBiquadFilter(), g = c.createGain(); f.type = "lowpass"; f.frequency.setValueAtTime(dark * 0.5, at); f.frequency.linearRampToValueAtTime(dark, at + len * 0.4); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + len * 0.35); g.gain.setTargetAtTime(0, at + len * 0.5, len * 0.16); f.connect(g).connect(this.fx); const w = c.createGain(); w.gain.value = 0.7; g.connect(w).connect(this.room);
     notes.forEach((n, i) => [-5, 5].forEach((d) => { const o = c.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(n); o.detune.value = d + i; const u = c.createGain(); u.gain.value = 0.5 / notes.length; o.connect(u).connect(f); o.start(at); o.stop(at + len * 1.6); })); window.setTimeout(() => { g.disconnect(); w.disconnect(); }, len * 1700 + 900);
+  }
+  /** What happens on a puzzle board. `k` counts the pieces, so each one sounds a little higher. */
+  play(what: "cross" | "piece" | "clash" | "won", k = 0) {
+    if (this.asleep) return; const at = this.c.currentTime, up = [62, 66, 69, 71, 74, 76, 78, 81, 83, 86];
+    if (what === "cross") this.hit("wood", 71, at, 0.07, { wet: 0.1 }); if (what === "piece") { this.hit("kalimba", up[Math.min(k, 9)], at, 0.2); this.puff(700, at, 0.05, 0.05); }
+    if (what === "clash") { this.hit("felt", 57, at, 0.13); this.hit("felt", 56, at + 0.09, 0.1); } if (what === "won") [62, 66, 69, 74, 78, 81, 86].forEach((n, i) => this.hit(i > 4 ? "glass" : "kalimba", n, at + 0.12 + i * 0.09, i > 4 ? 0.08 : 0.19, { pan: i / 6 - 0.5, wet: 0.7 }));
   }
   private tap(at: number, up = false) { this.hit("wood", up ? 78 : 74, at, 0.1, { wet: 0.15 }); if (up) this.hit("wood", 81, at + 0.07, 0.07, { wet: 0.2 }); }
   /** The signature: the stick knocks, the half circle answers, and they are one. */

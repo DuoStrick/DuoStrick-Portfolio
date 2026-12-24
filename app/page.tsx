@@ -12,19 +12,20 @@ import { ANDROID_LOOK, gameUrl, getGames } from "../lib/catalog";
 import { pageMeta } from "../lib/meta";
 import { getNews } from "../lib/news";
 import { getAllPosts } from "../lib/posts";
+import { QUEENS } from "../lib/queens/pages";
 import { newsStory, postStory } from "../lib/stories";
 import { HOME_FAQ, HOME_TEXT, HOME_TITLE, SITE_URL, TAGLINE } from "../lib/studio";
 
 export const metadata = pageMeta({ title: HOME_TITLE, description: HOME_TEXT, path: "/", plain: true });
 
 /* The free helpers people search for most; the rest is on /puzzle-tools */
-const TOOLS: [game: string, path: string][] = [["nonoglow", "nonogram-solver/"], ["islemend", "photo-puzzle/"], ["nonoglow", "printable-nonograms/"], ["alibilane", "printable-logic-puzzles/"], ["mailferry", "tripeaks/"]];
+const TOOLS: [game: string, path: string][] = [["nonoglow", "nonogram-solver/"], ["islemend", "photo-puzzle/"], ["nonoglow", "printable-nonograms/"], ["alibilane", "printable-logic-puzzles/"]];
 
 export default function Home() {
   const games = getGames(), browser = games.filter((g) => g.platform === "browser"), android = games.filter((g) => g.platform === "android");
   const plays = FILM.map((s) => { const g = s.game ? getWebGame(s.game) : null; return g && { id: g.id, name: g.name, url: g.url }; });
   const stories = [...getNews().slice(0, 3).map(newsStory), ...getAllPosts().slice(0, 3).map(postStory)];
-  const tools = TOOLS.flatMap(([id, path]) => { const g = getWebGame(id), t = g?.tools.find((x) => x.path === path); return g && t ? [{ name: t.name, url: toolUrl(g, path) }] : []; });
+  const tools = [...QUEENS.slice(0, 2).map((q) => ({ name: q.name, url: q.path as string })), ...TOOLS.flatMap(([id, path]) => { const g = getWebGame(id), t = g?.tools.find((x) => x.path === path); return g && t ? [{ name: t.name, url: toolUrl(g, path) }] : []; })];
 
   return (
     <>

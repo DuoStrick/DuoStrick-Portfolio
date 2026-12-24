@@ -21,6 +21,9 @@ function cards(): Card[] {
     { path: "news", title: "New games, updates and events", image: "/film/town-lit.webp" },
     { path: "blog", title: "How to solve the puzzles we love", image: "/film/lake.webp" },
     { path: "puzzle-tools", title: "Free solvers, makers and pages to print", image: "/film/garden.webp" },
+    { path: "queens", title: "Queens puzzles, as many as you like", image: "/queens/share.webp", bg: "#11636f", icon: true },
+    { path: "queens/solver", title: "Queens solver: the next step, and why", image: "/queens/share.webp", bg: "#4326c9", icon: true },
+    { path: "queens/printable", title: "Queens puzzles to print, with answers", image: "/queens/share.webp", bg: "#2c3f8f", icon: true },
     { path: "about", title: "We make puzzles that go somewhere", image: "/film/isl-castle.webp", icon: true },
     { path: "support", title: "How can we help?", image: "/film/isl-fair.webp", icon: true },
     { path: "contact", title: "Write to us, we read every message", image: "/film/boat.webp", icon: true },
@@ -51,7 +54,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
         </div>
         <div style={{ flex: 1, height: "100%", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", borderRadius: c.icon ? 0 : "56px 0 0 56px" }}>
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img src={`data:image/png;base64,${picture.toString("base64")}`} width={w} height={h} style={c.icon && !c.image.startsWith("/film") ? { borderRadius: w * 0.23 } : {}} />
+          <img src={`data:image/png;base64,${picture.toString("base64")}`} width={w} height={h} style={c.icon && !c.image.startsWith("/film") ? { borderRadius: c.image.startsWith("/queens") ? 14 : w * 0.23 } : {}} />
         </div>
       </div>
     ),

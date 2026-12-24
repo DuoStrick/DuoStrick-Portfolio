@@ -294,6 +294,7 @@ a:hover .arrow-dot { background: var(--sun); color: var(--ink); transform: rotat
 .prose pre { background: var(--prose-pre); border-radius: 14px; padding: 1.2rem 1.4rem; overflow-x: auto; margin-bottom: 1.6rem; }
 .prose pre code { background: none; padding: 0; color: #e8e6f0; }
 .prose img { border-radius: 14px; margin: 1.6rem 0; max-width: 100%; }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.8rem; font-size: 1rem; line-height: 1.45; } .prose th, .prose td { padding: 0.75rem 1rem 0.75rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } .prose th, .prose td:first-child { color: var(--fg); font-weight: 650; }
 .prose hr  { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
 .toc-link       { color: var(--muted); }

@@ -5,6 +5,7 @@
  */
 import { appHref, getAllApps } from "../../data/apps";
 import { WEB_GAMES, toolUrl } from "../../data/webgames";
+import { QUEENS } from "../../lib/queens/pages";
 import { getNews } from "../../lib/news";
 import { getAllPosts } from "../../lib/posts";
 import { ABOUT, FOUNDED, HOME_FAQ, PLAY_DEV_URL, SITE_URL, CONTACT_URL, TAGLINE } from "../../lib/studio";
@@ -28,6 +29,7 @@ export function GET() {
     "",
     "## Free puzzle tools",
     "",
+    ...QUEENS.map((q) => `- [${q.name}](${SITE_URL}${q.path}): ${q.text}`),
     ...WEB_GAMES.flatMap((g) => g.tools.map((t) => `- [${t.name}](${toolUrl(g, t.path)}): ${t.text}`)),
     "",
     "## Android games and apps",

@@ -31,6 +31,7 @@ export default function Footer() {
               <li><Link href="/news">News</Link></li>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/puzzle-tools">Puzzle tools</Link></li>
+              <li><Link href="/queens">Queens puzzle</Link></li>
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/support">Support</Link></li>
               <li><Link href="/contact">Contact us</Link></li>

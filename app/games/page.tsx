@@ -7,7 +7,7 @@ import { SITE_URL } from "../../lib/studio";
 import { pageMeta } from "../../lib/meta";
 
 export const metadata = pageMeta({
-  title: "All games: free puzzle games for browser and Android",
+  title: "Free Puzzle Games Online, No Download",
   description: "Every DuoStrick game on one page: jigsaw, solitaire, nonograms, logic, water sort, cryptograms and more. Free in your browser or on Google Play.",
   path: "/games",
 });

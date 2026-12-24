@@ -140,7 +140,7 @@ export const WEB_GAMES: WebGame[] = [
     ],
     look: { bg: "#4e7390", ...night }, alt: "A knitted wool shop in the snow with an alpaca, a giraffe, an elephant and other knitted animals in front",
     shots: ["The giraffe needs a scarf", "Two hats on the shelf", "Merge the last two", "Everyone is warm"], video: true,
-    seoTitle: "Purlpeak: a cosy merge game with no energy bar, free", seoDescription: "Merge wool into hats, scarves and blankets for the cold visitors of a mountain shop. 124 orders, no energy, no timer. A free cosy merge game for your browser.",
+    seoTitle: "Purlpeak: free merge game without energy or timers", seoDescription: "Merge wool into hats, scarves and blankets for the cold visitors of a mountain shop. 124 orders, no energy, no timer. A free cosy merge game for your browser.",
     tags: ["purlpeak", "merge"],
   },
   {

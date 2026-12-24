@@ -1,12 +1,13 @@
 import PageHead from "../../components/site/PageHead";
 import { JsonLd } from "../../components/ui";
 import { WEB_GAMES, toolUrl } from "../../data/webgames";
+import { QUEENS } from "../../lib/queens/pages";
 import { SITE_URL } from "../../lib/studio";
 import { pageMeta } from "../../lib/meta";
 
 export const metadata = pageMeta({
   title: "Free puzzle tools: solvers, makers and printables",
-  description: "Free nonogram solver, water sort solver, cryptogram and photo puzzle makers, printable logic puzzles and more. No account, nothing to install.",
+  description: "Free queens and nonogram solvers, water sort solver, cryptogram and photo puzzle makers, printable logic puzzles and more. No account, nothing to install.",
   path: "/puzzle-tools",
 });
 
@@ -19,7 +20,7 @@ const KINDS = [
 ] as const;
 
 export default function PuzzleToolsPage() {
-  const all = WEB_GAMES.flatMap((g) => g.tools.map((t) => ({ ...t, url: toolUrl(g, t.path), game: g.name })));
+  const all = [...QUEENS.map((q) => ({ ...q, url: SITE_URL + q.path, game: "Bunny Queens" })), ...WEB_GAMES.flatMap((g) => g.tools.map((t) => ({ ...t, url: toolUrl(g, t.path), game: g.name })))];
   return (
     <>
       <JsonLd data={[
@@ -33,7 +34,7 @@ export default function PuzzleToolsPage() {
         {KINDS.map((k) => { const list = all.filter((t) => t.kind === k.id); return list.length > 0 && (
           <section key={k.id} id={k.id} style={{ paddingTop: "3.5rem" }}>
             <h2 className="display-2">{k.title}</h2><p className="lead" style={{ margin: "0.6rem 0 1.6rem" }}>{k.text}</p>
-            <ul className="tool-list">{list.map((t) => <li key={t.url}><a href={t.url}><strong>{t.name}</strong><span>{t.text}</span><small>From {t.game}</small></a></li>)}</ul>
+            <ul className="tool-list">{list.map((t) => <li key={t.url}><a href={t.url.replace(SITE_URL, "")}><strong>{t.name}</strong><span>{t.text}</span><small>From {t.game}</small></a></li>)}</ul>
           </section>
         ); })}
       </div>

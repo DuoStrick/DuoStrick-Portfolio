@@ -1,0 +1,43 @@
+/* The queens corner: play, solver, printed sheets. The colours of a board stay the same in light and dark. */
+.qplay { display: grid; gap: 1.1rem 4rem; padding-top: 6.2rem; } .qplay > * { min-width: 0; }
+.qhead h1 { font-family: var(--font-title); font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; color: var(--fg); text-wrap: balance; } .qhead p { margin-top: 0.8rem; font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.5; color: var(--text); max-width: 34rem; }
+.qboard { width: 100%; max-width: min(40rem, calc(100svh - 7rem)); margin-inline: auto; }
+.qpanel { display: grid; gap: 1.1rem; align-content: start; }
+@media (min-width: 960px) { .qplay { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: 8rem; gap: 1.8rem 4.5rem; } .qboard { grid-row: 1 / 3; margin: 0; justify-self: end; } }
+@media (max-width: 959px) { .qboard { max-width: min(36rem, 100%); } .qmodes.last { order: 1; } .qmodes.last ~ .qauto { order: 2; } .qmodes.last ~ .qcount { order: 3; } }
+
+.qgrid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); aspect-ratio: 1; border: 3px solid #1b1140; border-radius: 16px; overflow: hidden; background: #1b1140; touch-action: none; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+.qgrid button { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0 solid #1b1140; background: #eceffc; box-shadow: inset 1px 1px 0 rgba(27, 17, 64, 0.2); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity 0.2s; }
+.qgrid button.l { border-left-width: 3px; } .qgrid button.t { border-top-width: 3px; }
+@media (hover: hover) { .qgrid button:hover::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.28); } }
+.qgrid button:focus-visible { outline: 4px solid #1b1140; outline-offset: -7px; z-index: 1; }
+.qgrid img { width: 88%; height: 88%; object-fit: contain; pointer-events: none; animation: q-hop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1); } .qgrid svg { width: 70%; pointer-events: none; animation: q-hop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.qgrid i { position: relative; width: 30%; aspect-ratio: 1; pointer-events: none; } .qgrid i::before, .qgrid i::after { content: ""; position: absolute; left: 50%; top: -12%; width: max(2.5px, 14%); height: 124%; margin-left: -7%; border-radius: 9px; background: #1b1140; rotate: 45deg; } .qgrid i::after { rotate: -45deg; } .qgrid i.soft { width: 20%; opacity: 0.5; }
+.qgrid .bad { background-image: repeating-linear-gradient(45deg, rgba(190, 20, 40, 0.55) 0 5px, transparent 5px 11px); } .qgrid .bad img { animation: q-no 0.36s; }
+.qgrid.dim button:not(.focus, .mark) { opacity: 0.5; } .qgrid.dim .focus { box-shadow: inset 0 0 0 3px #fff; } .qgrid.dim .mark { box-shadow: inset 0 0 0 4px #1b1140; }
+.qgrid.won img { animation: q-win 0.62s calc(var(--i) * 70ms) cubic-bezier(0.3, 0.7, 0.4, 1) 2 both; }
+@keyframes q-hop { from { transform: translateY(18%) scale(0.5); } } @keyframes q-no { 25% { transform: translateX(-9%); } 60% { transform: translateX(8%); } } @keyframes q-win { 0%, 100% { transform: none; } 18% { transform: scale(1.12, 0.84) translateY(6%); } 55% { transform: scale(0.95, 1.08) translateY(-26%); } }
+
+.qmodes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; } .qmodes span { font-weight: 600; color: var(--muted); padding-inline: 0.35rem 0.1rem; }
+.qmodes button { min-height: 44px; padding: 0 0.68rem; border-radius: 999px; background: var(--btn-light-bg); color: var(--btn-light-text); font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer; } .qmodes button:hover { background: var(--brand-soft); } .qmodes button.on { background: var(--brand); color: var(--bg); }
+.qpaints { display: flex; flex-wrap: wrap; gap: 0.5rem; } .qpaints button { width: 46px; height: 46px; border-radius: 14px; border: 3px solid transparent; background-clip: padding-box; cursor: pointer; transition: transform 0.15s; } .qpaints button.on { border-color: var(--fg); transform: scale(1.1); }
+.qsay { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: center; min-height: 7rem; padding: 0.9rem 1.2rem 0.9rem 0.9rem; border-radius: 24px; background: var(--card); color: var(--fg); font-size: 1.06rem; line-height: 1.45; } .qsay img { width: 72px; height: 72px; object-fit: contain; } .qsay .btn { margin-top: 0.7rem; } .qsay.plain { grid-template-columns: 1fr; padding: 1.1rem 1.4rem; } .qsay.won { background: var(--sun); color: #1b1140; font-weight: 600; }
+.qacts { display: flex; flex-wrap: wrap; gap: 0.6rem; } .qacts .btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.qauto { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; font-weight: 600; color: var(--fg); cursor: pointer; } .qauto input { width: 1.35rem; height: 1.35rem; flex: none; accent-color: var(--brand); } .qcount { color: var(--muted); }
+
+/* the text under a tool */
+.qmore { padding-block: clamp(4rem, 9vw, 7rem); display: grid; gap: clamp(3.5rem, 7vw, 6rem); }
+.qrules { display: grid; gap: 1.6rem 2.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 1.8rem; } .qrules svg { width: 100%; max-width: 11rem; } .qrules p { margin-top: 0.8rem; line-height: 1.5; color: var(--text); } .qrules strong { color: var(--fg); }
+.qapp { display: grid; gap: 1.4rem 3rem; align-items: center; background: #11636f; color: #fff; border-radius: clamp(28px, 4vw, 48px); padding: clamp(1.8rem, 5vw, 4rem); overflow: hidden; } .qapp h2 { color: #fff; } .qapp p { margin: 1rem 0 1.5rem; line-height: 1.55; color: #e2f4f2; max-width: 34rem; } .qapp img { width: min(100%, 15rem); height: auto; margin-inline: auto; } @media (min-width: 760px) { .qapp { grid-template-columns: 1.7fr 1fr; } }
+
+/* sheets */
+.qprint-top { display: grid; gap: 1.8rem 4rem; padding-top: 6.6rem; } @media (min-width: 960px) { .qprint-top { grid-template-columns: 1.1fr 1fr; padding-top: 8.5rem; align-items: end; } }
+.qsheets { display: grid; gap: 1.6rem; margin-top: 2.6rem; } @media (min-width: 960px) { .qsheets { grid-template-columns: 1fr 1fr; } }
+.qsheet { background: #fff; color: #1b1140; border-radius: 10px; padding: clamp(1.1rem, 3.4vw, 2.6rem); box-shadow: 0 14px 44px rgba(27, 17, 64, 0.13); } .qsheet header { display: grid; gap: 0.3rem; margin-bottom: 1.3rem; font-size: 0.95rem; line-height: 1.4; } .qsheet header strong { font-family: var(--font-title); font-size: 1.3rem; letter-spacing: -0.02em; }
+.qsheet > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; } .qsheet svg { display: block; width: 100%; height: auto; } .qsheet figure { margin: 0; } .qsheet figcaption, .qsheet footer { text-align: center; margin-top: 0.35rem; font-size: 0.85rem; } .qsheet footer { margin-top: 1rem; color: #655e85; }
+@media print {
+  @page { size: auto; margin: 12mm; } html, body { background: #fff !important; }
+  body:has(.qsheets) :is(.nav, .footer, .qprint-top, .qmore, .nav-sheet, a[href="#main"]) { display: none !important; } body:has(.qsheets) :is(main, .wrap) { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .qsheets { display: block; margin: 0; } .qsheet { box-shadow: none; padding: 0; border-radius: 0; break-inside: avoid; } .qsheet + .qsheet { break-before: page; } .qsheet > div { gap: 7mm 9mm; } .qsheet > div.six { width: 70%; margin-inline: auto; gap: 4mm 9mm; } .qsheet header { margin-bottom: 6mm; }
+}
+@media (prefers-reduced-motion: reduce) { .qgrid img, .qgrid svg, .qgrid .bad img, .qgrid.won img { animation: none; } }
