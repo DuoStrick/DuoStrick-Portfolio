@@ -9,7 +9,7 @@ import { pageMeta } from "../../lib/meta";
 
 export const metadata = pageMeta({
   title: "News: new games, updates and events",
-  description: "New puzzle games, updates and events from DuoStrick, newest first.",
+  description: "What is new at DuoStrick: puzzle games that just came out, updates to the ones you play, and events such as the Winter Festival.",
   path: "/news",
 });
 

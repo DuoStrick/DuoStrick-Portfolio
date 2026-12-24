@@ -37,7 +37,7 @@
 .isl { position: absolute; } .isl img { width: 100%; height: auto; animation: bob 7s ease-in-out infinite alternate; }
 @keyframes bob { from { transform: translateY(-1.4%); } to { transform: translateY(1.4%); } }
 .castle { width: min(15vw, 25vh); left: -2.5%; top: 14vh; } .japan { width: min(16vw, 27vh); right: -3%; top: 12vh; } .japan img { animation-delay: -3s; }
-.candy { width: min(33vw, 58vh); left: -3%; bottom: 3vh; z-index: 3; } .fair { width: min(31vw, 56vh); right: -2%; bottom: 5vh; z-index: 2; } .fair img { animation-delay: -5s; }
+.candy { width: min(33vw, 54vh); left: -3%; bottom: 3vh; z-index: 3; } .fair { width: min(31vw, 49vh); right: -2%; bottom: 1vh; z-index: 2; } .fair img { animation-delay: -5s; }
 .lowclouds { position: absolute; z-index: 4; left: -6%; right: -6%; bottom: -24vh; } .lowclouds img { width: 100%; height: auto; min-height: 46vh; object-fit: cover; object-position: top; }
 
 /* ── Islemend ── */
@@ -115,8 +115,14 @@
 }
 /* ── phones on their side ── */
 @media (max-height: 520px) and (min-aspect-ratio: 4/5) {
-  .sc { min-height: 0; } .js .stage { min-height: 0; } .copy { top: 5rem; width: 44vw; } .copy h2 { font-size: 1.65rem; } .copy p { font-size: 0.95rem; margin-top: 0.5rem; } .acts { margin-top: 0.8rem; }
-  .hero-word { top: 20vh; width: 62vw; margin-left: -31vw; } .sc-hero .copy { bottom: 6vh; width: auto; } .phone { border-radius: 1rem; padding: 0.25rem; } .phone img { border-radius: 0.8rem; }
+  .sc { min-height: 0; } .js .stage { min-height: 0; } .copy { top: 5.6rem; width: 44vw; } .copy h2 { font-size: 1.65rem; } .copy p { font-size: 0.95rem; margin-top: 0.5rem; } .acts { margin-top: 0.8rem; }
+  .hero-word { top: 24vh; width: 56vw; margin-left: -28vw; } .sc-hero .copy { bottom: 6vh; width: auto; } .phone { border-radius: 1rem; padding: 0.25rem; } .phone img { border-radius: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { .film *, .film { animation: none !important; } .film .hill-brush { display: none; } }
+/* ── very small phones ── */
+@media (max-aspect-ratio: 4/5) and (max-height: 640px) {
+  .copy, .sc.is-dark .copy, .sc-pocket .copy { top: 5.2rem; } .copy h2 { font-size: 1.6rem; } .copy p { font-size: 0.98rem; line-height: 1.4; margin-top: 0.5rem; } .acts { margin-top: 0.8rem; gap: 0.4rem; } .film .btn { padding: 0.75rem 1rem; font-size: 0.92rem; } .sc-hero .copy { top: calc(25vh + 22vw); } .cue { display: none; } .phones { height: 66vh; } .phone { margin-left: calc(51vh * 9 / 16.6 / -2); }
+}
+/* ── without JavaScript the pictures don't load, so the words stand on plain colour ── */
+html:not(.js) .film .sc:not(.sc-hero) { height: auto; min-height: 0; padding: 4.5rem var(--pad); } html:not(.js) .film .sc:not(.sc-hero) > :not(.copy) { display: none; } html:not(.js) .film .sc:not(.sc-hero) .copy { position: static; width: auto; max-width: 40rem; } html:not(.js) .film .sc::after { display: none; } html:not(.js) .film .is-dark { background: #1f1a55; }
