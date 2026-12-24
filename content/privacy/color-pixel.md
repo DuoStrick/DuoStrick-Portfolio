@@ -10,11 +10,11 @@ look: "#4b3f8f"
 
 **App:** Color Pixel (Google Play, package com.duostrick.colorpixel)  
 **Developer / data controller:** DuoStrick, an independent developer  
-**Effective date:** 8 December 2026
+**Effective date:** 25 December 2026
 
 ## In short
 - You do not need an account, and your game progress stays on your device.
-- To see how the game is played and make the levels better, the game sends anonymous game statistics to Google Analytics for Firebase.
+- To see how the game is played and make the levels better, the game sends anonymous game statistics to Google Analytics for Firebase. If it crashes, it sends a crash report so we can fix the problem.
 - These statistics do not include your name, email address, contacts or precise location, and the game does not use your device's advertising ID.
 - There are no ads and no in-app purchases, and we do not sell your data.
 
@@ -39,6 +39,8 @@ The game does not send your name, email address, phone number, contacts, photos,
 
 Statistics are sent over an encrypted connection. If you play offline, they are kept on your device and sent the next time you are online; the game itself works fully offline. Google keeps this data for a limited time, as set in our Google Analytics data-retention setting (at most 14 months), and then deletes it automatically. Google processes it under its own terms and privacy policy: [https://policies.google.com/privacy](https://policies.google.com/privacy) and [https://policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)
 
+**Crash reports:** from version 1.0.1, if the game crashes, Google Firebase Crashlytics sends us a report the next time the game starts. It contains technical details of the crash, your device model, Android version, app version and a random installation ID. It contains no name, email address or other personal details, and we use it only to find and fix problems. Crashlytics keeps crash reports for 90 days and then deletes them.
+
 ## 3. Your choices
 - Uninstalling the game stops all statistics and deletes the data on your device. If you install it again, Firebase creates a new app-instance ID that is not connected to the old one.
 - To ask us to delete statistics linked to your game, or to ask any question about your data, email us at the address below. Because the statistics are not linked to your name, email or Google account, we may not be able to tell which ones came from your device; in any case Google deletes them automatically at the end of the retention period.
@@ -48,7 +50,7 @@ Statistics are sent over an encrypted connection. If you play offline, they are 
 
 The game asks Android for these permissions:
 - **Vibration:** short haptic feedback while you play. You can turn it off in the game's Settings.
-- **Internet and network state:** used only by Firebase to send the game statistics described above, and to wait until you are online.
+- **Internet and network state:** used only by Firebase to send the game statistics and crash reports described above, and to wait until you are online.
 - **Keep device awake (wake lock):** used by Firebase to finish sending statistics in the background.
 - **Google Play install referrer:** lets Firebase count how many players came from the Play Store listing. It does not include personal information.
 
@@ -64,7 +66,7 @@ Color Pixel is a calm picture puzzle suitable for all ages. We do not knowingly 
 
 ## 7. Sharing and selling
 
-We do not sell your information and we do not share it with anyone for advertising. Google processes the game statistics for us as described above. We may disclose information if the law requires it.
+We do not sell your information and we do not share it with anyone for advertising. Google processes the game statistics and crash reports for us as described above. We may disclose information if the law requires it.
 
 ## 8. Security
 
