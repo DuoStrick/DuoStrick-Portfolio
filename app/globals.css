@@ -1,84 +1,83 @@
 @import "tailwindcss";
+@import "../components/film/film.css";
+@import "../components/site/site.css";
 
 /* ─── Light theme (default) ──────────────────────────────────────
-   Brand: DuoStrick purple (#3c22a9 in the logo) + sunny yellow accent. */
+   Brand: ink violet, with the coral stick and the sun-yellow half circle of the logo. */
 :root, [data-theme="light"] {
-  --bg:          #ffffff;
-  --bg-soft:     #f7f7fa;
-  --bg-tint:     #f4f1ff;
-  --fg:          #17161c;
-  --text:        #46454f;
-  --muted:       #75747f;
-  --line:        #ebeaf0;
-  --card:        #f7f7fa;
-  --card-hover:  #f0eff6;
+  --bg:          #f7f8ff;
+  --bg-soft:     #eceffc;
+  --bg-tint:     #e9e6ff;
+  --fg:          #1b1140;
+  --text:        #453d66;
+  --muted:       #655e85;
+  --line:        #d9daf0;
+  --card:        #ffffff;
+  --card-hover:  #ffffff;
   --surface:     #ffffff;
 
-  --brand:       #5536e0;
-  --brand-ink:   #3c22a9;
-  --brand-soft:  #eee9ff;
-  --sun:         #f4b223;
+  --brand:       #4a2be0;
+  --brand-ink:   #3819c4;
+  --brand-soft:  #e4dfff;
+  --sun:         #ffc42e;
+  --coral:       #ff6a3d;
+  --ink:         #1b1140;
 
-  --btn-dark-bg:   #17161c;
-  --btn-dark-text: #ffffff;
-  --btn-light-bg:  #f1f0f5;
-  --btn-light-text:#17161c;
+  --btn-light-bg:  #e6e8f8;
+  --btn-light-text:#1b1140;
 
-  --nav-bg:      rgba(255, 255, 255, 0.9);
+  --nav-bg:      #ffffff;
 
-  /* Pastel icon chips */
-  --chip-violet-bg: #efe9ff; --chip-violet-fg: #5536e0;
-  --chip-amber-bg:  #fff2d4; --chip-amber-fg:  #b26b00;
-  --chip-green-bg:  #e2f6ea; --chip-green-fg:  #17803d;
-  --chip-blue-bg:   #e4eeff; --chip-blue-fg:   #1d5ed8;
-  --chip-pink-bg:   #ffe7f0; --chip-pink-fg:   #c0266a;
+  --chip-violet-bg: #e4dfff; --chip-violet-fg: #3f21cf;
+  --chip-amber-bg:  #ffeebf; --chip-amber-fg:  #7a4a00;
+  --chip-green-bg:  #d5f3df; --chip-green-fg:  #0f6a31;
+  --chip-blue-bg:   #d9e8ff; --chip-blue-fg:   #174fb4;
+  --chip-pink-bg:   #ffdfd6; --chip-pink-fg:   #a5310f;
 
-  --prose-code:  #f3f2f7;
-  --prose-pre:   #17161c;
+  --prose-code:  #eceffc;
+  --prose-pre:   #1b1140;
 }
 
-/* ─── Dark theme ─────────────────────────────────────────────── */
+/* ─── Dark theme: the town at night ──────────────────────────── */
 :root[data-theme="dark"] {
-  --bg:          #0d0c14;
-  --bg-soft:     #13121c;
-  --bg-tint:     #161229;
-  --fg:          #f4f3f8;
-  --text:        #c3c2cc;
-  --muted:       #8d8c99;
-  --line:        #26243a;
-  --card:        #16151f;
-  --card-hover:  #1c1a29;
-  --surface:     #16151f;
+  --bg:          #140d35;
+  --bg-soft:     #1a1242;
+  --bg-tint:     #251b5c;
+  --fg:          #f6f4ff;
+  --text:        #cdc7ea;
+  --muted:       #a59dca;
+  --line:        #33296b;
+  --card:        #1e164b;
+  --card-hover:  #251c59;
+  --surface:     #1e164b;
 
-  --brand:       #a593ff;
-  --brand-ink:   #c2b6ff;
-  --brand-soft:  #231c47;
-  --sun:         #f6c453;
+  --brand:       #b3a3ff;
+  --brand-ink:   #cdc2ff;
+  --brand-soft:  #2f2470;
 
-  --btn-dark-bg:   #f4f3f8;
-  --btn-dark-text: #0d0c14;
-  --btn-light-bg:  #1f1d2c;
-  --btn-light-text:#f4f3f8;
+  --btn-light-bg:  #2b2163;
+  --btn-light-text:#f6f4ff;
 
-  --nav-bg:      rgba(13, 12, 20, 0.88);
+  --nav-bg:      #1e164b;
 
-  --chip-violet-bg: #231c47; --chip-violet-fg: #b3a5ff;
-  --chip-amber-bg:  #2b2110; --chip-amber-fg:  #f6c453;
-  --chip-green-bg:  #10261a; --chip-green-fg:  #5fd38d;
-  --chip-blue-bg:   #111f3a; --chip-blue-fg:   #7aa7ff;
-  --chip-pink-bg:   #2c1220; --chip-pink-fg:   #ff8cbd;
+  --chip-violet-bg: #2f2470; --chip-violet-fg: #cdc2ff;
+  --chip-amber-bg:  #40300f; --chip-amber-fg:  #ffd673;
+  --chip-green-bg:  #123a2b; --chip-green-fg:  #7fe0a6;
+  --chip-blue-bg:   #17305f; --chip-blue-fg:   #9cc2ff;
+  --chip-pink-bg:   #4a1f1d; --chip-pink-fg:   #ffae97;
 
-  --prose-code:  #1c1a29;
-  --prose-pre:   #08070d;
+  --prose-code:  #2b2163;
+  --prose-pre:   #0d0826;
 }
 
 /* ─── Base ───────────────────────────────────────────────────── */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+:root { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
 
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-text), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -86,7 +85,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-title), system-ui, sans-serif;
   color: var(--fg);
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -103,7 +102,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* ─── Layout ─────────────────────────────────────────────────── */
 /* Inline padding only: this unlayered rule would otherwise beat Tailwind's top and bottom padding utilities */
-.wrap        { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 1.25rem; }
+.wrap        { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.25rem; }
 @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
 .section     { padding: 5rem 0; }
 @media (min-width: 768px) { .section { padding: 7rem 0; } }
@@ -117,32 +116,34 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* ─── Type ───────────────────────────────────────────────────── */
 .eyebrow {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0;
+  color: var(--brand);
 }
 .display-1 {
   font-size: clamp(2.6rem, 7.4vw, 5.4rem);
   font-weight: 800;
-  letter-spacing: -0.058em;
-  line-height: 1.02;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
 }
 .display-2 {
   font-size: clamp(2.1rem, 4.6vw, 3.4rem);
-  font-weight: 780;
-  letter-spacing: -0.048em;
-  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 .title-3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; }
-.accent  { color: var(--brand); }
+.accent  { color: inherit; }
 .lead    { color: var(--muted); font-size: 1.125rem; line-height: 1.7; }
 .body    { color: var(--text); }
 .small   { font-size: 0.9rem; }
 
 /* ─── Buttons ────────────────────────────────────────────────── */
 .btn {
+  justify-content: center;
   display: inline-flex; align-items: center; gap: 0.75rem;
   border-radius: 999px;
   font-weight: 700; font-size: 0.95rem; line-height: 1;
@@ -151,13 +152,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn-dark  { background: var(--btn-dark-bg);  color: var(--btn-dark-text); }
+.btn-dark, .btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover, .btn-dark:hover { background: #ffd25c; }
+.btn:active { transform: scale(0.97); }
+.btn-plain { background: #fff; color: var(--ink); }
 .btn-light { background: var(--btn-light-bg); color: var(--btn-light-text); }
 .btn-chip  { padding: 0.4rem 0.4rem 0.4rem 1.3rem; }
 .btn-chip .chip {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.3rem; height: 2.3rem; border-radius: 999px;
-  background: var(--brand); color: #fff;
+  background: var(--ink); color: #fff;
   transition: transform 0.2s ease;
 }
 .btn-chip:hover .chip { transform: rotate(45deg); }
@@ -176,6 +180,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* ─── Cards ──────────────────────────────────────────────────── */
 .card {
   background: var(--card);
+  box-shadow: 0 1px 2px rgba(27, 17, 64, 0.06);
   border-radius: 24px;
   transition: background-color 0.2s ease, transform 0.25s ease;
 }
@@ -199,7 +204,7 @@ a.card:hover, .card.hoverable:hover { background: var(--card-hover); }
   flex-shrink: 0;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-a:hover .arrow-dot { background: var(--brand); color: #fff; transform: rotate(45deg); }
+a:hover .arrow-dot { background: var(--sun); color: var(--ink); transform: rotate(45deg); }
 
 .tag {
   display: inline-flex; align-items: center; gap: 0.35rem;
@@ -236,7 +241,7 @@ a:hover .arrow-dot { background: var(--brand); color: #fff; transform: rotate(45
 }
 /* Rotate the glyph, not the circle — a rotated box would poke past the page edge */
 .faq-item .plus svg { transition: transform 0.25s ease; }
-.faq-item[open] .plus { background: var(--brand); color: #fff; }
+.faq-item[open] .plus { background: var(--sun); color: var(--ink); }
 .faq-item[open] .plus svg { transform: rotate(45deg); }
 .faq-item .answer { padding: 0 3.5rem 1.6rem 0; color: var(--text); line-height: 1.75; }
 
@@ -244,23 +249,15 @@ a:hover .arrow-dot { background: var(--brand); color: #fff; transform: rotate(45
 .answer-box {
   border-radius: 20px;
   background: var(--bg-tint);
-  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
   padding: 1.4rem 1.6rem;
 }
 
 /* ─── Footer ─────────────────────────────────────────────────── */
-.footer { background: #0f0d19; color: #c9c7d6; }
-.footer a { color: #c9c7d6; transition: color 0.15s ease; }
+.footer { background: #1b1140; color: #cfc8ee; }
+.footer a { color: #cfc8ee; transition: color 0.15s ease; }
 .footer a:hover { color: #ffffff; }
 .footer .eyebrow { color: #ffffff; }
-.wordmark {
-  font-weight: 800;
-  font-size: clamp(4.5rem, 19vw, 15rem);
-  letter-spacing: -0.07em;
-  line-height: 0.8;
-  color: #262238;
-  user-select: none;
-}
+
 
 /* ─── Prose ──────────────────────────────────────────────────── */
 .prose { color: var(--text); font-size: 1.0625rem; line-height: 1.85; max-width: 70ch; }
@@ -282,9 +279,8 @@ a:hover .arrow-dot { background: var(--brand); color: #fff; transform: rotate(45
 .prose li       { margin-bottom: 0.5rem; padding-left: 0.2rem; }
 .prose li::marker { color: var(--brand); }
 .prose blockquote {
-  border-left: 3px solid var(--brand);
-  padding: 0.4rem 1.25rem; margin: 1.6rem 0;
-  color: var(--text); background: var(--bg-tint); border-radius: 0 12px 12px 0;
+  padding: 1rem 1.4rem; margin: 1.6rem 0;
+  color: var(--text); background: var(--bg-tint); border-radius: 16px;
 }
 .prose code {
   background: var(--prose-code); border-radius: 6px;
@@ -320,16 +316,16 @@ a:hover .arrow-dot { background: var(--brand); color: #fff; transform: rotate(45
 .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 
 /* Scroll reveal (components/Reveal.tsx adds .shown) */
-.reveal       { opacity: 0; transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.up    { transform: translateY(26px); }
-.reveal.left  { transform: translateX(-22px); }
-.reveal.right { transform: translateX(22px); }
-.reveal.scale { transform: scale(0.96); }
-.reveal.shown { opacity: 1; transform: none; }
+.js .reveal   { opacity: 0; transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal.up    { transform: translateY(26px); }
+.js .reveal.left  { transform: translateX(-22px); }
+.js .reveal.right { transform: translateX(22px); }
+.js .reveal.scale { transform: scale(0.96); }
+.js .reveal.shown { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-anim, .floaty, .twinkle { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .btn-chip .chip, .arrow-dot, .faq-item .plus, .faq-item .plus svg { transition: none; }
 }

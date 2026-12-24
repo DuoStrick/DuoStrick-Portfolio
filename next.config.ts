@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The Android games moved from /apps to /games in December 2026
+      ...["bunny-puzzle", "arrowello", "bambloo", "zigsnack", "2048-offline"].map((id) => ({ source: `/apps/${id}`, destination: `/games/${id}`, permanent: true })),
       { source: "/arrowello/daily", destination: ARROWELLO_PLAY + "daily_link", permanent: false },
       { source: "/arrowello/:path*", destination: ARROWELLO_PLAY + "link", permanent: false },
     ];

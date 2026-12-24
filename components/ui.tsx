@@ -9,10 +9,16 @@ import type { ReactNode } from "react";
 type IconName =
   | "arrow-right" | "arrow-up-right" | "plus" | "gamepad" | "play" | "file"
   | "receipt" | "puzzle" | "wifi-off" | "shield" | "sparkle" | "heart"
+  | "arrow-down" | "sun" | "printer" | "wrench" | "pencil"
   | "mail" | "check" | "book" | "help" | "clock" | "star";
 
 const PATHS: Record<IconName, ReactNode> = {
   "arrow-right":    <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+  "arrow-down":     <><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></>,
+  sun:              <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></>,
+  printer:          <><path d="M7 8V3h10v5" /><rect x="3" y="8" width="18" height="9" rx="2" /><path d="M7 14h10v7H7Z" /></>,
+  wrench:           <><path d="M14.5 6.5a4 4 0 0 1 5-3.8L17 5.2 18.8 7l2.5-2.5a4 4 0 0 1-5.6 4.9L7 18.1A2 2 0 1 1 4.900 16l8.700-8.700a4 4 0 0 1 .9-.8Z" transform="translate(0 1)" /></>,
+  pencil:           <><path d="m4 20 1-5L16 4l4 4L9 19Z" /><path d="m13.500 6.500 4 4" /></>,
   "arrow-up-right": <><path d="M7 17 17 7" /><path d="M8 7h9v9" /></>,
   plus:             <><path d="M12 5v14" /><path d="M5 12h14" /></>,
   gamepad:          <><path d="M6 11h4M8 9v4" /><circle cx="15.5" cy="10.5" r=".9" fill="currentColor" /><circle cx="17.5" cy="13" r=".9" fill="currentColor" /><path d="M7.5 5h9a5 5 0 0 1 4.9 6l-1 5a2.6 2.6 0 0 1-4.6 1.1L14.6 16H9.4l-1.2 1.1A2.6 2.6 0 0 1 3.6 16l-1-5A5 5 0 0 1 7.5 5Z" /></>,
@@ -66,7 +72,7 @@ export function SectionHead({
         {title}
         {accent && (
           <>
-            <br className="hidden sm:block" />{" "}
+            {" "}
             <span className="accent">{accent}</span>
           </>
         )}

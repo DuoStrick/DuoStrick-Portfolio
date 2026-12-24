@@ -1,97 +1,49 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { PLAY_DEV_URL } from "../lib/studio";
 import ThemeToggle from "./ThemeToggle";
-import { Icon } from "./ui";
+import { Wordmark } from "./brand/Logo";
 
 const NAV_LINKS = [
-  { label: "Apps",    href: "/apps"    },
-  { label: "Blog",    href: "/blog"    },
-  { label: "About",   href: "/about"   },
-  { label: "Support", href: "/support" },
+  { label: "Games", href: "/games" },
+  { label: "News", href: "/news" },
+  { label: "Blog", href: "/blog" },
+  { label: "Puzzle tools", href: "/puzzle-tools" },
+  { label: "About", href: "/about" },
 ];
 
-const PLAY_DEV_URL = "https://play.google.com/store/apps/dev?id=8989641209983926608";
-
+/** One solid bar that floats over every picture, so it can always be read. */
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname; // going to another page closes the menu
+  const links = NAV_LINKS.map((l) => (
+    <Link key={l.href} href={l.href} aria-current={pathname === l.href || pathname.startsWith(`${l.href}/`) ? "page" : undefined} onClick={() => setOpenOn(null)}>{l.label}</Link>
+  ));
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpenOn(null); };
+    addEventListener("keydown", key); return () => removeEventListener("keydown", key);
+  }, [open]);
 
   return (
-    <header
-      className="sticky top-0 z-50 w-full"
-      style={{ background: "var(--nav-bg)", backdropFilter: "saturate(180%) blur(14px)", borderBottom: "1px solid var(--line)" }}
-    >
-      <div className="wrap h-[72px] flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="DuoStrick home">
-          <Image src="/duostrick-logo.png" alt="" width={36} height={36} className="rounded-[10px]" priority />
-          <span style={{ fontWeight: 800, fontSize: "1.2rem", letterSpacing: "-0.04em", color: "var(--fg)" }}>DuoStrick</span>
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-          {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="rounded-full px-4 py-2 text-[0.95rem] font-semibold"
-              style={{ color: isActive(l.href) ? "var(--brand)" : "var(--text)" }}
-              aria-current={isActive(l.href) ? "page" : undefined}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden md:flex items-center gap-2">
+    <header className="nav">
+      <div className="nav-bar">
+        <Link href="/" className="nav-logo" aria-label="DuoStrick, home"><Wordmark height={24} /></Link>
+        <nav className="nav-links" aria-label="Main">{links}</nav>
+        <div className="nav-end">
           <ThemeToggle />
-          <a href={PLAY_DEV_URL} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-chip btn-sm">
-            <span>Get the apps</span>
-            <span className="chip"><Icon name="arrow-up-right" size={15} /></span>
-          </a>
-        </div>
-
-        <div className="md:hidden flex items-center gap-2">
-          <ThemeToggle />
-          <button
-            className="w-10 h-10 rounded-full flex flex-col items-center justify-center gap-[5px]"
-            style={{ background: "var(--btn-light-bg)" }}
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-          >
-            <span className="block w-4 h-[2px] rounded" style={{ background: "var(--fg)", transition: "transform .2s", transform: open ? "translateY(3.5px) rotate(45deg)" : "none" }} />
-            <span className="block w-4 h-[2px] rounded" style={{ background: "var(--fg)", transition: "transform .2s", transform: open ? "translateY(-3.5px) rotate(-45deg)" : "none" }} />
-          </button>
+          <a href={PLAY_DEV_URL} target="_blank" rel="noopener" className="btn btn-sun btn-sm nav-play">On Google Play</a>
+          <button type="button" className="nav-menu" onClick={() => setOpenOn(open ? null : pathname)} aria-expanded={open} aria-controls="mobile-nav">{open ? "Close" : "Menu"}</button>
         </div>
       </div>
-
       {open && (
-        <nav
-          id="mobile-nav"
-          className="md:hidden wrap pb-6 pt-2 flex flex-col"
-          style={{ borderTop: "1px solid var(--line)", background: "var(--bg)" }}
-          aria-label="Mobile navigation"
-        >
-          {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="flex items-center justify-between py-4 text-lg font-bold"
-              style={{ color: "var(--fg)", borderBottom: "1px solid var(--line)", letterSpacing: "-0.02em" }}
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-              <Icon name="arrow-right" size={18} />
-            </Link>
-          ))}
-          <a href={PLAY_DEV_URL} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-chip mt-6 self-start">
-            <span>Get the apps on Google Play</span>
-            <span className="chip"><Icon name="arrow-up-right" size={16} /></span>
-          </a>
+        <nav id="mobile-nav" className="nav-sheet" aria-label="Main">
+          {links}
+          <Link href="/support" onClick={() => setOpenOn(null)}>Support</Link>
+          <a href={PLAY_DEV_URL} target="_blank" rel="noopener" className="btn btn-sun">On Google Play</a>
         </nav>
       )}
     </header>

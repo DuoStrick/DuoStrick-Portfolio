@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumb, JsonLd, TextLink } from "../../components/ui";
+import { NEWSLETTER_ON } from "../../components/site/Newsletter";
+import { JsonLd, TextLink } from "../../components/ui";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy | DuoStrick" },
@@ -24,12 +25,9 @@ export default function PrivacyPolicy() {
   const updated = "December 8, 2026";
 
   return (
-    <div className="wrap py-10 md:py-14" style={{ maxWidth: 880 }}>
+    <div className="wrap" style={{ maxWidth: 880, paddingBlock: "8.5rem 6rem" }}>
       <JsonLd data={breadcrumbSchema} />
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
-
-      <p className="eyebrow mb-4">Legal</p>
-      <h1 className="display-2">Privacy <span className="accent">policy.</span></h1>
+      <h1 className="display-1">Privacy policy</h1>
       <p className="small mt-4 mb-12" style={{ color: "var(--muted)" }}>Last updated: {updated}</p>
 
       <div className="prose" style={{ maxWidth: "none" }}>
@@ -53,6 +51,13 @@ export default function PrivacyPolicy() {
           AdMob) to improve our services. This data does not personally identify you. We do not collect names, email
           addresses, or account credentials within the apps themselves.
         </p>
+
+        {NEWSLETTER_ON && (
+          <p>
+            If you sign up for our emails about new games, your address is stored by Buttondown, the service that sends
+            them. We use it only for those emails, and every email has a link to leave.
+          </p>
+        )}
 
         <h2>2. Advertising &amp; Analytics</h2>
         <p>

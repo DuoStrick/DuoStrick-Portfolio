@@ -1,50 +1,26 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../../lib/meta";
 import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumb, FaqList, Icon, JsonLd, SectionHead } from "../../components/ui";
-import { getAllApps } from "../../data/apps";
+import PageHead from "../../components/site/PageHead";
+import { FaqList, JsonLd } from "../../components/ui";
+import { appHref, getAllApps } from "../../data/apps";
 import { SUPPORT_EMAIL } from "../../lib/studio";
 
-export const metadata: Metadata = {
-  title: { absolute: "Support & FAQ — Help for All DuoStrick Apps | DuoStrick" },
-  description:
-    "Help for every DuoStrick app — Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault. How-tos and fixes.",
-  keywords: [
-    "duostrick support",
-    "av player help",
-    "av player faq",
-    "2048 game support",
-    "2048 puzzle help",
-    "android app support",
-    "av player not working",
-    "2048 game faq",
-    "mediqora support",
-    "mediqora faq",
-    "mediqora series not detected",
-    "mediqora help",
-    "bunny puzzle help",
-    "docqora help",
-    "receiptvault help",
-  ],
-  alternates: { canonical: "https://duostrick.vercel.app/support" },
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: "Support & FAQ — Help for All DuoStrick Apps | DuoStrick",
-    description:
-      "Get help with Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault: features, settings and troubleshooting.",
-    url: "https://duostrick.vercel.app/support",
-    siteName: "DuoStrick",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "DuoStrick Support & FAQ",
-    description: "Help and answers for every DuoStrick app.",
-  },
-};
+export const metadata = pageMeta({
+  title: "Support: help for our games and apps",
+  description: "Answers for Bunny Queens, Arrowello, Bambloo, ZigSnack, 2048 Offline, our browser games, AV Player, Mediqora, Docqora and ReceiptVault, and how to reach us.",
+  path: "/support",
+});
 
 const faqItems = [
+  {
+    q: "A browser game doesn't start or has no sound. What can I do?",
+    a: "Reload the page first. Browsers keep sound off until you tap or click once, so press anything in the game and check its sound button. If it still doesn't work, tell us your device and browser and we'll look into it.",
+  },
+  {
+    q: "Is my progress in a browser game saved?",
+    a: "Yes, in the browser you play in. It stays on that device, so clearing the browser's data or using a private window removes it.",
+  },
   {
     q: "How do gesture controls work in AV Player?",
     a: "Swipe up or down on the left half of the screen to adjust brightness. Swipe up or down on the right half to adjust volume. Double-tap the left or right side to skip 10 seconds back or forward. Pinch to zoom. To seek further, drag the progress bar. These gestures work in both portrait and landscape modes.",
@@ -82,7 +58,7 @@ const faqItems = [
     a: "Use Add folder and pick the location with Android's own folder picker — it works for an SD card or any other location your device exposes. Mediqora only asks for access to the videos and music on your device; it does not ask for contacts, location, camera or microphone.",
   },
   {
-    q: "How do I solve a Bunny Puzzle level when I'm stuck?",
+    q: "How do I solve a Bunny Queens level when I'm stuck?",
     a: "Remember the rules: one bunny per row, per column and per colour region, and bunnies never touch, not even diagonally. Start with the smallest region, and if one region's open squares all sit in one row, no other region can use that row. Still stuck? Tap Hint — it explains the next logical step instead of just placing a bunny.",
   },
   {
@@ -124,61 +100,20 @@ const breadcrumbSchema = {
 };
 
 export default function Support() {
-  const apps = getAllApps();
   return (
     <>
       <JsonLd data={[faqSchema, breadcrumbSchema]} />
-
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none"
-          style={{ background: "radial-gradient(60% 70% at 50% 0%, var(--bg-tint) 0%, transparent 70%)" }}
-          aria-hidden="true"
-        />
-        <div className="wrap relative pt-10 md:pt-14 pb-12">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Support" }]} />
-          <SectionHead
-            as="h1"
-            eyebrow="Support & FAQ"
-            title="How can we"
-            accent="help you today?"
-            lead="Answers to common questions about Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, AV Player, Mediqora, Docqora and ReceiptVault."
-          />
-        </div>
+      <PageHead title="How can we help?" lead={<>Pick your game or app, or look through the answers below. Not there? Write to <a href={`mailto:${SUPPORT_EMAIL}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>{SUPPORT_EMAIL}</a>.</>} />
+      <section className="wrap">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">{getAllApps().map((app) => (
+          <Link key={app.id} href={`${appHref(app)}#faq`} className="card flex items-center gap-4 p-4"><Image src={app.iconUrl} alt="" width={48} height={48} className="rounded-[13px]" /><span style={{ fontWeight: 700, lineHeight: 1.25 }}>{app.shortName}</span></Link>
+        ))}</div>
+        <p className="body" style={{ marginTop: "1.4rem" }}>For a browser game, open <Link href="/games" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>its page</Link>: every one has a short how-to.</p>
       </section>
-
-      {/* Per-app help */}
-      <section className="wrap pb-6">
-        <p className="eyebrow mb-4">Help by app</p>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {apps.map((app) => (
-            <Link key={app.id} href={`/apps/${app.id}#faq`} className="card flex flex-col items-start gap-3 p-4">
-              <Image src={app.iconUrl} alt="" width={44} height={44} className="rounded-[12px]" />
-              <span style={{ fontWeight: 720, letterSpacing: "-0.02em" }}>{app.shortName}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.5fr] items-start">
-          <div className="lg:sticky lg:top-28">
-            <SectionHead eyebrow="Common questions" title="Quick" accent="answers." />
-            <div className="card mt-8 p-6" style={{ background: "var(--bg-tint)" }}>
-              <span className="icon-chip chip-violet"><Icon name="mail" size={22} /></span>
-              <p className="mt-5" style={{ fontWeight: 750, fontSize: "1.15rem", letterSpacing: "-0.02em" }}>Still need help?</p>
-              <p className="small body mt-1 mb-5">
-                Email us your device model, Android version and app version. We read every message.
-              </p>
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="btn btn-dark btn-chip btn-sm">
-                <span>{SUPPORT_EMAIL}</span>
-                <span className="chip"><Icon name="arrow-up-right" size={15} /></span>
-              </a>
-            </div>
-          </div>
-          <FaqList items={faqItems} openFirst />
-        </div>
-      </section>
+      <section className="section"><div className="wrap split">
+        <div><h2 className="display-2">Quick answers</h2><p className="lead" style={{ marginTop: "0.9rem" }}>Reporting a bug? Tell us the device, the Android or browser version, and what happened just before.</p><a href={`mailto:${SUPPORT_EMAIL}`} className="btn btn-sun" style={{ marginTop: "1.4rem" }}>Write to us</a></div>
+        <FaqList items={faqItems} openFirst />
+      </div></section>
     </>
   );
 }

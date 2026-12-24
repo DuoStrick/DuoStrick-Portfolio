@@ -38,53 +38,24 @@ const config = {
     "/llms-full.txt",
     "/feed.xml",
     "/manifest.webmanifest",
-    "/opengraph-image",
-    "/*/opengraph-image",
-    "/*/*/opengraph-image",
+    "/share/*",
   ],
 
-  /* Override priorities per route type */
   transform: async (config, path) => {
-    if (path === "/")        return { loc: path, changefreq: "weekly",   priority: 1.0  };
-    if (path === "/blog")    return { loc: path, changefreq: "weekly",   priority: 0.9  };
-    if (path === "/apps")    return { loc: path, changefreq: "weekly",   priority: 0.9  };
-    if (path.startsWith("/apps/"))
-                             return { loc: path, changefreq: "weekly",   priority: 0.85 };
-    if (path === "/support") return { loc: path, changefreq: "monthly",  priority: 0.65 };
-    return {
-      loc:        path,
-      changefreq: config.changefreq,
-      priority:   config.priority,
-    };
+    const priority = path === "/" ? 1 : ["/games", "/puzzle-tools", "/blog", "/news"].includes(path) ? 0.9 : path.startsWith("/games/") ? 0.9 : path.startsWith("/apps") ? 0.7 : 0.6;
+    const game = path.match(/^\/games\/([\w-]+)$/)?.[1], dir = game && `public/games/${game}`;
+    /* The pictures of a browser game, so image search can find them */
+    const images = dir && fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^(wide|\d)\.webp$/.test(f)).map((f) => ({ loc: new URL(`${config.siteUrl}/games/${game}/${f}`) })) : undefined;
+    return { loc: path, changefreq: config.changefreq, priority, ...(images && { images }) };
   },
 
-  additionalPaths: async () => {
-    const postsDir = path.join(process.cwd(), "content/posts");
-    if (!fs.existsSync(postsDir)) return [];
-
-    return fs
-      .readdirSync(postsDir)
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => {
-        const slug = f.replace(/\.md$/, "");
-        const raw  = fs.readFileSync(path.join(postsDir, f), "utf8");
-
-        // Extract date for lastmod
-        const dateMatch  = raw.match(/^updated:\s*["']?(\d{4}-\d{2}-\d{2})/m)
-                        ?? raw.match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})/m);
-        const lastmod    = dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10);
-
-        // Featured posts get slightly higher priority
-        const isFeatured = /^featured:\s*true/m.test(raw);
-
-        return {
-          loc:        `/blog/${slug}`,
-          lastmod,
-          changefreq: "monthly",
-          priority:   isFeatured ? 0.85 : 0.8,
-        };
-      });
-  },
+  additionalPaths: async () => ["blog", "news"].flatMap((kind) => {
+    const dir = path.join(process.cwd(), kind === "blog" ? "content/posts" : "content/news");
+    return fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => {
+      const raw = fs.readFileSync(path.join(dir, f), "utf8"), day = (key) => raw.match(new RegExp(`^${key}:\\s*["']?(\\d{4}-\\d{2}-\\d{2})`, "m"))?.[1];
+      return { loc: `/${kind}/${f.replace(/\.md$/, "")}`, lastmod: day("updated") ?? day("date"), changefreq: "monthly", priority: 0.8 };
+    });
+  }),
 };
 
 export default config;

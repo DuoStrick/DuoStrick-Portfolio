@@ -3,7 +3,9 @@
  * engines (https://llmstxt.org). Built from the same data as the pages, so the
  * facts an assistant quotes match what a visitor reads.
  */
-import { getAllApps } from "../../data/apps";
+import { appHref, getAllApps } from "../../data/apps";
+import { WEB_GAMES, toolUrl } from "../../data/webgames";
+import { getNews } from "../../lib/news";
 import { getAllPosts } from "../../lib/posts";
 import { ABOUT, FOUNDED, HOME_FAQ, PLAY_DEV_URL, SITE_URL, SUPPORT_EMAIL, TAGLINE } from "../../lib/studio";
 
@@ -18,15 +20,27 @@ export function GET() {
     "",
     `> ${TAGLINE}. ${ABOUT}`,
     "",
-    `DuoStrick is an independent Android app and game studio, founded in ${FOUNDED}. It publishes ${apps.length} apps on Google Play (developer page: ${PLAY_DEV_URL}). Every app is free to download and works offline. Support: ${SUPPORT_EMAIL}.`,
+    `DuoStrick is an independent game studio, founded in ${FOUNDED}. It has ${WEB_GAMES.length} free puzzle games for the browser (no download, no account) and ${apps.length} Android games and apps on Google Play (developer page: ${PLAY_DEV_URL}). Support: ${SUPPORT_EMAIL}.`,
     "",
-    "## Apps",
+    "## Browser games",
+    "",
+    ...WEB_GAMES.map((g) => `- [${g.name}](${SITE_URL}/games/${g.id}): ${g.genre}. ${g.story} Play: ${g.url}`),
+    "",
+    "## Free puzzle tools",
+    "",
+    ...WEB_GAMES.flatMap((g) => g.tools.map((t) => `- [${t.name}](${toolUrl(g, t.path)}): ${t.text}`)),
+    "",
+    "## Android games and apps",
     "",
     ...apps.map((app) => {
       const price = app.inAppPurchases ? "free with optional in-app purchases" : "free";
       const ads = app.containsAds ? "contains ads" : "no ads";
-      return `- [${app.title}](${SITE_URL}/apps/${app.id}): ${app.tagline} (${app.genre}; ${price}; ${ads}; works offline; ${app.operatingSystem}; Google Play: ${app.playStoreUrl})`;
+      return `- [${app.title}](${SITE_URL}${appHref(app)}): ${app.tagline} (${app.genre}; ${price}; ${ads}; works offline; ${app.operatingSystem}; Google Play: ${app.playStoreUrl})`;
     }),
+    "",
+    "## News",
+    "",
+    ...getNews().map((n) => `- [${n.title}](${SITE_URL}/news/${n.slug}) (${n.date}): ${n.description}`),
     "",
     "## Guides",
     "",
@@ -37,13 +51,13 @@ export function GET() {
     ...HOME_FAQ.flatMap(({ q, a }) => [`### ${q}`, "", a, ""]),
     "## Optional",
     "",
-    `- [About DuoStrick](${SITE_URL}/about): who makes these apps, founding year and contact`,
-    `- [All apps](${SITE_URL}/apps): every DuoStrick app with ads, price and offline status`,
+    `- [About DuoStrick](${SITE_URL}/about): who makes these games, founding year and contact`,
+    `- [All games](${SITE_URL}/games) and [all apps](${SITE_URL}/apps)`,
     `- [Full site text](${SITE_URL}/llms-full.txt): every app page and guide in one markdown file`,
     `- [Support & FAQ](${SITE_URL}/support): answers for each app and how to contact the studio`,
     `- [Privacy policy](${SITE_URL}/privacy-policy): how each app handles data`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
-    `- [RSS feed](${SITE_URL}/feed.xml): new guides as they are published`,
+    `- [RSS feed](${SITE_URL}/feed.xml): news and guides as they are published`,
     "",
   ];
 
