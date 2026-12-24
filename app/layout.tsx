@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
   /* Search Console / Bing Webmaster ownership tags. A vercel.app address can't be verified by DNS. */
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "rzVuYOk4Q31XSe1DDE_wKCWqSgPy6mpuphlDRsMj3WM", // the same tag as on our web games
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "gYeeKdJPG4b1J_nhocAPckJ4YAAeJUUVMG-CJU72vYo", // Google gives every address its own tag; public/google*.html proves the same
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && {
       other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION },
     }),
