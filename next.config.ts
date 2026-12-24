@@ -8,6 +8,8 @@ const ARROWELLO_PLAY =
   "https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3D";
 
 const nextConfig: NextConfig = {
+  /* pages change with a movement: components/site/PageShift.tsx */
+  experimental: { viewTransition: true },
   images: {
     remotePatterns: [
       {

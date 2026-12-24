@@ -120,6 +120,8 @@ export class SiteSound {
     const from = same ? was.t : back ? 1.01 : -0.01; for (const [when, sound, once] of CUES[s.place] ?? []) if (back ? s.t < when && from >= when && !once : s.t >= when && from < when) this.cue((at) => sound(this.kit, at, back ? 0.6 : 1));
     const start = s.place === "hero" ? 0.56 : 0.74; if (!back && s.next && s.t >= start && from < start) this.cue((at) => VEILS[s.next!]?.(this.kit, at, 1));
   }
+  /** A sheet of paper slides in and lands. */
+  turn() { if (this.asleep || this.c.state !== "running") return; this.cue((at) => { this.puff(900, at, 0.42, 0.34, { end: 2100, soft: 0.45, q: 0.6, wet: 0.25 }); this.hit("wood", 69, at + 0.4, 0.09); this.hit("wood", 74, at + 0.48, 0.07); }); }
   /** Sounds that a fast scroll sets off together line up instead of falling on one heap, and the rest is left out. */
   private cue(f: (at: number) => void) { const t = this.c.currentTime, at = Math.max(t + 0.005, this.last + 0.085); if (at - t > 0.4) return; this.last = at; f(at); }
   private kit = { hit: this.hit.bind(this), puff: this.puff.bind(this), swell: this.swell.bind(this), logo: this.logo.bind(this) };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import Flying from "../../../components/site/Flying";
 import { marked } from "marked";
 import { getAllSlugs, getPostBySlug, getRelatedPosts, extractHeadings } from "../../../lib/posts";
 import { appHref, getAppById, getAppForPostTags, playStoreLink } from "../../../data/apps";
@@ -147,7 +148,7 @@ export default async function BlogPostPage({
               <h1>{post.title.split(/(\w+-\w+)/).map((w, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{w}</span> : w))}</h1>
               <p className="lead">{post.description}</p>
             </div>
-            {hasRealImage && <div className="read-pic banner"><Image src={post.image} alt={post.imageAlt || post.title} fill priority sizes="(max-width: 1100px) 100vw, 1024px" /></div>}
+            {hasRealImage && <Flying of={`/blog/${post.slug}`}><div className="read-pic banner"><Image src={post.image} alt={post.imageAlt || post.title} fill priority sizes="(max-width: 1100px) 100vw, 1024px" /></div></Flying>}
           </div>
         </header>
 

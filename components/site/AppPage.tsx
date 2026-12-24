@@ -5,6 +5,7 @@ import { appBreadcrumbSchema, softwareApplicationSchema } from "../../lib/appSch
 import { ANDROID_LOOK } from "../../lib/catalog";
 import { formatDate } from "../../lib/postUtils";
 import type { AppEntry } from "../../lib/types";
+import Flying from "./Flying";
 import { FaqList, JsonLd } from "../ui";
 import { MoreGames, Stories } from "./WebGamePage";
 import type { Story } from "./StoryCard";
@@ -25,7 +26,7 @@ export default function AppPage({ app, stories }: { app: AppEntry; stories: Stor
         <header className="app-top"><div className="wrap split">
           <div>
             <nav className="crumbs" aria-label="Breadcrumb"><Link href={game ? "/games" : "/apps"}>{game ? "All games" : "All apps"}</Link><span aria-hidden="true">/</span><span>{app.genre}</span></nav>
-            <Image src={app.iconUrl} alt={`${app.shortName} app icon`} width={104} height={104} className="icon mt-6" priority />
+            <Flying of={`/${game ? "games" : "apps"}/${app.id}`}><Image src={app.iconUrl} alt={`${app.shortName} app icon`} width={104} height={104} className="icon mt-6" priority /></Flying>
             <h1>{app.shortName}</h1>
             <p className="say">{app.tagline}</p>
             <div className="acts"><a href={playStoreLink(app, "app_page_hero")} target="_blank" rel="noopener" className="btn btn-sun btn-big">Get it on Google Play</a></div>

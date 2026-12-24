@@ -2,7 +2,7 @@
 export type Place = "hero" | "islemend" | "mailferry" | "nonoglow" | "slumbermoss" | "pocket" | "card" | "rest";
 /** Where the film is: the scene, how far into it (0 to 1) and how the next one begins. */
 export interface Spot { place: Place; t: number; next?: string }
-interface Engine { follow(s: Spot): void; wake(): void; sleep(): void }
+interface Engine { follow(s: Spot): void; turn(): void; wake(): void; sleep(): void }
 
 let on = false, spot: Spot = { place: "rest", t: 0 }, context: AudioContext | undefined, engine: Engine | undefined, begun = false;
 const ears = new Set<() => void>();
@@ -10,6 +10,9 @@ const set = (v: boolean) => { on = v; ears.forEach((f) => f()); };
 
 /** The film calls this whenever it moves. */
 export function tellSound(s: Spot) { spot = s; if (on) engine?.follow(s); }
+
+/** Another page has come. */
+export function turnSound() { if (on) engine?.turn(); }
 
 /* The browser only lets a tap or a key start sound, so the context is made inside that tap, before anything is loaded. */
 function play() {

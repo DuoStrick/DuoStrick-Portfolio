@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import PageShift from "../components/site/PageShift";
 import Footer from "../components/Footer";
 import { ABOUT, FOUNDED, HOME_TEXT, HOME_TITLE, ITCH_URL, PLAY_DEV_URL, SITE_URL, CONTACT_URL, TAGLINE } from "../lib/studio";
 
@@ -93,7 +94,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${text.variable} ${title.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${text.variable} ${title.variable}`} suppressHydrationWarning>
       <head>
         {/* Anti-FOUC: set theme before first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -111,10 +112,12 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col">
         <a href="#main" className="skip">Skip to the content</a>
         <Navbar />
-        <main id="main" className="flex-1 w-full">
-          {children}
-        </main>
-        <Footer />
+        <PageShift>
+          <main id="main" className="flex-1 w-full">
+            {children}
+          </main>
+          <Footer />
+        </PageShift>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { toolUrl, type WebGame } from "../../data/webgames";
 import { getGames } from "../../lib/catalog";
 import { webGameSchema } from "../../lib/gameSchema";
 import { FaqList, JsonLd } from "../ui";
+import Flying from "./Flying";
 import GameCard from "./GameCard";
 import { ANDROID_LOOK } from "../../lib/catalog";
 import StoryCard, { type Story } from "./StoryCard";
@@ -39,7 +40,7 @@ export default function WebGamePage({ game: g, stories }: { game: WebGame; stori
         <header className="game-top">
           <div className="glow" aria-hidden="true"><Image src={`${dir}/card.webp`} alt="" width={64} height={36} /></div>
           <div className="wrap">
-            <Image src={`${dir}/wide.webp`} alt={g.alt} width={1600} height={900} sizes="(max-width: 1000px) 100vw, 760px" className="poster" priority />
+            <Flying of={dir}><Image src={`${dir}/wide.webp`} alt={g.alt} width={1600} height={900} sizes="(max-width: 1000px) 100vw, 760px" className="poster" priority /></Flying>
             <div>
               <nav className="crumbs" aria-label="Breadcrumb"><Link href="/games">All games</Link><span aria-hidden="true">/</span><span>{g.genre}</span></nav>
               <h1><span className="name">{g.name}</span>{g.headline}</h1>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Flying from "../../../components/site/Flying";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
@@ -33,7 +34,7 @@ export default async function NewsItemPage({ params }: Props) {
       <article>
         <header className="read-head"><div className="wrap">
           <div className="read"><p className="meta"><Link href="/news">News</Link>, {n.kind}, <time dateTime={n.date}>{formatDate(n.date)}</time></p><h1>{n.title}</h1><p className="lead">{n.description}</p></div>
-          <div className="read-pic"><Image src={n.image} alt={n.imageAlt} fill priority sizes="(max-width: 1100px) 100vw, 1024px" /></div>
+          <Flying of={`/news/${n.slug}`}><div className="read-pic"><Image src={n.image} alt={n.imageAlt} fill priority sizes="(max-width: 1100px) 100vw, 1024px" /></div></Flying>
         </div></header>
         <div className="wrap" style={{ paddingBottom: "5rem" }}><div className="read">
           <div className="prose" dangerouslySetInnerHTML={{ __html: await marked.parse(n.content) }} />
