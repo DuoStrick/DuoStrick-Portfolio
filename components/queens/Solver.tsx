@@ -49,7 +49,7 @@ export default function Solver({ children }: { children: ReactNode }) {
         <div className="qacts">
           <button type="button" className="btn btn-sun" onClick={next}>{begun ? "Next step" : "First step"}</button>
           <button type="button" className="btn btn-light" onClick={all}>Whole answer</button>
-          {begun && <button type="button" className="btn btn-light" onClick={() => { setSteps(steps.slice(0, -1)); setSaid(""); setAnswer(null); }}>Step back</button>}
+          <button type="button" className="btn btn-light" disabled={!begun} onClick={() => { setSteps(steps.slice(0, -1)); setSaid(""); setAnswer(null); }}>Step back</button>
           <button type="button" className="btn btn-light" onClick={() => edit(blank(n))}>Clear</button>
           <button type="button" className="btn btn-light" onClick={() => edit(make(n, 1 + Math.floor(Math.random() * amount(n))).colours)}>Example</button>
         </div>

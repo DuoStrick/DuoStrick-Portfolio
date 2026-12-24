@@ -54,7 +54,7 @@ export default function Play({ children }: { children: ReactNode }) {
     if (!puzzle || won) return; const right = (x: number) => puzzle.answer[Math.floor(x / puzzle.n)] === x % puzzle.n, set = (list: number[], v: number) => () => change(marks.map((m, i) => (list.includes(i) ? v : m)));
     const off = bunnies.filter((x) => !right(x)), blind = marks.flatMap((m, x) => (m === CROSS && right(x) ? [x] : []));
     if (off.length) return setTip({ text: off.length > 1 ? "These bunnies are not in the right place yet." : "This bunny is not in the right place yet.", focus: off, mark: [], act: "Take away", go: set(off, EMPTY) });
-    if (blind.length) return setTip({ text: "A bunny belongs on one of the squares you crossed out.", focus: blind, mark: [], act: "Take the cross away", go: set(blind, EMPTY) });
+    if (blind.length) return setTip({ text: "A bunny belongs on one of the squares you crossed out.", focus: blind, mark: [], act: "Take it away", go: set(blind, EMPTY) });
     const s = start(puzzle, bunnies, marks.flatMap((m, x) => (m === CROSS ? [x] : []))), step: Step | null = nextStep(s); if (!step) { const x = puzzle.answer.map((c, r) => r * puzzle.n + c).find((k) => !bunnies.includes(k))!; return setTip({ text: "A bunny belongs here.", focus: [], mark: [x], act: "Put it there", go: set([x], BUNNY) }); }
     setTip({ text: why(step), focus: step.focus, mark: step.kind === "only" ? [step.place] : step.clear, act: step.kind === "only" ? "Put it there" : "Cross them out", go: () => { change(marks.map((m, i) => (step.kind === "only" && i === step.place ? BUNNY : step.clear.includes(i) ? CROSS : m))); } });
   };
@@ -78,10 +78,10 @@ export default function Play({ children }: { children: ReactNode }) {
         <div className={`qsay ${won ? "won" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/queens/${won ? "happy" : wrong.text ? "sad" : "bunny"}.webp`} alt="" width={72} height={72} />
-          <div><p role="status">{line}</p>{tip?.act && !won && <button type="button" className="btn btn-sun btn-sm" onClick={tip.go}>{tip.act}</button>}</div>
+          <p role="status">{line}</p>
         </div>
         <div className="qacts">
-          {won ? <button type="button" className="btn btn-sun" onClick={() => fresh(mode === "day" ? saved.size : n)}>Play another</button> : <button type="button" className="btn btn-sun" onClick={hint}>Hint</button>}
+          {won ? <button type="button" className="btn btn-sun" onClick={() => fresh(mode === "day" ? saved.size : n)}>Play another</button> : <button type="button" className="btn btn-sun" onClick={tip?.go ?? hint}>{tip?.act ?? "Hint"}</button>}
           <button type="button" className="btn btn-light" disabled={!past.length} onClick={() => { const b = past[past.length - 1]; boardSound("cross"); setPast(past.slice(0, -1)); setMarks(b); setTip(null); keep((s) => ({ ...s, boards: { ...s.boards, [key]: b } })); }}>Undo</button>
           <button type="button" className="btn btn-light" onClick={() => change(marks.map(() => EMPTY))}>Start over</button>
           <button type="button" className="btn btn-light" onClick={share}>Share</button>
