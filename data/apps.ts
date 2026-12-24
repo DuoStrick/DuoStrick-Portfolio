@@ -414,6 +414,82 @@ export const apps: AppEntry[] = [
       { src: "/apps/zigsnack/07.jpg", alt: "ZigSnack jungle level map" },
     ],
   },
+  {
+    id: "color-pixel",
+    title: "Color Pixel: Gem Sort Puzzle",
+    shortName: "Color Pixel",
+    alternateName: "Color Pixel",
+    genre: "Gem sorting",
+    accent: "blue",
+    packageName: "com.duostrick.colorpixel",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.duostrick.colorpixel",
+    iconUrl: "/color-pixel-icon.png",
+    operatingSystem: "Android",
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Puzzle",
+    storeUpdated: "2026-12-25",
+    containsAds: false,
+    inAppPurchases: false,
+    postTags: ["color-pixel", "gem-sort"],
+    highlight: "No ads, no timer",
+    tagline: "Sort the gems by colour and a pixel picture appears underneath.",
+
+    description:
+      "Every level is a pixel picture hidden under mixed-up gems. Tap a group of gems, tap an empty tile of the same colour, and they fly home. When the last one lands, the picture goes into your album. 1,000 levels, 862 pictures, no timer and no ads, and it plays offline.",
+
+    seoTitle: "Color Pixel: gem sort puzzle with pixel art (Android)",
+    seoDescription:
+      "Sort gems by colour to reveal pixel pictures. 1,000 calm levels and 862 pictures in 39 albums. No ads, no purchases, no timer. Android, offline.",
+    schemaDescription:
+      "Color Pixel (on Google Play: Color Pixel: Gem Sort Puzzle) is a sorting puzzle for Android. Each level is a pixel-art picture whose tiles are covered by mixed-up gems; the player moves groups of gems onto tiles of their own colour, using a tray to park them, until the picture is complete. Includes 1,000 levels made from 862 pictures in 39 albums, 20 chapters, three boosters, a daily reward and patterns for colour-blind players. No timer, no ads, no in-app purchases and no account. Plays offline.",
+
+    keywords: ["gem sort puzzle", "color sort game", "pixel art puzzle", "jewel sort", "offline puzzle game", "puzzle game without ads", "relaxing puzzle", "sorting game"],
+
+    intro: [
+      "Under every board in Color Pixel there is a picture: a fox, a panda, a cook, a bunch of balloons. Mixed-up gems cover it. Put each gem on a tile of its own colour and the picture comes back.",
+      "Nothing chases you. There is no timer and you can't fail, so you can stop in the middle of a board and go on tomorrow.",
+    ],
+
+    features: [
+      {
+        title: "Two taps",
+        body: "Tap a gem to lift its whole group. Tap an empty tile of that colour, and the gems fly home.",
+        bullets: ["No room yet? Park them in the tray", "Hold a gem to see where its colour is still missing"],
+      },
+      {
+        title: "862 pictures to collect",
+        body: "Animals, birds, sweets, festivals, vehicles, world wonders and more, sorted into 39 albums.",
+        bullets: ["20 chapters of 50 levels, with a chest at the end of each", "Finishing an album pays extra coins"],
+      },
+      {
+        title: "Slowly harder",
+        body: "Small boards with a few colours first. Later the boards are up to 36 tiles wide, with closer shades. Pinch to zoom in.",
+      },
+      {
+        title: "No ads and nothing to buy",
+        body: "Coins come only from playing. They pay for the three helpers: more tray space, a hint, and a shuffle.",
+        bullets: ["No account", "Patterns on the gems for colour-blind players, in Settings"],
+      },
+    ],
+
+    faq: [
+      { q: "How do you play Color Pixel?", a: "Tap a gem to lift its group, then tap an empty tile of the same colour. If there is no free tile yet, put the gems in the tray and use them later. The level is done when every gem lies on its own colour." },
+      { q: "Can I lose a level?", a: "No. There is no timer and no fail screen. If you get stuck, a hint puts a whole patch of the picture in place." },
+      { q: "Does Color Pixel work offline?", a: "Yes. All 1,000 levels are on your device, and so is your progress." },
+      { q: "Is Color Pixel free?", a: "Yes. It has no ads and no in-app purchases." },
+    ],
+
+    screenshots: [
+      { src: "/apps/color-pixel/01.jpg", alt: "Color Pixel board with a half-sorted fox picture and the gem tray" },
+      { src: "/apps/color-pixel/02.jpg", alt: "Color Pixel level finished: a panda picture in a golden frame" },
+      { src: "/apps/color-pixel/03.jpg", alt: "Color Pixel board with a cook in a white hat" },
+      { src: "/apps/color-pixel/04.jpg", alt: "Color Pixel hint filling in a pig picture" },
+      { src: "/apps/color-pixel/05.jpg", alt: "Color Pixel large board with colourful balloons" },
+      { src: "/apps/color-pixel/06.jpg", alt: "Color Pixel albums with finished pictures" },
+      { src: "/apps/color-pixel/07.jpg", alt: "Color Pixel map of chapters with chests" },
+      { src: "/apps/color-pixel/08.jpg", alt: "Color Pixel home screen" },
+    ],
+  },
 
   /* ──────────────────────────────────────────────────────────── Mediqora ── */
   {

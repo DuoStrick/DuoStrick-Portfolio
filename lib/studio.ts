@@ -20,11 +20,11 @@ export const FOUNDED = "2024";
 export const HOME_FAQ: FaqEntry[] = [
   {
     q: "What is DuoStrick?",
-    a: "DuoStrick is an independent game studio, founded in 2024. We make puzzle games with a story, such as Islemend, Mailferry and Nonoglow for the browser, and Bunny Queens, Arrowello, Bambloo, ZigSnack and 2048 Offline for Android.",
+    a: "DuoStrick is an independent game studio, founded in 2024. We make puzzle games with a story, such as Islemend, Mailferry and Nonoglow for the browser, and Bunny Queens, Arrowello, Bambloo, ZigSnack, Color Pixel and 2048 Offline for Android.",
   },
   {
     q: "Are the games free?",
-    a: "Yes. The browser games are free and need no account. The Android games are free to download and show ads; Bunny Queens, Arrowello, ZigSnack and 2048 Offline also offer optional purchases.",
+    a: "Yes. The browser games are free and need no account. The Android games are free to download. Color Pixel has no ads; the others show ads, and Bunny Queens, Arrowello, ZigSnack and 2048 Offline also offer optional purchases.",
   },
   {
     q: "Do I have to install anything?",

@@ -7,7 +7,7 @@ import { appHref, getAllApps } from "../../data/apps";
 
 export const metadata = pageMeta({
   title: "Support: help for our games and apps",
-  description: "Answers for Bunny Queens, Arrowello, Bambloo, ZigSnack, 2048 Offline, our browser games, AV Player, Mediqora, Docqora and ReceiptVault, and how to reach us.",
+  description: "Answers for Bunny Queens, Arrowello, Bambloo, ZigSnack, Color Pixel, 2048 Offline, our browser games, AV Player, Mediqora, Docqora and ReceiptVault, and how to reach us.",
   path: "/support",
 });
 

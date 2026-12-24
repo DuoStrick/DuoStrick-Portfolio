@@ -11,7 +11,7 @@ export interface GameCardData {
 }
 
 /** Android games: background of the card behind the icon */
-export const ANDROID_LOOK: Record<string, string> = { "bunny-puzzle": "#11636f", arrowello: "#3f72e8", bambloo: "#5d9a3c", zigsnack: "#1f5a2a", "2048-offline": "#3a2a5e" };
+export const ANDROID_LOOK: Record<string, string> = { "bunny-puzzle": "#11636f", arrowello: "#3f72e8", bambloo: "#5d9a3c", zigsnack: "#1f5a2a", "color-pixel": "#4b3f8f", "2048-offline": "#3a2a5e" };
 
 const TOOL_LOOK = { blue: "#2c3f8f", green: "#1f5c4a", amber: "#7a4b14" };
 /** The colour of an app's own pages */

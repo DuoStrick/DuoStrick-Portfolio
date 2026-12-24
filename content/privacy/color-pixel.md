@@ -4,7 +4,6 @@ storeTitle: "Color Pixel"
 packageName: "com.duostrick.colorpixel"
 group: games
 updated: "2026-12-25"
-listed: false
 look: "#4b3f8f"
 ---
 
