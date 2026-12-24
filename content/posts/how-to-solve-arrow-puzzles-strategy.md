@@ -15,7 +15,7 @@ summary: ["An arrow can leave only if nothing sits in the line in front of its h
 
 Arrow escape puzzles (you'll also see them called *tap away* or *arrows puzzle escape* games) have one of the simplest rules in puzzle games. Every arrow points at its own way out. Tap it, and it slides off the board in that direction.
 
-The catch: if another arrow is in the way, it crashes. In [**Arrowello**](/apps/arrowello), a crash turns the arrow red and costs one of your three hearts. Run out, and you need an extra life to keep going.
+The catch: if another arrow is in the way, it crashes. In [**Arrowello**](/games/arrowello), a crash turns the arrow red and costs one of your three hearts. Run out, and you need an extra life to keep going.
 
 So the whole puzzle is about **order**. Here's how to find it.
 
@@ -76,4 +76,4 @@ It takes two seconds and saves a heart. Be especially careful with long arrows a
 
 The fastest way to improve is a short puzzle every day. Arrowello's **Daily Challenge** gives you a new board each day with a star calendar to fill, and the regular levels grow from small warm-ups to big circles, diamonds and hexagons.
 
-[Arrowello](/apps/arrowello) is free on Google Play, plays offline, and has dark mode for late-night puzzling. If you like this kind of pure-logic puzzle, our guide to [solving queens puzzles without guessing](/blog/how-to-solve-queens-logic-puzzles-bunny-puzzle) uses the same "find the forced move" thinking.
+[Arrowello](/games/arrowello) is free on Google Play, plays offline, and has dark mode for late-night puzzling. If you like this kind of pure-logic puzzle, our guide to [solving queens puzzles without guessing](/blog/how-to-solve-queens-logic-puzzles-bunny-puzzle) uses the same "find the forced move" thinking.

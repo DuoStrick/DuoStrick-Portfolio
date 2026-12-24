@@ -15,7 +15,7 @@ summary: ["Most block puzzle games are lost to the board running out of room, no
 
 8×8 block puzzles look like a game of luck: three random pieces, nowhere to put them, game over. Watch a strong player, though, and you'll see the same habits every time. They keep the board open, they think about all three pieces at once, and they clear several lines together.
 
-These tips work in most 8×8 block puzzle games. Where a rule depends on the game, we say how it works in [**Bambloo**](/apps/bambloo), our block puzzle with a panda, level goals and no ads.
+These tips work in most 8×8 block puzzle games. Where a rule depends on the game, we say how it works in [**Bambloo**](/games/bambloo), our block puzzle with a panda and level goals.
 
 ## 1. Treat empty space as your score
 
@@ -88,4 +88,4 @@ In Bambloo's levels you are not only chasing a score. A level might ask you to c
 - Clear on consecutive moves to build a combo.
 - Avoid single-cell holes, and wipe the board when you can.
 
-Want to practise? [Bambloo](/apps/bambloo) is free on Google Play, plays offline, and has no ads. Its daily garden puzzle is the same for every player, so it's a good way to test yourself.
+Want to practise? [Bambloo](/games/bambloo) is free on Google Play and plays offline. Its daily garden puzzle is the same for every player, so it's a good way to test yourself.
