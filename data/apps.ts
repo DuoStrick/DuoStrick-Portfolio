@@ -12,9 +12,9 @@ export const apps: AppEntry[] = [
   /* ─────────────────────────────────────────────────────── Bunny Puzzle ── */
   {
     id: "bunny-puzzle",
-    title: "Queens Puzzle Game: Bunny",
-    shortName: "Bunny Puzzle",
-    alternateName: "Bunny Puzzle: Queens Logic",
+    title: "Bunny Queens: Sudoku Puzzle",
+    shortName: "Bunny Queens",
+    alternateName: "Bunny Puzzle",
     genre: "Logic Puzzle",
     accent: "green",
     packageName: "com.duostrick.buddypuzzle",
@@ -23,20 +23,21 @@ export const apps: AppEntry[] = [
     operatingSystem: "Android",
     applicationCategory: "GameApplication",
     applicationSubCategory: "Puzzle",
-    storeUpdated: "2026-11-22",
+    storeUpdated: "2026-12-24",
     containsAds: true,
+    inAppPurchases: true,
     postTags: ["bunny-puzzle", "queens-puzzle"],
     highlight: "A calm daily brain break",
-    tagline: "Queens logic puzzle: one bunny per row, column & colour. Like sudoku, but cuter!",
+    tagline: "One bunny in every row, column and colour. Like sudoku, but cuter.",
 
     description:
       "A cosy queens-style logic puzzle. Place one bunny in every row, every column and every colour region — and never let two bunnies touch. Level after level of hand-checked puzzles from 4×4 to 10×10, a fresh Daily Challenge, smart hints and no timer. Plays offline.",
 
-    seoTitle: "Queens Puzzle Game: Bunny — Daily Queens Logic Puzzle",
+    seoTitle: "Bunny Queens: daily queens puzzle game for Android",
     seoDescription:
       "A cosy queens logic puzzle for Android: one bunny per row, column and colour region. Many levels, a daily challenge, smart hints. Offline, no timer.",
     schemaDescription:
-      "Queens Puzzle Game: Bunny (Bunny Puzzle) is a relaxing queens-style logic puzzle game for Android. Place one bunny in every row, every column and every colour region, with no two bunnies touching — even diagonally. Every puzzle has exactly one solution reachable by pure logic. Includes many levels of puzzles from 4×4 to 10×10, a Daily Challenge with streaks and monthly gifts, Tightrope bonus levels, hints that explain the next logical step, five themed worlds, collectible avatars and frames, and accessibility options. Plays offline with no sign-in.",
+      "Bunny Queens (Bunny Puzzle) is a relaxing queens-style logic puzzle game for Android. Place one bunny in every row, every column and every colour region, with no two bunnies touching — even diagonally. Every puzzle has exactly one solution reachable by pure logic. Includes many levels of puzzles from 4×4 to 10×10, a Daily Challenge with streaks and monthly gifts, Tightrope bonus levels, hints that explain the next logical step, five themed worlds, collectible avatars and frames, and accessibility options. Plays offline with no sign-in.",
 
     keywords: [
       "bunny puzzle", "queens puzzle", "queens logic puzzle", "queens game android",
@@ -47,7 +48,7 @@ export const apps: AppEntry[] = [
     ],
 
     intro: [
-      "Bunny Puzzle takes the queens puzzle — the one-per-row, one-per-column, one-per-region logic grid that sudoku and star battle fans love — and turns it into something calm. Buddy the bunny keeps you company, there's no timer, and every board has exactly one answer you can reach without guessing.",
+      "Bunny Queens takes the queens puzzle — the one-per-row, one-per-column, one-per-region logic grid that sudoku and star battle fans love — and turns it into something calm. Buddy the bunny keeps you company, there's no timer, and every board has exactly one answer you can reach without guessing.",
       "Start on a friendly 4×4 and work up to 10×10 grids that need real deduction. When you're stuck, a hint explains the next logical step rather than just placing a bunny for you, so you get better as you play.",
     ],
 
@@ -103,11 +104,11 @@ export const apps: AppEntry[] = [
 
     faq: [
       {
-        q: "How do you play Bunny Puzzle?",
+        q: "How do you play Bunny Queens?",
         a: "Place one bunny in every row, every column and every colour region of the grid. Two bunnies can never touch, not even diagonally. Each puzzle has exactly one solution, and you can always reach it by logic without guessing.",
       },
       {
-        q: "Is Bunny Puzzle the same as the queens puzzle?",
+        q: "Is Bunny Queens the same as the queens puzzle?",
         a: "It uses the same rules as the popular queens logic puzzle — one per row, one per column, one per colour region, none touching — with bunnies in place of queens, a calm no-timer pace and hints that explain each step.",
       },
       {
@@ -139,7 +140,7 @@ export const apps: AppEntry[] = [
   /* ─────────────────────────────────────────────────────────── Arrowello ── */
   {
     id: "arrowello",
-    title: "Arrow Puzzle: Arrowello",
+    title: "Arrow Escape Puzzle: Arrowello",
     shortName: "Arrowello",
     alternateName: "Arrowello: Arrow Logic Puzzle",
     genre: "Logic Puzzle",
@@ -150,8 +151,9 @@ export const apps: AppEntry[] = [
     operatingSystem: "Android",
     applicationCategory: "GameApplication",
     applicationSubCategory: "Puzzle",
-    storeUpdated: "2026-11-26",
+    storeUpdated: "2026-12-22",
     containsAds: true,
+    inAppPurchases: true,
     postTags: ["arrowello", "arrow-puzzle"],
     highlight: "One tap, one escape route",
     tagline: "Slide every arrow off the board without a collision. Calm, clever daily puzzles.",
@@ -163,7 +165,7 @@ export const apps: AppEntry[] = [
     seoDescription:
       "A calm arrow escape puzzle for Android: tap arrows to slide them off the board without a collision. Endless levels, a Daily Challenge and free hints. Offline.",
     schemaDescription:
-      "Arrow Puzzle: Arrowello is a tap-away arrow logic puzzle for Android. Each arrow slides off the board in the direction it points when tapped; if another arrow blocks the path the tap costs a heart, so the player has to find a safe sequence that clears the board. Includes endless generated levels, a Daily Challenge with a star calendar, streaks and achievements, free hints, boards shaped like circles, diamonds and hexagons, dark mode and optional reminders. Plays offline with no account.",
+      "Arrow Escape Puzzle: Arrowello is a tap-away arrow logic puzzle for Android. Each arrow slides off the board in the direction it points when tapped; if another arrow blocks the path the tap costs a heart, so the player has to find a safe sequence that clears the board. Includes endless generated levels, a Daily Challenge with a star calendar, streaks and achievements, free hints, boards shaped like circles, diamonds and hexagons, dark mode and optional reminders. Plays offline with no account.",
 
     keywords: [
       "arrow puzzle", "arrow puzzle game", "arrows puzzle escape", "tap away puzzle",
@@ -238,8 +240,9 @@ export const apps: AppEntry[] = [
   /* ───────────────────────────────────────────────────────────── Bambloo ── */
   {
     id: "bambloo",
-    title: "Bambloo: Block Puzzle",
+    title: "Panda Puzzle: Daily Block Game",
     shortName: "Bambloo",
+    alternateName: "Bambloo: Block Puzzle",
     genre: "Block Puzzle",
     accent: "green",
     packageName: "com.duostrick.bambloo",
@@ -248,30 +251,30 @@ export const apps: AppEntry[] = [
     operatingSystem: "Android",
     applicationCategory: "GameApplication",
     applicationSubCategory: "Puzzle",
-    storeUpdated: "2026-11-25",
-    containsAds: false,
+    storeUpdated: "2026-12-24",
+    containsAds: true,
     postTags: ["bambloo", "block-puzzle"],
     highlight: "A block puzzle with goals",
     tagline: "Clear lines, collect bamboo and cheer on the panda, one level at a time.",
 
     description:
-      "A calm, cheerful 8×8 block puzzle starring a friendly panda. Drop blocks, fill rows and columns to clear them, and complete each level's goal — collect bamboo, crack the ice or reach the target score. Hundreds of levels, a daily garden puzzle and an endless Classic mode. No ads, nothing to buy, plays offline.",
+      "A calm, cheerful 8×8 block puzzle starring a friendly panda. Drop blocks, fill rows and columns to clear them, and complete each level's goal — collect bamboo, crack the ice or reach the target score. 500 levels, a daily garden puzzle and an endless Classic mode. Nothing to buy, plays offline.",
 
-    seoTitle: "Bambloo: Block Puzzle Game for Android — No Ads",
+    seoTitle: "Bambloo: panda block puzzle game for Android, offline",
     seoDescription:
-      "An 8×8 block puzzle with a panda: clear rows and columns, beat level goals, play the daily garden or endless Classic. No ads, nothing to buy, offline.",
+      "An 8×8 block puzzle with a panda: clear rows and columns, beat level goals, play the daily garden or endless Classic. Nothing to buy, works offline.",
     schemaDescription:
-      "Bambloo: Block Puzzle is an 8×8 block puzzle game for Android. Players drag blocks onto the board and fill rows or columns to clear them, with combos for clearing several lines at once. Levels have goals such as collecting bamboo, cracking ice, clearing colours or reaching a target score. Includes hundreds of hand-tuned levels followed by endless levels and Challenge levels, a Daily garden puzzle that is the same for every player, an endless Classic mode, boosters earned by playing and unlockable garden themes. No ads, no purchases, no account; plays offline.",
+      "Bambloo (on Google Play: Panda Puzzle: Daily Block Game) is an 8×8 block puzzle game for Android. Players drag blocks onto the board and fill rows or columns to clear them, with combos for clearing several lines at once. Levels have goals such as collecting bamboo, cracking ice, clearing colours or reaching a target score. Includes hundreds of hand-tuned levels followed by endless levels and Challenge levels, a Daily garden puzzle that is the same for every player, an endless Classic mode, boosters earned by playing and unlockable garden themes. Supported by ads, no purchases, no account; plays offline.",
 
     keywords: [
-      "block puzzle", "block puzzle game", "block puzzle no ads", "block puzzle offline",
+      "block puzzle", "block puzzle game", "block puzzle offline",
       "8x8 block puzzle", "block blast style game", "panda puzzle game",
       "line clear puzzle", "relaxing puzzle game", "brain game offline",
     ],
 
     intro: [
       "Bambloo is a block puzzle with a reason to keep going. Drag blocks onto the 8×8 garden, fill a row or a column to clear it, and help the panda finish each level's goal before the board runs out of room.",
-      "When you want a break from goals, Classic mode is the familiar endless high-score game. There are no ads and nothing to buy: coins and boosters are earned by playing.",
+      "When you want a break from goals, Classic mode is the familiar endless high-score game. There is nothing to buy: coins and boosters are earned by playing.",
     ],
 
     features: [
@@ -294,7 +297,7 @@ export const apps: AppEntry[] = [
       },
       {
         title: "Fair and quiet",
-        body: "Bambloo has no ads and nothing to buy.",
+        body: "Bambloo is supported by ads and has nothing to buy.",
         bullets: [
           "Boosters (Hammer, Refresh, Bomb) earned by playing",
           "Unlockable garden themes",
@@ -311,7 +314,7 @@ export const apps: AppEntry[] = [
       },
       {
         q: "Does Bambloo have ads?",
-        a: "No. Bambloo has no ads and no purchases. Coins and boosters are earned by playing.",
+        a: "Yes. Since version 1.1 Bambloo is supported by ads. There are no purchases: coins and boosters are earned by playing.",
       },
       {
         q: "Can I play Bambloo offline?",
@@ -332,6 +335,83 @@ export const apps: AppEntry[] = [
       { src: "/apps/bambloo/06.jpg", alt: "Bambloo endless Classic mode" },
       { src: "/apps/bambloo/07.jpg", alt: "Bambloo garden themes" },
       { src: "/apps/bambloo/08.jpg", alt: "Bambloo pick your garden screen" },
+    ],
+  },
+
+  /* ──────────────────────────────────────────────────────────── ZigSnack ── */
+  {
+    id: "zigsnack",
+    title: "Zip Game: Number Path Puzzle",
+    shortName: "ZigSnack",
+    alternateName: "ZigSnack",
+    genre: "Number path",
+    accent: "green",
+    packageName: "com.duostrick.zigsnack",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.duostrick.zigsnack",
+    iconUrl: "/zigsnack-icon.png",
+    operatingSystem: "Android",
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Puzzle",
+    storeUpdated: "2026-12-12",
+    containsAds: true,
+    inAppPurchases: true,
+    postTags: ["zigsnack", "zip-puzzle"],
+    highlight: "One line through every number",
+    tagline: "Connect the numbers in order with one line, and fill every cell.",
+
+    description:
+      "Start on 1 and drag one line through 2, 3 and on, without skipping a number, until the whole board is covered. A hungry little snake follows your finger and eats each number on the way. Hundreds of levels, a daily puzzle that is the same for everyone, and it plays offline.",
+
+    seoTitle: "ZigSnack: daily zip puzzle and number path game (Android)",
+    seoDescription:
+      "Draw one line through the numbers in order and fill every cell. Hundreds of zip puzzles with one solution each, a daily board and streaks. Android, offline.",
+    schemaDescription:
+      "ZigSnack (on Google Play: Zip Game: Number Path Puzzle) is a one-line logic puzzle for Android. The player starts on 1 and draws a single path through all numbers in order that covers every cell of the grid. Includes hundreds of levels from 4×4 to 9×9 with walls and boss levels, one solution per board, a Daily puzzle that is the same for every player with an archive of the last 30 days, streaks, three hints a day and optional online leaderboards without sign-up. Plays offline.",
+
+    keywords: ["zip puzzle", "zip game", "number path puzzle", "one line puzzle", "connect the numbers", "daily puzzle game", "fill every cell puzzle", "offline logic puzzle"],
+
+    intro: [
+      "ZigSnack has one rule: draw a single line through the numbers in order, and leave no cell empty. That sounds easy on a 4×4 board. On a 9×9 board with walls it takes some thought.",
+      "Your guide is a hungry little snake that eats each number as you connect it. Took a wrong turn? Tap the snake to go back, or tap 1 to start over.",
+    ],
+
+    features: [
+      {
+        title: "One finger, one line",
+        body: "Start on 1 and drag. The line has to visit every number in order and cover the whole grid.",
+        bullets: ["You can't skip a number", "The path can't cross a wall", "Every board has exactly one solution"],
+      },
+      {
+        title: "The same Daily for everyone",
+        body: "One board a day with one ranked try, so you can compare your time with other players.",
+        bullets: ["Streak milestones, and a freeze for one missed day", "The last 30 days stay in the archive"],
+      },
+      {
+        title: "Hundreds of levels",
+        body: "A winding jungle map from friendly 4×4 starters to 9×9 boards with walls, with boss levels and easier ones in between.",
+      },
+      {
+        title: "Fair help",
+        body: "Three hints a day. If your path has gone wrong, a hint first takes you back to the last correct cell.",
+        bullets: ["Leaderboards need no sign-up and can be switched off", "Coins are earned by playing and never sold"],
+      },
+    ],
+
+    faq: [
+      { q: "How do you play a zip puzzle?", a: "Start on 1 and draw one line to 2, 3 and so on in order. The line must pass through every cell of the grid, and it can't cross itself or a wall." },
+      { q: "Does ZigSnack work offline?", a: "Yes. Levels and the Daily play without a connection. The leaderboards catch up when you are online again." },
+      { q: "Do I need an account for the leaderboards?", a: "No. You get an anonymous player number and choose a name and a picture. You can switch leaderboards off in Settings, and your online name and scores are then deleted." },
+      { q: "Is ZigSnack free?", a: "Yes, it is free to download on Google Play. It has ads and optional in-app purchases." },
+    ],
+
+    screenshots: [
+      { src: "/apps/zigsnack/01.jpg", alt: "ZigSnack board with a blue snake connecting the numbers in order" },
+      { src: "/apps/zigsnack/02.jpg", alt: "ZigSnack board completely filled by a green snake" },
+      { src: "/apps/zigsnack/03.jpg", alt: "ZigSnack daily puzzle screen with the week's streak" },
+      { src: "/apps/zigsnack/04.jpg", alt: "ZigSnack daily result compared with other players" },
+      { src: "/apps/zigsnack/05.jpg", alt: "ZigSnack larger board with walls" },
+      { src: "/apps/zigsnack/06.jpg", alt: "ZigSnack level finished with three stars" },
+      { src: "/apps/zigsnack/07.jpg", alt: "ZigSnack jungle level map" },
     ],
   },
 
@@ -816,9 +896,9 @@ export const apps: AppEntry[] = [
   /* ──────────────────────────────────────────────────────── 2048 Offline ── */
   {
     id: "2048-offline",
-    title: "2048 Offline: Merge Numbers",
+    title: "2048 Infinity Grid: Offline",
     shortName: "2048 Offline",
-    alternateName: "2048 Puzzle Game Offline",
+    alternateName: "2048 Offline",
     genre: "Puzzle",
     accent: "amber",
     packageName: "com.duostrick.infinitygrid",
@@ -827,8 +907,9 @@ export const apps: AppEntry[] = [
     operatingSystem: "Android 8.0+",
     applicationCategory: "GameApplication",
     applicationSubCategory: "Puzzle",
-    storeUpdated: "2026-04-05",
+    storeUpdated: "2026-12-15",
     containsAds: true,
+    inAppPurchases: true,
     postTags: ["2048", "2048-puzzle-game", "2048-offline", "2048-infinite-grid"],
     highlight: "2048 that never ends",
     tagline: "Offline 2048 puzzle game! Merge numbers on an infinite grid & train your brain.",
@@ -840,7 +921,7 @@ export const apps: AppEntry[] = [
     seoDescription:
       "Play 2048 offline on an infinite grid. Merge numbers past 2048 to 4096, 8192 and beyond, unlock special powers and climb the leaderboard. No wifi needed.",
     schemaDescription:
-      "2048 Offline: Merge Numbers is an infinite twist on the classic 2048 tile-merging number puzzle. The grid never ends, so you can merge past 2048 to 4096, 8192, 16384 and beyond. Includes special powers, unlockable boards, daily and lifetime quests, a global leaderboard with friend challenges, and light and dark themes. Plays completely offline with no internet required.",
+      "2048 Infinity Grid is an infinite twist on the classic 2048 tile-merging number puzzle. The grid never ends, so you can merge past 2048 to 4096, 8192, 16384 and beyond. Includes special powers, unlockable boards, daily and lifetime quests, a global leaderboard with friend challenges, and light and dark themes. Plays completely offline with no internet required.",
 
     keywords: [
       "2048 offline", "2048 merge numbers", "2048 puzzle game offline",
@@ -949,6 +1030,9 @@ export function playStoreLink(app: AppEntry, medium: string, campaign: string = 
   const referrer = `utm_source=duostrick_site&utm_medium=${medium}&utm_campaign=${campaign}`;
   return `${app.playStoreUrl}&referrer=${encodeURIComponent(referrer)}`;
 }
+
+/** Games have their page under /games, the other apps under /apps */
+export const appHref = (app: AppEntry) => `/${appGroup(app) === "games" ? "games" : "apps"}/${app.id}`;
 
 export function getAllApps(): AppEntry[] {
   return apps;

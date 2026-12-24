@@ -4,6 +4,7 @@
  * every surface emits the same entity under the same @id.
  */
 import type { AppEntry } from "./types";
+import { appGroup, appHref } from "../data/apps";
 
 export const SITE = "https://duostrick.vercel.app";
 
@@ -13,13 +14,13 @@ export function appSchemaId(app: AppEntry): string {
 }
 
 export function appPageUrl(app: AppEntry): string {
-  return `${SITE}/apps/${app.id}`;
+  return SITE + appHref(app);
 }
 
 export function softwareApplicationSchema(app: AppEntry) {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": appGroup(app) === "games" ? ["VideoGame", "MobileApplication"] : "SoftwareApplication",
     "@id": appSchemaId(app),
     name: app.title,
     ...(app.alternateName && { alternateName: app.alternateName }),
@@ -65,7 +66,7 @@ export function appBreadcrumbSchema(app: AppEntry) {
     "@id": `${appPageUrl(app)}/#breadcrumb`,
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-      { "@type": "ListItem", position: 2, name: "Apps", item: `${SITE}/apps` },
+      appGroup(app) === "games" ? { "@type": "ListItem", position: 2, name: "Games", item: `${SITE}/games` } : { "@type": "ListItem", position: 2, name: "Apps", item: `${SITE}/apps` },
       { "@type": "ListItem", position: 3, name: app.shortName, item: appPageUrl(app) },
     ],
   };
@@ -77,9 +78,9 @@ export function appListSchema(list: AppEntry[], atId: string) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": atId,
-    name: "DuoStrick Android Apps on Google Play",
+    name: "DuoStrick Android apps on Google Play",
     description:
-      "Free Android games and apps published by DuoStrick — all offline-capable.",
+      "Free Android apps by DuoStrick that work offline.",
     numberOfItems: list.length,
     itemListOrder: "https://schema.org/ItemListUnordered",
     itemListElement: list.map((app, i) => ({

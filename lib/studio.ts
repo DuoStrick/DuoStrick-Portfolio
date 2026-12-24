@@ -1,45 +1,48 @@
 /**
- * Studio facts in one place — used by the layout schema, home page, footer
+ * Studio facts in one place: used by the search data, home page, footer
  * and /llms.txt so every surface (and every AI crawler) reads the same answer.
  */
 import type { FaqEntry } from "../components/ui";
 
 export const SITE_URL = "https://duostrick.vercel.app";
 export const STUDIO_NAME = "DuoStrick";
-export const TAGLINE = "Cute games & handy apps";
+export const TAGLINE = "Small puzzle games with a story inside";
 export const ABOUT =
-  "Cute puzzle games and handy offline apps for Android. Relax your brain, play daily challenges and get more done.";
+  "DuoStrick is an independent studio that makes small puzzle games with a story inside. Play them free in your browser or get them on Google Play, next to a few Android apps that keep your files on your phone.";
+export const HOME_TITLE = "DuoStrick: free puzzle games with a story";
+export const HOME_TEXT = "Free puzzle games with a story inside: jigsaws, solitaire, nonograms, logic and more. Play in your browser with no download, or get them on Google Play.";
 export const SUPPORT_EMAIL = "support@tradeslook.com";
 export const PLAY_DEV_URL = "https://play.google.com/store/apps/dev?id=8989641209983926608";
+export const ITCH_URL = "https://duostrick.itch.io";
 export const FOUNDED = "2024";
 
 export const HOME_FAQ: FaqEntry[] = [
   {
     q: "What is DuoStrick?",
-    a: "DuoStrick is an independent Android studio, founded in 2024, that publishes cute puzzle games and handy offline apps on Google Play: Bunny Puzzle, Arrowello, Bambloo, 2048 Offline, Mediqora, AV Player, Docqora and ReceiptVault.",
+    a: "DuoStrick is an independent game studio, founded in 2024. We make puzzle games with a story, such as Islemend, Mailferry and Nonoglow for the browser, and Bunny Queens, Arrowello, Bambloo, ZigSnack and 2048 Offline for Android.",
   },
   {
-    q: "Are DuoStrick apps free?",
-    a: "Yes. Every DuoStrick app is free to download from Google Play. Bunny Puzzle, Arrowello, 2048 Offline and AV Player are supported by ads; Bambloo, Mediqora, Docqora and ReceiptVault have no ads. ReceiptVault offers optional in-app purchases.",
+    q: "Are the games free?",
+    a: "Yes. The browser games are free and need no account. The Android games are free to download and show ads; Bunny Queens, Arrowello, ZigSnack and 2048 Offline also offer optional purchases.",
   },
   {
-    q: "Do DuoStrick apps work offline?",
-    a: "Yes. Every DuoStrick app works without an internet connection. Mediqora and Docqora go further: they do not request the internet permission at all, so your media and documents cannot leave your phone.",
+    q: "Do I have to install anything?",
+    a: "Not for the browser games. Open one on a phone, tablet or computer and it starts. The Android games come from Google Play.",
   },
   {
-    q: "Which DuoStrick games are best for logic puzzle fans?",
-    a: "Queens Puzzle Game: Bunny has level after level of queens-style puzzles plus a daily challenge. Arrow Puzzle: Arrowello asks you to find the order that lets every arrow escape the board, Bambloo is an 8×8 block puzzle with level goals and no ads, and 2048 Offline: Merge Numbers is an infinite-grid take on 2048 where you can merge past 2048 to 4096, 8192 and beyond.",
+    q: "Which games work without a connection?",
+    a: "All our Android games and apps can be used offline. The browser games need a connection to open.",
   },
   {
-    q: "How do I get help with a DuoStrick app?",
-    a: "Check the Support & FAQ page, or email support@tradeslook.com with your device model, Android version and app version. We read every message.",
+    q: "How do I get help or report a bug?",
+    a: "Look at the Support page first, or write to support@tradeslook.com and tell us the game, your device and what happened. We read every message.",
   },
 ];
 
-/* How the studio builds — shown on the home page and /about */
+/* How the studio builds, shown on /about */
 export const PRINCIPLES = [
-  { n: "01", title: "Offline first",        body: "If an app can work without a connection, it should. Puzzles, players and tools all run on the phone." },
-  { n: "02", title: "Easy from the first tap", body: "Short tutorials, plain settings and hints that teach instead of just giving answers." },
-  { n: "03", title: "Respect for your data", body: "Our tools keep your files on your phone — Mediqora and Docqora don't even request internet access." },
-  { n: "04", title: "Built from feedback",  body: "We read every review and email, and the next update is shaped by what players actually ask for." },
+  { title: "A story, not just levels", body: "Every puzzle you solve moves something on: a boat, a town, a sleeping giant. You play to see what happens next." },
+  { title: "Never stuck",              body: "Logic puzzles have one answer you can reason out. When you can't see it, the hint explains the next step." },
+  { title: "Easy from the first tap",  body: "You learn a game by playing it. No long tutorial, no account, no wall of settings." },
+  { title: "Your files stay yours",    body: "Mediqora and Docqora don't even ask for internet access, so your media and documents can't leave your phone." },
 ];
