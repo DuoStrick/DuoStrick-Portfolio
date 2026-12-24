@@ -1,0 +1,122 @@
+/* The film on the home page (Film.tsx). Without .js, or with reduced motion, the scenes stand under each other. */
+.film { position: relative; --pad: clamp(1.25rem, 4.5vw, 4.5rem); background: #9fd3e6; color: #1b1140; }
+.stage { position: relative; }
+.sc { position: relative; height: 100vh; min-height: 560px; overflow: hidden; contain: paint; }
+.sc picture, .sc picture img { display: block; }
+.sc .bg { position: absolute; inset: 0; } .sc .bg img { width: 100%; height: 100%; object-fit: cover; }
+.duo, .veils { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .film { height: calc(var(--len) * 100vh); }
+  .js .stage { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; }
+  .js .sc { position: absolute; inset: 0; height: auto; min-height: 0; visibility: hidden; }
+  .js .sc.on { visibility: visible; }
+  .js .film.live .duo, .js .veils { display: block; }
+  .js .film.live .hero-word [data-d] { visibility: hidden; }
+  .js .film .strip, .js .film .sc-nonoglow [data-d="lit7"] { opacity: 0; }
+  .js .film .hill-dust { --gone: -24%; }
+  .js .film .hill-eye { background-position: 0 0; }
+}
+.hero-word [data-d] { visibility: visible; }
+
+/* ── words ── */
+.copy { position: absolute; z-index: 5; left: var(--pad); top: clamp(7.5rem, 22vh, 15rem); width: min(29rem, 42vw); }
+.copy h2 { font-size: clamp(2.1rem, 4vw, 3.7rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; color: inherit; text-wrap: balance; }
+.copy p { margin-top: 1rem; font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.6rem; }
+.is-dark { color: #fff; }
+
+/* ── the first picture ── */
+.hero-word { position: absolute; z-index: 1; left: 50%; top: 19vh; width: min(82vw, 132vh); margin-left: calc(min(82vw, 132vh) / -2); color: #1b1140; }
+.sc-hero .copy { left: 0; right: 0; width: auto; top: auto; bottom: clamp(2.5rem, 19vh, 12rem); text-align: center; z-index: 6; padding-inline: 1.25rem; }
+.hero-line { max-width: 27rem; margin-inline: auto; font-size: clamp(1.15rem, 1.7vw, 1.5rem) !important; font-weight: 600 !important; }
+.sc-hero .acts { justify-content: center; }
+.cue { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.cue svg { animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 50% { transform: translateY(5px); } }
+.isl { position: absolute; } .isl img { width: 100%; height: auto; animation: bob 7s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(-1.4%); } to { transform: translateY(1.4%); } }
+.castle { width: min(15vw, 25vh); left: -2.5%; top: 14vh; } .japan { width: min(16vw, 27vh); right: -3%; top: 12vh; } .japan img { animation-delay: -3s; }
+.candy { width: min(33vw, 58vh); left: -3%; bottom: 3vh; z-index: 3; } .fair { width: min(31vw, 56vh); right: -2%; bottom: 5vh; z-index: 2; } .fair img { animation-delay: -5s; }
+.lowclouds { position: absolute; z-index: 4; left: -6%; right: -6%; bottom: -24vh; } .lowclouds img { width: 100%; height: auto; min-height: 46vh; object-fit: cover; object-position: top; }
+
+/* ── Islemend ── */
+.farm { position: absolute; z-index: 2; right: 5%; top: 17vh; width: min(50vw, 74vh); aspect-ratio: 1100 / 1004; }
+.tile { position: absolute; width: 33.4%; height: 33.4%; will-change: transform; --loose: 0; }
+.tile-card { position: absolute; inset: 1.5%; border-radius: 12%; background: rgba(236, 247, 250, 0.92); border: 3px solid #fff; box-shadow: 0 10px 24px rgba(40, 60, 120, 0.22); opacity: var(--loose); }
+.tile-art { position: absolute; inset: 0; background-size: 300% 300%; }
+.far-a { width: min(11vw, 17vh); left: 44%; top: 6vh; opacity: 0.9; } .far-b { width: min(12vw, 18vh); left: 3%; bottom: 7vh; } .nim { position: absolute; z-index: 3; width: min(9vw, 15vh); right: 5%; top: 30vh; } .nim img { width: 100%; }
+
+/* ── Mailferry ── */
+.boat { position: absolute; z-index: 3; width: min(35vw, 58vh); left: 22%; bottom: 4vh; } .boat img { width: 100%; }
+.bob { clip-path: inset(0 0 9.5% 0); transform-origin: 50% 85%; animation: sail 3.6s ease-in-out infinite alternate; }
+@keyframes sail { from { transform: translateY(-1.1%) rotate(-1.3deg); } to { transform: translateY(1%) rotate(1.1deg); } }
+.wake { position: absolute; left: -9%; right: -3%; bottom: 6.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 248, 225, 0.85), rgba(200, 220, 220, 0.4) 62%, transparent); }
+.pier { position: absolute; z-index: 2; width: min(32vw, 54vh); right: 0; bottom: 19vh; } .pier img { width: 100%; }
+.letter { position: absolute; z-index: 5; left: 0; top: 0; width: min(5vw, 9vh); opacity: 0; } .letter img { width: 100%; }
+.glint { position: absolute; width: 7vw; height: 3px; border-radius: 3px; background: #fff4cf; opacity: 0; animation: glint 4s ease-in-out infinite; } .g1 { left: 30%; bottom: 33vh; } .g2 { left: 46%; bottom: 26vh; animation-delay: -1.4s; } .g3 { left: 18%; bottom: 19vh; animation-delay: -2.6s; }
+@keyframes glint { 50% { opacity: 0.75; transform: scaleX(1.6); } }
+
+/* ── Nonoglow ── */
+.strip { --a: calc(var(--i) * 14.3% - 5%); --b: calc(var(--i) * 14.3% + 19.3%); mask-image: linear-gradient(90deg, transparent var(--a), #000 calc(var(--a) + 5%), #000 calc(var(--b) - 5%), transparent var(--b)); }
+.s0 { --i: 0; } .s1 { --i: 1; } .s2 { --i: 2; } .s3 { --i: 3; } .s4 { --i: 4; } .s5 { --i: 5; } .s6 { --i: 6; }
+.beam { position: absolute; z-index: 2; left: calc(50% + max(50vw, 88.9vh) * 0.367); top: calc(50% + max(28.1vw, 50vh) * 0.01); width: 90vmax; height: 24vmax; margin-top: -12vmax; transform-origin: 0 50%; opacity: 0; background: linear-gradient(90deg, rgba(255, 236, 180, 0.85), rgba(255, 228, 160, 0.28) 38%, transparent 82%); clip-path: polygon(0 49%, 100% 0, 100% 100%, 0 51%); }
+
+.sc-nonoglow::after { content: ""; position: absolute; z-index: 3; inset: 0; background: linear-gradient(90deg, rgba(21, 16, 63, 0.92), rgba(21, 16, 63, 0.72) 26%, transparent 52%); }
+.sc-pocket::after { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, rgba(248, 250, 235, 0.94), rgba(248, 250, 235, 0.72) 28%, transparent 56%); }
+
+/* ── Slumbermoss ── */
+.hill { position: absolute; z-index: 1; right: 6%; bottom: 8vh; width: min(56vw, 88vh); aspect-ratio: 1200 / 947; } .hill picture { position: absolute; inset: 0; } .hill img { width: 100%; height: auto; }
+.hill-dust { --gone: 130%; mask-image: linear-gradient(100deg, transparent var(--gone), #000 calc(var(--gone) + 14%)); } .hill-dust img { height: 100%; }
+.hill-eye { position: absolute; left: 34.2%; top: 38.8%; width: 24.2%; aspect-ratio: 1; background-size: 800% 100%; background-position: 100% 0; }
+.hill .hill-brush { inset: auto; left: 0; top: 34%; width: 17%; height: auto; } 
+.ground { position: absolute; z-index: 2; left: -4%; right: -4%; bottom: -3vh; } .ground img { width: 100%; height: 26vh; object-fit: cover; object-position: top; }
+
+/* ── In your pocket ── */
+.phones { position: absolute; z-index: 1; right: 5%; bottom: -8vh; width: min(50vw, 92vh); height: 100vh; }
+.phone { position: absolute; bottom: 0; left: 50%; height: 78%; aspect-ratio: 9 / 16.6; margin-left: calc(78vh * 9 / 16.6 / -2); border-radius: 2.2rem; padding: 0.55rem; background: #17131f; box-shadow: 0 30px 60px rgba(20, 40, 20, 0.35), inset 0 0 0 2px #3c3748; transform-origin: 50% 100%; }
+.phone picture, .phone img { width: 100%; height: 100%; } .phone img { border-radius: 1.7rem; }
+.phone.bunny { z-index: 2; } .phone.arrowello { left: 26%; height: 66%; } .phone.bambloo { left: 88%; height: 66%; }
+
+/* ── how one scene becomes the next ── */
+.veils > * { position: absolute; z-index: 20; visibility: hidden; pointer-events: none; }
+.veil-clouds { left: -8%; right: -8%; top: -36vh; height: 172vh; }
+.veil-clouds span { position: absolute; left: 0; right: 0; height: 46vh; top: calc(var(--n) * 21vh); background: url(/film/clouds.webp) 50% 0 / cover no-repeat; } .veil-clouds span:nth-child(odd) { left: -14%; right: 6%; } .veil-clouds span:nth-child(even) { left: 4%; right: -16%; }
+.veil-clouds .under { top: auto; bottom: 0; left: 0 !important; right: 0 !important; transform: scaleY(-1); }
+.veil-clouds .body { top: 34vh; height: auto; bottom: 34vh; left: 0 !important; right: 0 !important; background: #e6dfe0; }
+.veil-dusk { inset: 0; background: radial-gradient(circle at 18% 24%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 34% 62%, #ffe9b0 0 2px, transparent 2.6px), radial-gradient(circle at 52% 18%, #fff 0 2px, transparent 2.6px), radial-gradient(circle at 67% 47%, #fff 0 1.4px, transparent 2px), radial-gradient(circle at 81% 21%, #ffe9b0 0 2.2px, transparent 2.8px), radial-gradient(circle at 90% 68%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 9% 74%, #fff 0 1.8px, transparent 2.4px), linear-gradient(#15103f, #1f1a55 60%, #2a2468); }
+.veil-beam { inset: 0; background: radial-gradient(circle at 68% 50%, #fffdf2, #fff1cc 35%, #fbd9b8 80%); }
+.veil-blink { inset: 0; overflow: hidden; }
+.veil-blink span { position: absolute; left: -20%; right: -20%; height: 64%; background: radial-gradient(120% 140% at 40% 0, #f4bd9c, #d98f7a 55%, #a85f5c); }
+.veil-blink span:first-child { top: -2%; border-radius: 0 0 50% 50% / 0 0 34% 34%; border-bottom: 1.1vh solid #3a1c33; }
+.veil-blink span:last-child { bottom: -2%; border-radius: 50% 50% 0 0 / 20% 20% 0 0; }
+
+/* ── the two shapes (drawn at 100 px, scaled by the script) ── */
+.duo { position: absolute; z-index: 25; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; filter: drop-shadow(0 3px 4px rgba(27, 17, 64, 0.22)); }
+.piece { position: absolute; height: 100px; top: -50px; will-change: transform; } .piece svg { display: block; width: 100%; height: 100%; }
+.piece.stick { width: 25.14px; left: -12.57px; } .piece.dome { width: 54.86px; left: -27.43px; }
+.eye { position: absolute; width: 17.2px; height: 17.2px; margin: -8.6px 0 0 -8.6px; } .eye svg { animation: blink 5.2s infinite; } .piece.dome .eye svg { animation-delay: 0.09s; }
+.pupil { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.15s ease-out; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.08); } }
+
+/* ── upright phones ── */
+@media (max-aspect-ratio: 4/5) {
+  .copy { top: 6.4rem; right: var(--pad); width: auto; } .copy h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); }
+  .hero-word { top: 25vh; width: 92vw; margin-left: -46vw; }
+  .sc-hero .copy { bottom: auto; top: calc(25vh + 26vw); } .castle { width: 27vw; left: 4%; top: 11vh; } .japan { width: 30vw; right: 3%; top: 12vh; } .candy { width: 66vw; left: -17%; bottom: 5vh; } .fair { width: 60vw; right: -15%; bottom: 9vh; } .lowclouds { left: -40%; right: -40%; bottom: -24vh; }
+  .cue { width: 100%; justify-content: center; }
+  .farm { right: 4%; left: 4%; width: auto; top: 47vh; } .far-a { width: 20vw; left: 72%; top: 34vh; } .far-b { width: 22vw; } .nim { width: 17vw; top: 74vh; right: 3%; }
+  .boat { width: 62vw; left: 2%; bottom: 14vh; } .pier { width: 56vw; bottom: 30vh; } .letter { width: 11vw; }
+  .beam { left: calc(50% + max(50vw, 28.1vh) * 0.7); top: calc(50% + max(88.9vw, 50vh) * 0.2); height: 34vmax; margin-top: -17vmax; }
+  .hill { width: 104vw; right: -10%; bottom: 13vh; } .ground { bottom: -4vh; left: -60%; right: -30%; }
+  .phones { left: 0; right: 0; width: auto; height: 74vh; bottom: -5vh; } .phone { margin-left: calc(58vh * 9 / 16.6 / -2); border-radius: 1.5rem; padding: 0.35rem; } .phone img { border-radius: 1.2rem; } .phone.arrowello { left: 25%; } .phone.bambloo { left: 86%; }
+  .sc.is-dark .copy, .sc-pocket .copy { top: 5.8rem; }
+  .sc-nonoglow::after { background: linear-gradient(rgba(21, 16, 63, 0.9) 22%, rgba(21, 16, 63, 0.6) 40%, transparent 56%); } .sc-pocket::after { background: linear-gradient(rgba(248, 250, 235, 0.8), transparent 45%); }
+}
+/* ── phones on their side ── */
+@media (max-height: 520px) and (min-aspect-ratio: 4/5) {
+  .sc { min-height: 0; } .js .stage { min-height: 0; } .copy { top: 5rem; width: 44vw; } .copy h2 { font-size: 1.65rem; } .copy p { font-size: 0.95rem; margin-top: 0.5rem; } .acts { margin-top: 0.8rem; }
+  .hero-word { top: 20vh; width: 62vw; margin-left: -31vw; } .sc-hero .copy { bottom: 6vh; width: auto; } .phone { border-radius: 1rem; padding: 0.25rem; } .phone img { border-radius: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .film *, .film { animation: none !important; } .film .hill-brush { display: none; } }
