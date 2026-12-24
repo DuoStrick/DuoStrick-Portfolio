@@ -63,7 +63,7 @@ export default function WebGamePage({ game: g, stories }: { game: WebGame; stori
             <div className="reel">{g.shots.map((s, i) => ({ s, i })).slice(g.video ? 0 : 1).map(({ s, i }) => <figure key={s}><Image src={`${dir}/${i + 1}.webp`} alt={s} width={960} height={540} sizes="(max-width: 700px) 100vw, 560px" /><figcaption>{s}</figcaption></figure>)}</div>
           </section>
           <section className="game-part split">
-            <div className="side"><h2>In short</h2><dl className="facts mt-6">{g.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+            <div className="side"><h2>In short</h2><dl className="facts mt-6">{g.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Your data</dt><dd><a href={`${g.url}privacy/`}>Privacy policy</a></dd></div></dl></div>
             <div className="side"><h2>Questions</h2><div className="mt-6"><FaqList items={g.faq} openFirst /></div></div>
           </section>
           {g.tools.length > 0 && (

@@ -27,6 +27,9 @@ Plain files on Cloudflare (`wrangler.jsonc`), without a server: redirects are in
   `/apps`, the `/apps/[slug]` landing page, its JSON-LD and OG card, the footer and the
   blog CTA. Copy should match the app's Play listing, including whether it contains ads.
   Store icon and screenshots go in `public/<id>-icon.png` and `public/apps/<id>/`.
+- `content/privacy/<id>.md` — the privacy policy of each Android game and app, shown at `/games/<id>/privacy` or
+  `/apps/<id>/privacy`. Google Play and the apps link there: never rename one. `listed: false` keeps a game that is not
+  public yet out of every list. Change `updated` with every edit. `content/privacy-extra/` holds ReceiptVault's account deletion page.
 - `content/posts/<slug>.md` — blog posts. `category` must be one of Game Dev,
   Tips & Tricks, Studio News or Updates. Tag a post with one of an app's `postTags`
   to attach that app's CTA.

@@ -45,5 +45,5 @@ export const PRINCIPLES = [
   { title: "A story, not just levels", body: "Every puzzle you solve moves something on: a boat, a town, a sleeping giant. You play to see what happens next." },
   { title: "Never stuck",              body: "Logic puzzles have one answer you can reason out. When you can't see it, the hint explains the next step." },
   { title: "Easy from the first tap",  body: "You learn a game by playing it. No long tutorial, no account, no wall of settings." },
-  { title: "Your files stay yours",    body: "Mediqora and Docqora don't even ask for internet access, so your media and documents can't leave your phone." },
+  { title: "Your files stay yours",    body: "Your videos, music and documents never leave your phone. Docqora doesn't even ask for internet access." },
 ];

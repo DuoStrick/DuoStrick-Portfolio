@@ -1,24 +1,24 @@
 ---
 title: "Mediqora: The Offline Player That Turns Your Files Into a Library"
-description: "Mediqora is an offline Android video & music player that reads your filenames into series and episodes and remembers where you stopped. No ads, no internet."
+description: "Mediqora is an offline Android video & music player that reads your filenames into series and episodes and remembers where you stopped. Works offline."
 date: "2026-10-07"
 seoTitle: "Mediqora Guide: Offline Video & Music Library"
-updated: "2026-11-23"
+updated: "2026-12-25"
 author: "DuoStrick Studio"
 category: "Studio News"
-tags: ["mediqora", "mediqora-android", "android", "video-player", "music-player", "offline", "offline-video-player", "local-media-player", "series-detection", "episode-tracking", "resume-playback", "up-next", "picture-in-picture", "background-playback", "no-ads", "privacy", "material-you", "free-android-app"]
+tags: ["mediqora", "mediqora-android", "android", "video-player", "music-player", "offline", "offline-video-player", "local-media-player", "series-detection", "episode-tracking", "resume-playback", "up-next", "picture-in-picture", "background-playback", "privacy", "material-you", "free-android-app"]
 image: "/blog/mediqora-banner.png"
 imageAlt: "Mediqora: Video & Music Player for Android — offline media library with automatic series detection by DuoStrick"
 readTime: 6
 featured: true
-summary: ["Mediqora turns the video and music files on your phone into a library, grouping episodes into series and seasons from their filenames.", "It resumes every video and song where you stopped and shows the next unwatched episode in Up Next.", "It has no internet permission, no ads and no account, so nothing you watch or play can leave your device."]
+summary: ["Mediqora turns the video and music files on your phone into a library, grouping episodes into series and seasons from their filenames.", "It resumes every video and song where you stopped and shows the next unwatched episode in Up Next.", "It works offline and needs no account. Your files, watch history and searches are never uploaded; the app is free with ads."]
 ---
 
 Most local video players on Android show you a list of filenames. You scroll, you squint at `Show.Name.S03E04.1080p.mkv`, you tap, and if you stopped halfway through last night you get to hunt for your place all over again.
 
 **[Mediqora](/apps/mediqora)** does something different. It *reads* those filenames. A folder of downloads becomes Show Name → Season 3 → Episode 4, with your progress tracked per episode and the next one waiting on the home screen.
 
-It's out now on Google Play, it's free, and it has no internet permission at all.
+It's out now on Google Play, it's free with ads, and it plays everything offline.
 
 ## A Library, Not a File Browser
 
@@ -61,18 +61,11 @@ Mediqora isn't a video player with an audio afterthought bolted on — the same 
 
 Because resume is per-item, a long podcast episode or audiobook chapter picks up exactly where you left it, the same way a video does.
 
-## Private by Design, Not by Promise
+## Your Files Stay Yours
 
-Plenty of apps say they respect your privacy. Mediqora's version of that claim is structural: **the app does not request internet access**, so nothing you watch, search or listen to is able to leave your device.
+Your videos, music, library, watch history and searches **stay on your phone and are never uploaded**. There is no account to create.
 
-That means:
-
-- No account to create
-- No ads
-- No analytics, no tracking
-- Your library, watch history and favorites stay on the phone
-
-This isn't a setting you have to find and switch on. The permission simply isn't in the app, so there is no code path that could send your viewing habits anywhere.
+The first version had no ads and no internet access. Today Mediqora is free with ads, and it sends anonymous usage statistics and crash reports, never file names, titles or searches. You can turn the statistics off in **Settings → Privacy**. The details are in [Mediqora's privacy policy](/apps/mediqora/privacy).
 
 On the permissions side, Mediqora asks only for access to the videos and music on your device, so it can build the library. It does not ask for contacts, location, camera, or microphone.
 
@@ -101,4 +94,4 @@ Series detection is only as good as the filenames you give it. A few things that
 
 Mediqora is built for people who keep their media on their own phone and want it organised, remembered and played well — without handing it to anyone else. If your storage is full of downloaded shows, recorded lectures, or a music collection you actually own, this is the player that treats it like a library instead of a directory listing.
 
-It's free on Google Play, works entirely offline, and has no ads.
+It's free on Google Play, with ads, and plays your files entirely offline.

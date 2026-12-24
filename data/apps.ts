@@ -428,34 +428,34 @@ export const apps: AppEntry[] = [
     operatingSystem: "Android 8.0+",
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "Music & Audio",
-    storeUpdated: "2026-09-26",
-    containsAds: false,
+    storeUpdated: "2026-12-16",
+    containsAds: true,
     postTags: ["mediqora", "mediqora-android"],
     highlight: "Your shows, sorted into series",
-    tagline: "Play local videos & music. Auto-sorted into series. No ads, no internet needed.",
+    tagline: "Play local videos & music. Auto-sorted into series. No internet needed.",
 
     description:
-      "An offline video and music player that turns the files on your phone into a real library. Mediqora reads filenames and groups them into series, seasons and episodes, remembers where you stopped, and queues up Up Next. No account, no ads — it has no internet permission at all.",
+      "An offline video and music player that turns the files on your phone into a real library. Mediqora reads filenames and groups them into series, seasons and episodes, remembers where you stopped, and queues up Up Next. No account, and your files never leave the phone.",
 
     seoTitle: "Mediqora: Offline Video & Music Player for Android",
     seoDescription:
-      "Free offline Android video & music player. Mediqora groups files into series and episodes, resumes where you stopped, and has no internet permission at all.",
+      "Free offline Android video & music player. Mediqora groups files into series and episodes, resumes where you stopped, and never uploads your files.",
     schemaDescription:
-      "Mediqora is a free offline video and music player for Android that turns the files on your phone into a real library. It detects series, seasons and episodes from filenames, resumes every item where you left off, and queues the next episode with Up Next. Picture-in-picture, background playback, subtitle and audio track selection, Material You theming — with no ads, no account, and no internet permission at all.",
+      "Mediqora is a free offline video and music player for Android that turns the files on your phone into a real library. It detects series, seasons and episodes from filenames, resumes every item where you left off, and queues the next episode with Up Next. Picture-in-picture, background playback, subtitle and audio track selection, Material You theming. No account, and your files, history and searches stay on your phone. Free with ads.",
 
     keywords: [
       "mediqora", "mediqora app", "mediqora video music player",
       "offline video player android", "local media player android",
       "series detection video player", "episode tracking android",
       "resume playback video player", "up next android player",
-      "no ads video player android", "private video player android",
+      "private video player android",
       "music player android offline", "picture in picture video player",
       "material you media player", "sd card video player android",
     ],
 
     intro: [
       "Most local video players on Android hand you a list of filenames. Mediqora reads them instead — a folder of downloads becomes Show Name → Season 3 → Episode 4, with progress tracked per episode and the next one waiting on the home screen.",
-      "It works for movies, TV series, lectures, podcasts and your music collection alike. There is no account, no advertising, and no internet permission in the app at all.",
+      "It works for movies, TV series, lectures, podcasts and your music collection alike. There is no account, and your files are never uploaded. The app is free and shows ads.",
     ],
 
     features: [
@@ -496,11 +496,11 @@ export const apps: AppEntry[] = [
         ],
       },
       {
-        title: "Private by design, not by promise",
-        body: "Mediqora does not request internet access, so nothing you watch, search or listen to is able to leave your device. This is structural, not a setting you have to find — there is no code path that could send your viewing habits anywhere.",
+        title: "Your files stay yours",
+        body: "Your videos, music, watch history and searches stay on your phone and are never uploaded. The app is free because it shows ads, and it sends anonymous usage statistics and crash reports that you can turn off in Settings.",
         bullets: [
           "No account to create",
-          "No ads, no analytics, no tracking",
+          "Usage statistics can be switched off",
           "Library, watch history and favorites stay on the phone",
           "Android app backup is switched off",
         ],
@@ -522,7 +522,7 @@ export const apps: AppEntry[] = [
       },
       {
         q: "Does Mediqora need an internet connection or an account?",
-        a: "Neither. Mediqora does not request the internet permission at all, so nothing you watch, search or listen to is able to leave your device. There is no account to create, no ads, no analytics and no tracking.",
+        a: "Neither. Everything plays offline and there is no account to create. Your files, library, watch history and searches stay on your phone and are never uploaded. Mediqora uses the connection only for ads, anonymous usage statistics and crash reports, and you can turn the statistics off in Settings.",
       },
       {
         q: "How do I add media from an SD card?",

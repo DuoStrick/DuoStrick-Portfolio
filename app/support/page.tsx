@@ -50,7 +50,7 @@ const faqItems = [
   },
   {
     q: "Does Mediqora need an internet connection or an account?",
-    a: "Neither. Mediqora does not request the internet permission at all, so nothing you watch, search or listen to is able to leave your device. There is no account to create, no ads, no analytics and no tracking. Your library, watch history and favorites stay on your phone.",
+    a: "Neither. Everything plays offline and there is no account to create. Your files, library, watch history and searches stay on your phone and are never uploaded. Mediqora uses the connection only for ads, anonymous usage statistics and crash reports, and you can turn the statistics off in Settings.",
   },
   {
     q: "How do I add media from an SD card in Mediqora?",

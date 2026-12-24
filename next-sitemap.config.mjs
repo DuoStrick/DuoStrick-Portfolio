@@ -32,6 +32,8 @@ const config = {
      Next emits into the route manifest (icons, OG image endpoints, manifest). */
   exclude: [
     "/privacy-policy",
+    "/*/privacy",
+    "/*/delete-account",
     "/404",
     "/icon.png",
     "/apple-icon.png",

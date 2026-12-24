@@ -2,15 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { appGroup, playStoreLink } from "../../data/apps";
 import { appBreadcrumbSchema, softwareApplicationSchema } from "../../lib/appSchema";
-import { ANDROID_LOOK } from "../../lib/catalog";
+import { appLook } from "../../lib/catalog";
 import { formatDate } from "../../lib/postUtils";
 import type { AppEntry } from "../../lib/types";
 import Flying from "./Flying";
 import { FaqList, JsonLd } from "../ui";
 import { MoreGames, Stories } from "./WebGamePage";
 import type { Story } from "./StoryCard";
-
-const APP_LOOK = { blue: "#2c3f8f", green: "#1f5c4a", amber: "#7a4b14" };
 
 /** The page of anything we have on Google Play: a game (/games/…) or an app (/apps/…). */
 export default function AppPage({ app, stories }: { app: AppEntry; stories: Story[] }) {
@@ -22,7 +20,7 @@ export default function AppPage({ app, stories }: { app: AppEntry; stories: Stor
   return (
     <>
       <JsonLd data={[softwareApplicationSchema(app), appBreadcrumbSchema(app)]} />
-      <div className="game" style={{ ["--gbg" as string]: ANDROID_LOOK[app.id] ?? APP_LOOK[app.accent] }}>
+      <div className="game" style={{ ["--gbg" as string]: appLook(app) }}>
         <header className="app-top"><div className="wrap split">
           <div>
             <nav className="crumbs" aria-label="Breadcrumb"><Link href={game ? "/games" : "/apps"}>{game ? "All games" : "All apps"}</Link><span aria-hidden="true">/</span><span>{app.genre}</span></nav>
@@ -45,7 +43,7 @@ export default function AppPage({ app, stories }: { app: AppEntry; stories: Stor
             <div className="strip-shots" tabIndex={0} role="group" aria-label="Screenshots, scroll sideways">{shots.map((s) => <Image key={s.src} src={s.src} alt={s.alt} width={540} height={1100} sizes="232px" />)}</div>
           </section>
           <section className="game-part split" id="faq">
-            <div className="side"><h2>In short</h2><dl className="facts mt-6">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+            <div className="side"><h2>In short</h2><dl className="facts mt-6">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Your data</dt><dd><Link href={`/${game ? "games" : "apps"}/${app.id}/privacy`}>Privacy policy</Link></dd></div></dl></div>
             <div className="side"><h2>Questions</h2><div className="mt-6"><FaqList items={app.faq} openFirst /></div></div>
           </section>
           <div className="acts" style={{ marginTop: "4rem" }}><a href={playStoreLink(app, "app_page_footer")} target="_blank" rel="noopener" className="btn btn-sun btn-big">Get {app.shortName} on Google Play</a></div>
