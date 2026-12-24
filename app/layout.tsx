@@ -98,6 +98,8 @@ export default function RootLayout({
       <head>
         {/* Anti-FOUC: set theme before first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Visitor counts: public/ga.js, copied from the business folder (company/analytics) */}
+        <script defer src="/ga.js" data-site="site" />
         <link rel="alternate" type="application/rss+xml" title="DuoStrick news and blog" href={`${SITE_URL}/feed.xml`} />
         {/* Global structured data */}
         <script

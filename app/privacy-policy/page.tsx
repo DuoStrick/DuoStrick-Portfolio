@@ -31,9 +31,13 @@ export default function PrivacyPolicy() {
         <h2>Browser games</h2>
         <p>Each browser game runs on its own address and explains there what it stores and counts: {WEB_GAMES.map((g, i) => <span key={g.id}>{i ? ", " : ""}<a href={`${g.url}privacy/`}>{g.name}</a></span>)}.</p>
         <h2>This website</h2>
-        <p>You can read and play everything here without an account. This website shows no ads, uses no analytics service and sets no advertising cookies.</p>
+        <p>You can read and play everything here without an account. This website shows no ads and sets no advertising cookies.</p>
+        <h3>Google Analytics</h3>
+        <p>To learn which games and pages people like and how they find them, this website uses Google Analytics, a service of Google. It sets cookies whose names start with <strong>_ga</strong>. They hold a random number for this browser and last up to 13 months. Google receives the pages you open, which game or store link you tap, the site you came from, your kind of device and browser, and a rough location worked out from your internet address. Google Analytics does not store the address itself. Advertising features are switched off, and the details are deleted after 14 months. More: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this data</a>.</p>
+        <p>In the European Economic Area, the United Kingdom and Switzerland it stays off until you say yes. It is also off if your browser sends Do Not Track or Global Privacy Control. You can change your choice here at any time:</p>
+        <p id="ga-choice" suppressHydrationWarning>This switch needs JavaScript. Without JavaScript, Google Analytics does not run.</p>
         <h3>What stays in your browser</h3>
-        <p>Your browser remembers three things for this website: light or dark colours, whether sound is on, and your progress in the Queens puzzles. They are not sent to us. Clearing this site&rsquo;s data in your browser deletes them.</p>
+        <p>Your browser remembers a few things for this website: light or dark colours, whether sound is on, your progress in the Queens puzzles, and your answer about Google Analytics. They are not sent to us. Clearing this site&rsquo;s data in your browser deletes them.</p>
         <h3>What our host sees</h3>
         <p>The website is hosted by Cloudflare, Inc. To deliver a page and protect the site from attacks, Cloudflare processes technical data such as your IP address, browser type and the page you asked for, and shows us totals such as the number of requests per country. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare&rsquo;s privacy policy</a>.</p>
         <h3>When you write to us</h3>
