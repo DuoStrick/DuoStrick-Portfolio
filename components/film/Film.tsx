@@ -5,6 +5,8 @@ import type { FilmScene } from "../../data/film";
 import { Icon } from "../ui";
 import { poseAt, type Stop } from "./duo";
 import { HERO_MOVE, MOVE, WAYS, moveHero, type Env } from "./motion";
+import SoundButton from "../sound/SoundButton";
+import { tellSound } from "../sound/store";
 import Pair from "./Pair";
 import { HeroLayers, sceneLayers } from "./scenes";
 
@@ -27,7 +29,7 @@ export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; 
     const load = (box?: HTMLElement) => { if (!box || box.dataset.loaded) return; box.dataset.loaded = "1";
       box.querySelectorAll<HTMLSourceElement>("[data-srcset]").forEach((e) => { e.srcset = e.dataset.srcset!; }); box.querySelectorAll<HTMLImageElement>("[data-src]").forEach((e) => { e.src = e.dataset.src!; }); box.querySelectorAll<HTMLElement>("[data-bg]").forEach((e) => { e.style.backgroundImage = `url(${e.dataset.bg})`; }); };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) load(e.target as HTMLElement); }), { rootMargin: "100% 0px" }); boxes.forEach((b) => io.observe(b)); return () => io.disconnect();
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) load(e.target as HTMLElement); }), { rootMargin: "100% 0px" }), hear = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const i = boxes.indexOf(e.target as HTMLElement); tellSound({ place: i ? scenes[i - 1].scene : "hero", t: 0.5 }); } }), { threshold: 0.6 }); boxes.forEach((b) => { io.observe(b); hear.observe(b); }); return () => { io.disconnect(); hear.disconnect(); tellSound({ place: "rest", t: 0 }); };
     }
 
     const els = boxes.map((b) => { const m: Record<string, HTMLElement> = {}; b.querySelectorAll<HTMLElement>("[data-d]").forEach((e) => { m[e.dataset.d!] = e; }); b.querySelectorAll<HTMLElement>("[data-tile]").forEach((e) => { m["tile" + e.dataset.tile] = e; }); return m; });
@@ -56,6 +58,7 @@ export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; 
         else if (kind === "blink") { const s = a < 0.16 ? 0 : (a - 0.16) / 0.84; (v.children[0] as HTMLElement).style.transform = `translate3d(0,${(-s * s * 108).toFixed(2)}%,0)`; (v.children[1] as HTMLElement).style.transform = `translate3d(0,${(s * s * 108).toFixed(2)}%,0)`; }
         else v.style.opacity = Math.min(1, (1 - a) * 1.35).toFixed(3);
       }
+      tellSound(p > total + 0.1 ? { place: "rest", t: 0 } : { place: i === 0 ? "hero" : scenes[i - 1].scene, t, next: scenes[i]?.veil });
       const o = poseAt(stops, p), unit = o.s * env.h; duo.style.transform = `translate3d(${(o.x * env.w).toFixed(1)}px,${(o.y * env.h).toFixed(1)}px,0) scale(${(unit / 100).toFixed(4)})`;
       [o.stick, o.dome].forEach(([x, y, turn, size], n) => { (n ? dome : stick).style.transform = `translate3d(${(x * 100).toFixed(2)}px,${(y * 100).toFixed(2)}px,0) rotate(${turn.toFixed(2)}deg) scale(${size.toFixed(3)})`; eyes[n].style.transform = `rotate(${(-turn).toFixed(2)}deg)`; });
     };
@@ -69,7 +72,7 @@ export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; 
     const look = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const r = duo.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, l = Math.hypot(dx, dy) || 1; duo.style.setProperty("--look-x", `${((dx / l) * 14).toFixed(1)}px`); duo.style.setProperty("--look-y", `${((dy / l) * 14).toFixed(1)}px`); };
     resize(); paint(Math.max(0, (scrollY - top) / env.h)); root.classList.add("live"); const idle = setTimeout(() => boxes.slice(0, 3).forEach(load), 1500);
     addEventListener("scroll", wake, { passive: true }); addEventListener("resize", resize); addEventListener("pointermove", look, { passive: true });
-    return () => { cancelAnimationFrame(frame); clearTimeout(idle); removeEventListener("scroll", wake); removeEventListener("resize", resize); removeEventListener("pointermove", look); };
+    return () => { tellSound({ place: "rest", t: 0 }); cancelAnimationFrame(frame); clearTimeout(idle); removeEventListener("scroll", wake); removeEventListener("resize", resize); removeEventListener("pointermove", look); };
   }, [scenes, total]);
 
   return (
@@ -82,6 +85,7 @@ export default function Film({ scenes, plays, tagline }: { scenes: FilmScene[]; 
             <p className="hero-line">{tagline}</p>
             <div className="acts">
               <a href="#games" className="btn btn-sun">See all the games</a>
+              <SoundButton words />
               <span className="cue"><Icon name="arrow-down" size={18} /> or scroll and come along</span>
             </div>
           </div>

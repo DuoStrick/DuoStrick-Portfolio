@@ -7,15 +7,22 @@
 .nav-bar { max-width: 1200px; margin-inline: auto; height: 3.75rem; padding: 0 0.6rem 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 999px; background: var(--nav-bg); color: var(--fg); box-shadow: 0 6px 24px rgba(27, 17, 64, 0.16); }
 .nav-logo { display: block; flex-shrink: 0; } .nav-logo svg { display: block; width: auto; }
 .nav-links { display: none; gap: 0.25rem; }
-.nav-links a { padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 1rem; line-height: 1.4; }
+.nav-links a { white-space: nowrap; padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 1rem; line-height: 1.4; }
 .nav-links a:hover { background: var(--btn-light-bg); } .nav-links a[aria-current] { background: var(--btn-light-bg); }
 .nav-end { display: flex; align-items: center; gap: 0.5rem; } .nav .nav-play { display: none; }
 .nav-menu { height: 2.6rem; padding: 0 1.1rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; } [data-theme="dark"] .nav-menu { background: #fff; color: var(--ink); }
 .nav-sheet { max-width: 1200px; margin: 0.5rem auto 0; padding: 1.1rem 1.5rem 1.5rem; border-radius: 28px; background: var(--nav-bg); box-shadow: 0 16px 40px rgba(27, 17, 64, 0.24); display: grid; animation: sheet 0.22s ease-out; }
 .nav-sheet a:not(.btn) { padding: 0.55rem 0; font-family: var(--font-title); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.3; } .nav-sheet a[aria-current] { color: var(--brand); } .nav-sheet .btn { margin-top: 0.9rem; }
 @keyframes sheet { from { opacity: 0; transform: translateY(-8px); } }
-@media (min-width: 900px) { .nav-links { display: flex; } .nav .nav-menu, .nav-sheet { display: none; } .nav .nav-play { display: inline-flex; } }
+@media (min-width: 980px) { .nav-links { display: flex; } .nav .nav-menu, .nav-sheet { display: none; } .nav .nav-play { display: inline-flex; } }
 
+/* ── sound button: four bars that dance while it plays ── */
+.sound-round { width: 2.5rem; height: 2.5rem; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; background: var(--btn-light-bg); color: var(--fg); cursor: pointer; } .sound-round[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+.bars { display: inline-flex; align-items: center; gap: 2px; height: 1rem; } .bars i { width: 2.5px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(0.2); transition: transform 0.3s ease; } .bars i:nth-child(2) { transform: scaleY(0.45); } .bars i:nth-child(3) { transform: scaleY(0.3); }
+.bars.on i { animation: bars 1.1s ease-in-out infinite alternate; } .bars.on i:nth-child(2) { animation-duration: 0.8s; } .bars.on i:nth-child(3) { animation-duration: 1.35s; } .bars.on i:nth-child(4) { animation-duration: 0.95s; } @keyframes bars { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+html:not(.js) [data-sound] { display: none; } .sound-pill { gap: 0.55rem; }
+.nav-look { display: flex; align-items: center; justify-content: space-between; margin-top: 0.7rem; font-weight: 600; } @media (max-width: 979px) { .nav-theme { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bars.on i { animation: none; transform: scaleY(0.8); } }
 @media (max-width: 370px) { .nav-bar { padding-left: 1.1rem; gap: 0.4rem; } .nav-logo svg { height: 19px; } .nav-menu { padding: 0 0.9rem; } }
 
 /* ── head of a page ── */

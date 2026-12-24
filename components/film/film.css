@@ -31,7 +31,7 @@
 .sc-hero .copy { left: 0; right: 0; width: auto; top: auto; bottom: clamp(2.5rem, 19vh, 12rem); text-align: center; z-index: 6; padding-inline: 1.25rem; }
 .hero-line { max-width: 27rem; margin-inline: auto; font-size: clamp(1.15rem, 1.7vw, 1.5rem) !important; font-weight: 600 !important; }
 .sc-hero .acts { justify-content: center; }
-.cue { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.cue { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-weight: 600; }
 .cue svg { animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 50% { transform: translateY(5px); } }
 .isl { position: absolute; } .isl img { width: 100%; height: auto; animation: bob 7s ease-in-out infinite alternate; }
@@ -104,7 +104,6 @@
   .copy { top: 6.4rem; right: var(--pad); width: auto; } .copy h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); }
   .hero-word { top: 25vh; width: 92vw; margin-left: -46vw; }
   .sc-hero .copy { bottom: auto; top: calc(25vh + 26vw); } .castle { width: 27vw; left: 4%; top: 11vh; } .japan { width: 30vw; right: 3%; top: 12vh; } .candy { width: 66vw; left: -17%; bottom: 5vh; } .fair { width: 60vw; right: -15%; bottom: 9vh; } .lowclouds { left: -40%; right: -40%; bottom: -24vh; }
-  .cue { width: 100%; justify-content: center; }
   .farm { right: 4%; left: 4%; width: auto; top: 47vh; } .far-a { width: 20vw; left: 72%; top: 34vh; } .far-b { width: 22vw; } .nim { width: 17vw; top: 74vh; right: 3%; }
   .boat { width: 62vw; left: 2%; bottom: 14vh; } .pier { width: 56vw; bottom: 30vh; } .letter { width: 11vw; }
   .beam { left: calc(50% + max(50vw, 28.1vh) * 0.7); top: calc(50% + max(88.9vw, 50vh) * 0.2); height: 34vmax; margin-top: -17vmax; }
@@ -124,5 +123,8 @@
 @media (max-aspect-ratio: 4/5) and (max-height: 640px) {
   .copy, .sc.is-dark .copy, .sc-pocket .copy { top: 5.2rem; } .copy h2 { font-size: 1.6rem; } .copy p { font-size: 0.98rem; line-height: 1.4; margin-top: 0.5rem; } .acts { margin-top: 0.8rem; gap: 0.4rem; } .film .btn { padding: 0.75rem 1rem; font-size: 0.92rem; } .sc-hero .copy { top: calc(25vh + 22vw); } .cue { display: none; } .phones { height: 66vh; } .phone { margin-left: calc(51vh * 9 / 16.6 / -2); }
 }
+@media (max-width: 380px) { .cue { display: none; } .sc-hero .acts { gap: 0.4rem; } .film .sc-hero .btn { padding: 0.75rem 0.9rem; font-size: 0.92rem; } }
+@media (max-width: 340px) { .film .sc-hero .btn { padding-inline: 0.72rem; font-size: 0.87rem; } .film .sound-pill { gap: 0.35rem; } }
+@media (max-height: 520px) and (min-aspect-ratio: 4/5) { .cue { display: none; } }
 /* ── without JavaScript the pictures don't load, so the words stand on plain colour ── */
 html:not(.js) .film .sc:not(.sc-hero) { height: auto; min-height: 0; padding: 4.5rem var(--pad); } html:not(.js) .film .sc:not(.sc-hero) > :not(.copy) { display: none; } html:not(.js) .film .sc:not(.sc-hero) .copy { position: static; width: auto; max-width: 40rem; } html:not(.js) .film .sc::after { display: none; } html:not(.js) .film .is-dark { background: #1f1a55; }
