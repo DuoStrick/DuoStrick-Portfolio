@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { Wordmark } from "../brand/Logo";
 import type { SceneId } from "../../data/film";
 
-/** A picture that is loaded when its scene comes near (Film.tsx moves data-src to src). `tall` is the cut for upright phones. */
-export function Late({ name, tall, className = "", now, alt = "", d }: { name: string; tall?: boolean; className?: string; now?: boolean; alt?: string; d?: string }) {
+/** A picture that is loaded when its scene comes near (Film.tsx moves data-src to src). `tall` is the cut or the smaller size for upright phones. */
+export function Late({ name, tall, className = "", now, soft, alt = "", d }: { name: string; tall?: boolean; className?: string; now?: boolean; /** Not urgent: may come after the first picture and the scripts */ soft?: boolean; alt?: string; d?: string }) {
   const src = name.startsWith("/") ? name : `/film/${name}.webp`, set = `/film/${name}-tall.webp`;
   return (
     <picture data-d={d} className={className}>
       {tall && <source media="(max-aspect-ratio: 4/5)" {...(now ? { srcSet: set } : { "data-srcset": set })} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt={alt} draggable={false} decoding="async" {...(now ? { src, fetchPriority: "high" as const } : { "data-src": src })} />
+      <img alt={alt} draggable={false} decoding="async" {...(now ? { src, fetchPriority: soft ? "low" as const : "high" as const } : { "data-src": src })} />
     </picture>
   );
 }
@@ -18,11 +18,11 @@ export function HeroLayers() {
   return (
     <>
       <Late name="sky" tall now className="bg" d="sky" />
-      <Late name="isl-castle" now className="isl castle" d="castle" />
-      <Late name="isl-japan" now className="isl japan" d="japan" />
+      <Late name="isl-castle" tall now soft className="isl castle" d="castle" />
+      <Late name="isl-japan" tall now soft className="isl japan" d="japan" />
       <div className="hero-word" data-d="word"><Wordmark openD className="w-full h-auto" /></div>
-      <Late name="isl-fair" now className="isl fair" d="fair" />
-      <Late name="isl-candy" now className="isl candy" d="candy" />
+      <Late name="isl-fair" tall now soft className="isl fair" d="fair" />
+      <Late name="isl-candy" tall now soft className="isl candy" d="candy" />
       <Late name="clouds" now className="lowclouds" d="lowclouds" />
     </>
   );
@@ -35,8 +35,8 @@ const LAYERS: Record<SceneId, (image?: string) => ReactNode> = {
   islemend: () => (
     <>
       <Late name="sky" tall className="bg low" d="sky" />
-      <Late name="isl-castle" className="isl far-a" d="far-a" />
-      <Late name="isl-candy" className="isl far-b" d="far-b" />
+      <Late name="isl-castle" tall className="isl far-a" d="far-a" />
+      <Late name="isl-candy" tall className="isl far-b" d="far-b" />
       <Late name="nim" className="nim" d="nim" />
       <div className="farm" data-d="farm">
         <span className="farm-whole" data-d="whole" data-bg="/film/isl-farm.webp" />
