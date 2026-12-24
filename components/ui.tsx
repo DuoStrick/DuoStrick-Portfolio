@@ -4,6 +4,7 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { FaqEntry } from "./site/FaqList";
 
 /* ── Icons (24px stroke set) ─────────────────────────────────── */
 type IconName =
@@ -144,23 +145,8 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
 }
 
 /* ── FAQ list (pair with faqSchema for FAQPage JSON-LD) ──────── */
-export interface FaqEntry { q: string; a: string }
-
-export function FaqList({ items, openFirst = false }: { items: FaqEntry[]; openFirst?: boolean }) {
-  return (
-    <div className="hairline">
-      {items.map(({ q, a }, i) => (
-        <details key={q} className="faq-item" open={openFirst && i === 0}>
-          <summary>
-            <span className="min-w-0">{q}</span>
-            <span className="plus" aria-hidden="true"><Icon name="plus" size={16} /></span>
-          </summary>
-          <p className="answer">{a}</p>
-        </details>
-      ))}
-    </div>
-  );
-}
+export { default as FaqList } from "./site/FaqList";
+export type { FaqEntry } from "./site/FaqList";
 
 export function faqSchema(items: FaqEntry[], id: string) {
   return {

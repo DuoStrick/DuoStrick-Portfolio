@@ -226,13 +226,13 @@ a:hover .arrow-dot { background: var(--sun); color: var(--ink); transform: rotat
 
 /* ─── FAQ accordion ──────────────────────────────────────────── */
 .faq-item { border-bottom: 1px solid var(--line); }
-.faq-item summary {
-  list-style: none; cursor: pointer;
+.faq-item h3 { margin: 0; font: inherit; }
+.faq-item button {
+  width: 100%; text-align: left; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   padding: 1.5rem 0;
   font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--fg);
 }
-.faq-item summary::-webkit-details-marker { display: none; }
 .faq-item .plus {
   flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 999px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -240,10 +240,14 @@ a:hover .arrow-dot { background: var(--sun); color: var(--ink); transform: rotat
   transition: background-color 0.2s ease;
 }
 /* Rotate the glyph, not the circle — a rotated box would poke past the page edge */
-.faq-item .plus svg { transition: transform 0.25s ease; }
-.faq-item[open] .plus { background: var(--sun); color: var(--ink); }
-.faq-item[open] .plus svg { transform: rotate(45deg); }
+.faq-item .plus svg { transition: transform 0.36s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.faq-item.is-open .plus { background: var(--sun); color: var(--ink); }
+.faq-item.is-open .plus svg { transform: rotate(45deg); }
 .faq-item .answer { padding: 0 3.5rem 1.6rem 0; color: var(--text); line-height: 1.75; }
+/* The closing and the opening answer take the same time, so the page keeps its length and nothing jumps */
+.js .answer-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.36s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.24s ease, visibility 0s 0.36s; }
+.js .answer-fold > div { overflow: hidden; min-height: 0; }
+.js .is-open > .answer-fold { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition-delay: 0s; }
 
 /* ─── Answer box (AEO: the short, quotable answer first) ─────── */
 .answer-box {
@@ -327,5 +331,5 @@ a:hover .arrow-dot { background: var(--sun); color: var(--ink); transform: rotat
   html { scroll-behavior: auto; }
   .hero-anim, .floaty, .twinkle { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .btn-chip .chip, .arrow-dot, .faq-item .plus, .faq-item .plus svg { transition: none; }
+  .btn, .btn-chip .chip, .arrow-dot, .faq-item .plus, .faq-item .plus svg, .js .answer-fold { transition: none; }
 }
