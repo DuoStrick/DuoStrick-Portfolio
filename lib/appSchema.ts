@@ -6,7 +6,7 @@
 import type { AppEntry } from "./types";
 import { appGroup, appHref } from "../data/apps";
 
-export const SITE = "https://duostrick.vercel.app";
+export const SITE = "https://duostrick.com";
 
 /** Stable @id for an app entity — referenced from ItemList and breadcrumbs */
 export function appSchemaId(app: AppEntry): string {

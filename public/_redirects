@@ -1,0 +1,9 @@
+/apps/bunny-puzzle /games/bunny-puzzle 301
+/apps/arrowello /games/arrowello 301
+/apps/bambloo /games/bambloo 301
+/apps/zigsnack /games/zigsnack 301
+/apps/2048-offline /games/2048-offline 301
+/arrowello/daily https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3Ddaily_link 302
+/arrowello/daily/ https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3Ddaily_link 302
+/arrowello https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3Dlink 302
+/arrowello/* https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3Dlink 302

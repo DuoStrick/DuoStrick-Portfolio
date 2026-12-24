@@ -15,19 +15,19 @@ export const metadata = pageMeta({
 const blogPageSchema = {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "@id": "https://duostrick.vercel.app/blog/#blog",
+  "@id": "https://duostrick.com/blog/#blog",
   name: "DuoStrick Blog",
   description:
     "Puzzle strategy guides and app how-tos from DuoStrick.",
-  url: "https://duostrick.vercel.app/blog",
+  url: "https://duostrick.com/blog",
   inLanguage: "en-US",
-  publisher: { "@id": "https://duostrick.vercel.app/#organization" },
-  isPartOf: { "@id": "https://duostrick.vercel.app/#website" },
+  publisher: { "@id": "https://duostrick.com/#organization" },
+  isPartOf: { "@id": "https://duostrick.com/#website" },
   blogPost: getAllPosts().map((p) => ({
     "@type": "BlogPosting",
-    "@id": `https://duostrick.vercel.app/blog/${p.slug}/#article`,
+    "@id": `https://duostrick.com/blog/${p.slug}/#article`,
     headline: p.title,
-    url: `https://duostrick.vercel.app/blog/${p.slug}`,
+    url: `https://duostrick.com/blog/${p.slug}`,
     datePublished: p.date,
     dateModified: p.updated,
   })),
@@ -36,19 +36,19 @@ const blogPageSchema = {
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://duostrick.vercel.app/blog/#breadcrumb",
+  "@id": "https://duostrick.com/blog/#breadcrumb",
   itemListElement: [
     {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://duostrick.vercel.app",
+      item: "https://duostrick.com",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Blog",
-      item: "https://duostrick.vercel.app/blog",
+      item: "https://duostrick.com/blog",
     },
   ],
 };

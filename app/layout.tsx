@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   creator: "DuoStrick",
   publisher: "DuoStrick",
   formatDetection: { telephone: false, email: false, address: false },
-  /* Search Console / Bing Webmaster ownership tags. A vercel.app address can't be verified by DNS. */
+  /* Search Console / Bing Webmaster ownership tags. */
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "gYeeKdJPG4b1J_nhocAPckJ4YAAeJUUVMG-CJU72vYo", // Google gives every address its own tag; public/google*.html proves the same
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && {
@@ -47,13 +47,13 @@ export const viewport: Viewport = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://duostrick.vercel.app/#organization",
+  "@id": "https://duostrick.com/#organization",
   name: "DuoStrick",
   alternateName: ["DuoStrick Studio", "DuoStrick Game Studio"],
-  url: "https://duostrick.vercel.app",
+  url: "https://duostrick.com",
   logo: {
     "@type": "ImageObject",
-    url: "https://duostrick.vercel.app/duostrick-logo.png",
+    url: "https://duostrick.com/duostrick-logo.png",
     width: 512,
     height: 512,
   },
@@ -78,13 +78,13 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://duostrick.vercel.app/#website",
-  url: "https://duostrick.vercel.app",
+  "@id": "https://duostrick.com/#website",
+  url: "https://duostrick.com",
   name: "DuoStrick",
   alternateName: "DuoStrick Studio",
   description: HOME_TEXT,
   inLanguage: "en-US",
-  publisher: { "@id": "https://duostrick.vercel.app/#organization" },
+  publisher: { "@id": "https://duostrick.com/#organization" },
 };
 
 /** Runs before the first paint: `js` turns the film and the reveals on, data-theme picks light or dark */

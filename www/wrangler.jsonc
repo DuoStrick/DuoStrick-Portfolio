@@ -1,0 +1,9 @@
+// www.duostrick.com only sends people to duostrick.com. Published once: npx wrangler deploy -c www/wrangler.jsonc
+{
+  "name": "duostrick-www",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.duostrick.com", "custom_domain": true }]
+}

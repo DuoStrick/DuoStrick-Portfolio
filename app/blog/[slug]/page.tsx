@@ -60,14 +60,14 @@ export default async function BlogPostPage({
   const headings     = extractHeadings(post.content);
   const related      = getRelatedPosts(post);
   const dateStr      = formatDate(post.date);
-  const postUrl      = `https://duostrick.vercel.app/blog/${post.slug}`;
+  const postUrl      = `https://duostrick.com/blog/${post.slug}`;
   const hasRealImage = post.image && post.image !== "/og-image.png";
   const wordCount    = countWords(post.content);
   /* Schema images: the generated 1200x630 card first, then the in-article banner.
      Both are plain URLs so no dimensions are asserted for the banner, whose size varies. */
-  const ogImageUrl   = `https://duostrick.vercel.app/share/blog/${post.slug}.png`;
+  const ogImageUrl   = `https://duostrick.com/share/blog/${post.slug}.png`;
   const schemaImages = hasRealImage
-    ? [ogImageUrl, `https://duostrick.vercel.app${post.image}`]
+    ? [ogImageUrl, `https://duostrick.com${post.image}`]
     : [ogImageUrl];
 
   /* ── Pick the app CTA from the post's tags; falls back to 2048 ── */
@@ -93,18 +93,18 @@ export default async function BlogPostPage({
     ...(post.summary.length > 0 && { abstract: post.summary.join(" ") }),
     author: {
       "@type": "Organization",
-      "@id": "https://duostrick.vercel.app/#organization",
+      "@id": "https://duostrick.com/#organization",
       name: "DuoStrick",
-      url: "https://duostrick.vercel.app",
+      url: "https://duostrick.com",
     },
     publisher: {
       "@type": "Organization",
-      "@id": "https://duostrick.vercel.app/#organization",
+      "@id": "https://duostrick.com/#organization",
       name: "DuoStrick",
-      url: "https://duostrick.vercel.app",
+      url: "https://duostrick.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://duostrick.vercel.app/duostrick-logo.png",
+        url: "https://duostrick.com/duostrick-logo.png",
         width: 512,
         height: 512,
       },
@@ -115,12 +115,12 @@ export default async function BlogPostPage({
     },
     isPartOf: {
       "@type": "Blog",
-      "@id": "https://duostrick.vercel.app/blog/#blog",
+      "@id": "https://duostrick.com/blog/#blog",
       name: "DuoStrick Blog",
-      url: "https://duostrick.vercel.app/blog",
+      url: "https://duostrick.com/blog",
     },
-    about: { "@id": `https://duostrick.vercel.app/#app-${ctaApp.id}` },
-    mentions: { "@id": `https://duostrick.vercel.app/#app-${ctaApp.id}` },
+    about: { "@id": `https://duostrick.com/#app-${ctaApp.id}` },
+    mentions: { "@id": `https://duostrick.com/#app-${ctaApp.id}` },
   };
 
   const breadcrumbSchema = {
@@ -128,8 +128,8 @@ export default async function BlogPostPage({
     "@type": "BreadcrumbList",
     "@id": `${postUrl}/#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home",  item: "https://duostrick.vercel.app" },
-      { "@type": "ListItem", position: 2, name: "Blog",  item: "https://duostrick.vercel.app/blog" },
+      { "@type": "ListItem", position: 1, name: "Home",  item: "https://duostrick.com" },
+      { "@type": "ListItem", position: 2, name: "Blog",  item: "https://duostrick.com/blog" },
       { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
     ],
   };

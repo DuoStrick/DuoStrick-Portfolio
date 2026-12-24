@@ -1,31 +1,13 @@
 import type { NextConfig } from "next";
 
-// Arrowello's shared links (duostrick.vercel.app/arrowello/...). On Android with the game installed they open
-// the game itself (App Links, verified by public/.well-known/assetlinks.json); everyone else lands on the
-// Play listing, tagged so Play Console shows installs that came from shares. The referrer stays URL-encoded
-// (Vercel sends the destination as written; `next dev` decodes it once, so test the encoding on a deploy).
-const ARROWELLO_PLAY =
-  "https://play.google.com/store/apps/details?id=com.duostrick.arrowello&referrer=utm_source%3Dshare%26utm_medium%3D";
-
+/* The site is plain files in out/, served by Cloudflare (wrangler.jsonc). So there is no server here:
+   redirects are in public/_redirects, response headers in public/_headers, and the picture sizes are
+   made after the build by tools/pictures.mjs, for the addresses that lib/picture.ts gives out. */
 const nextConfig: NextConfig = {
+  output: "export",
   /* pages change with a movement: components/site/PageShift.tsx */
   experimental: { viewTransition: true },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "play-lh.googleusercontent.com",
-      },
-    ],
-  },
-  async redirects() {
-    return [
-      // The Android games moved from /apps to /games in December 2026
-      ...["bunny-puzzle", "arrowello", "bambloo", "zigsnack", "2048-offline"].map((id) => ({ source: `/apps/${id}`, destination: `/games/${id}`, permanent: true })),
-      { source: "/arrowello/daily", destination: ARROWELLO_PLAY + "daily_link", permanent: false },
-      { source: "/arrowello/:path*", destination: ARROWELLO_PLAY + "link", permanent: false },
-    ];
-  },
+  images: { loader: "custom", loaderFile: "./lib/picture.ts" },
 };
 
 export default nextConfig;

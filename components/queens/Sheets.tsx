@@ -30,7 +30,7 @@ export default function Sheets({ children }: { children: ReactNode }) {
     <section className="qsheet" aria-label={solved ? "Answers" : "Puzzles"}>
       <header><strong>{solved ? `Answers, ${n}×${n}, sheet ${sheet}` : `Queens puzzles, ${n}×${n}, sheet ${sheet}`}</strong>{!solved && <span>Put one queen in every row, every column and every colour. Queens never touch, not even at a corner.</span>}</header>
       <div className={per === 6 ? "six" : ""}>{list.map((p, i) => <figure key={p.no}><Board p={p} plain={plain} solved={solved} /><figcaption>{i + 1}</figcaption></figure>)}</div>
-      <footer>duostrick.vercel.app/queens</footer>
+      <footer>duostrick.com/queens</footer>
     </section>
   );
   return (

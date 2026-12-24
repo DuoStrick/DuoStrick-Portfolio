@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 /**
  * Web app manifest — served at /manifest.webmanifest and linked automatically.
  * Gives mobile crawlers and "add to home screen" a proper name, icons and theme.

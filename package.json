@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "next-sitemap --config next-sitemap.config.mjs",
-    "start": "next start",
+    "postbuild": "next-sitemap --config next-sitemap.config.mjs && node tools/pictures.mjs",
+    "start": "wrangler dev --port 4311",
     "lint": "eslint"
   },
   "dependencies": {

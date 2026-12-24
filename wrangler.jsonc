@@ -1,0 +1,9 @@
+// duostrick.com on Cloudflare: only files, no code. Publish with: node tools/publish.mjs
+{
+  "name": "duostrick",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "duostrick.com", "custom_domain": true }],
+  "assets": { "directory": "out", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

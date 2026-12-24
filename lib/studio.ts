@@ -4,7 +4,7 @@
  */
 import type { FaqEntry } from "../components/ui";
 
-export const SITE_URL = "https://duostrick.vercel.app";
+export const SITE_URL = "https://duostrick.com";
 export const STUDIO_NAME = "DuoStrick";
 export const TAGLINE = "Small puzzle games with a story inside";
 export const ABOUT =

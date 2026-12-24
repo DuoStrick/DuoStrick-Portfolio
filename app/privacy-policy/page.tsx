@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "Privacy Policy | DuoStrick" },
   description:
     "How DuoStrick handles your data — what AV Player's ads and analytics collect, why Mediqora collects nothing, advertising, and children's privacy.",
-  alternates: { canonical: "https://duostrick.vercel.app/privacy-policy" },
+  alternates: { canonical: "https://duostrick.com/privacy-policy" },
   /* Legal pages should not appear in search results */
   robots: { index: false, follow: true },
 };
@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://duostrick.vercel.app/privacy-policy/#breadcrumb",
+  "@id": "https://duostrick.com/privacy-policy/#breadcrumb",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://duostrick.vercel.app" },
-    { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://duostrick.vercel.app/privacy-policy" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://duostrick.com" },
+    { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://duostrick.com/privacy-policy" },
   ],
 };
 

@@ -1,6 +1,6 @@
 # DuoStrick website
 
-Marketing site and blog for the DuoStrick Android apps — https://duostrick.vercel.app
+Marketing site and blog for the DuoStrick Android apps — https://duostrick.com
 
 Next.js 16 (App Router) · React 19 · Tailwind 4 · Markdown blog (gray-matter + marked).
 
@@ -9,9 +9,17 @@ Next.js 16 (App Router) · React 19 · Tailwind 4 · Markdown blog (gray-matter 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # also writes public/sitemap*.xml and robots.txt (next-sitemap, postbuild)
+npm run build   # writes out/: pages, sitemap, robots.txt and every picture size
+npm start       # out/ as Cloudflare serves it, http://localhost:4311
+node tools/publish.mjs   # builds and puts it on duostrick.com (Cloudflare)
 npm run lint
 ```
+
+## Where it runs
+
+Plain files on Cloudflare (`wrangler.jsonc`), without a server: redirects are in `public/_redirects`, headers in
+`public/_headers`. `www/` sends www.duostrick.com to duostrick.com. The old address duostrick.vercel.app only redirects:
+`vercel.json` and `old-address/`.
 
 ## Where things live
 

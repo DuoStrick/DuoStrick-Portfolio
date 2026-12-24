@@ -81,7 +81,7 @@ const faqItems = [
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://duostrick.vercel.app/support/#faq",
+  "@id": "https://duostrick.com/support/#faq",
   mainEntity: faqItems.map(({ q, a }) => ({
     "@type": "Question",
     name: q,
@@ -93,8 +93,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home",    item: "https://duostrick.vercel.app" },
-    { "@type": "ListItem", position: 2, name: "Support", item: "https://duostrick.vercel.app/support" },
+    { "@type": "ListItem", position: 1, name: "Home",    item: "https://duostrick.com" },
+    { "@type": "ListItem", position: 2, name: "Support", item: "https://duostrick.com/support" },
   ],
 };
 

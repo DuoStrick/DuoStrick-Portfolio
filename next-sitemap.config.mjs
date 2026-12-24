@@ -3,7 +3,8 @@ import path from "path";
 
 /** @type {import('next-sitemap').IConfig} */
 const config = {
-  siteUrl: "https://duostrick.vercel.app",
+  siteUrl: "https://duostrick.com",
+  outDir: "out",
   generateRobotsTxt: true,
   robotsTxtOptions: {
     policies: [
