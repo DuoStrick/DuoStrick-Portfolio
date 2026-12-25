@@ -39,7 +39,7 @@ export default function PrivacyPolicy() {
         <h3>What stays in your browser</h3>
         <p>Your browser remembers a few things for this website: light or dark colours, whether sound is on, your progress in the Queens puzzles, and your answer about Google Analytics. They are not sent to us. Clearing this site&rsquo;s data in your browser deletes them.</p>
         <h3>What our host sees</h3>
-        <p>The website is hosted by Cloudflare, Inc. To deliver a page and protect the site from attacks, Cloudflare processes technical data such as your IP address, browser type and the page you asked for, and shows us totals such as the number of requests per country. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare&rsquo;s privacy policy</a>.</p>
+        <p>The website is hosted by Cloudflare, Inc. To deliver a page and protect the site from attacks, Cloudflare processes technical data such as your IP address, browser type and the page you asked for, and shows us totals such as the number of requests per country. Cloudflare also adds a small script of its own to our pages. It sends Cloudflare the page you opened, the site you came from, your kind of browser and device, your country and how fast the page loaded, and we see totals of that. It sets no cookies and does not recognise you when you come back. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare&rsquo;s privacy policy</a>.</p>
         <h3>When you write to us</h3>
         <p>The box on the <Link href="/contact">contact page</Link> opens your own email app; nothing is sent from the website itself. We use your address and message only to answer you.</p>
         <h3>Links to other sites</h3>
